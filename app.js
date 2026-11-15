@@ -215,6 +215,7 @@ function gradeWord(id, quality) {
   progress.words[id] = p;
   progress.gradeDays[dateStr(new Date())] = countGrades();
   saveProgress();
+  updateHeader();  // Räknarna uppdateras direkt, så att lövet flyger dit när du ger betyget
 }
 
 // Skrivövningen har ett eget schema per ord, skilt från att känna igen ordet
@@ -225,6 +226,7 @@ function gradeWriting(id, quality) {
   progress.writing[id] = p;
   progress.gradeDays[dateStr(new Date())] = countGrades();  // Grafen visar ord du kan stava
   saveProgress();
+  updateHeader();
 }
 
 // Räknar ut nästa repetition: kortare intervall vid svårt, längre vid lätt
@@ -497,15 +499,22 @@ function showReview(task) {
   const answer = h("div", { class: "invisible" }, h("div", { class: "sv" }, w.sv), noteLine(w));
   const hint = h("p", { class: "muted center" }, "Hur väl kan du ordet?");
   const nextRow = h("div", { class: "buttons hidden" }, backButton(true), h("button", { class: "primary", onclick: next }, "Nästa"));
-  const grades = gradeButtons(q => {
-    gradeWord(w.id, q);
-    if (q === 1) retryLater(task);
+  const reveal = () => {
     answered();
     answer.classList.remove("invisible");
     nextRow.classList.remove("hidden");
     grades.classList.add("hidden");
     hint.classList.add("invisible");
-  }, true, backButton());
+  };
+  // Omtag i slutet av passet: betyget du gav första gången står kvar, så du visar bara svaret
+  const grades = task.retry
+    ? h("div", { class: "buttons" }, backButton(), h("button", { class: "primary", onclick: reveal }, "Visa svaret"))
+    : gradeButtons(q => {
+        gradeWord(w.id, q);
+        if (q === 1) retryLater(task);
+        reveal();
+      }, true, backButton());
+  if (task.retry) hint.textContent = "Kommer du ihåg ordet nu?";
   screen("Repetition", h("div", { class: "card" }, srBlock(w.sr, "", w.id), answer), hint, grades, nextRow);
 }
 
@@ -519,17 +528,20 @@ function showInSentence(task) {
     h("div", { class: "sr sentence" }, wordLinks(s, "", wordPositions(s, w))), h("div", { class: "cyr" }, toCyrillic(s.sr)),
     h("div", { class: "speak-row" }, speakButton(s.id, s.sr)), answer);
   const hint = h("p", { class: "muted center" }, "Förstår du meningen och det markerade ordet?");
-  const grades = gradeButtons(q => {
-    gradeWord(w.id, q);
-    if (q === 1) retryLater(task);
-    next();
-  }, true, backButton(true));
+  // Omtag i slutet av passet: betyget från första gången står kvar, så det kommer bara en Nästa-knapp
+  const grades = task.retry
+    ? h("div", { class: "buttons" }, backButton(true), h("button", { class: "primary", onclick: next }, "Nästa"))
+    : gradeButtons(q => {
+        gradeWord(w.id, q);
+        if (q === 1) retryLater(task);
+        next();
+      }, true, backButton(true));
   grades.classList.add("hidden");
   const showBtn = h("button", { class: "primary", onclick: () => {
     answered();
     card.classList.add("revealed");
     answer.classList.remove("invisible");
-    hint.textContent = "Hur väl kan du ordet?";
+    hint.textContent = task.retry ? "" : "Hur väl kan du ordet?";
     showRow.classList.add("hidden");
     grades.classList.remove("hidden");
   } }, "Visa översättning");
@@ -618,8 +630,15 @@ function showWrite(task) {
       wrong: "Inte riktigt – ordet kommer tillbaka strax."
     };
     const answerCard = h("div", { class: "card" }, srBlock(w.sr, "", w.id));
-    if (verdict === "almost") gradeWriting(w.id, 3);
-    if (verdict === "wrong") { gradeWriting(w.id, 1); retryLater(task); }
+    // Omtag i slutet av passet: betyget från första gången står kvar, så inget nytt betyg ges
+    if (task.retry) {
+      messages.correct = messages.diacritics = messages.ekavian = "Nu satt det!";
+      messages.almost = "Nästan! En bokstav blev fel.";
+      messages.wrong = "Inte riktigt.";
+    } else {
+      if (verdict === "almost") gradeWriting(w.id, 3);
+      if (verdict === "wrong") { gradeWriting(w.id, 1); retryLater(task); }
+    }
     const ok = verdict === "correct" || verdict === "diacritics" || verdict === "ekavian";
     // Fältet färgas som svaren i flervalsfrågan och får bock eller kryss
     input.classList.add(ok ? "correct" : "wrong");
@@ -627,7 +646,7 @@ function showWrite(task) {
     result.replaceChildren(h("div", {},
       h("p", { class: "step-label center quiz-feedback" }, messages[verdict]),
       answerCard,
-      ok ? gradeButtons(q => { gradeWriting(w.id, q); next(); }, false, backButton(true))
+      ok && !task.retry ? gradeButtons(q => { gradeWriting(w.id, q); next(); }, false, backButton(true))
          : h("div", { class: "buttons" }, backButton(true), h("button", { class: "primary", onclick: next }, "Fortsätt"))));
   }
 
@@ -707,15 +726,19 @@ function showQuiz(task) {
     const chosen = buttons[options.indexOf(o)];
     const ok = o.id === w.id;
     chosen.append(optionMark(ok));
-    if (ok) {
+    const continueRow = h("div", { class: "buttons" }, backButton(true), h("button", { class: "primary", onclick: next }, "Fortsätt"));
+    if (task.retry) {
+      // Omtag i slutet av passet: betyget från första gången står kvar, inget nytt betyg
+      if (!ok) chosen.classList.add("wrong");
+      after.replaceChildren(h("p", { class: "step-label center quiz-feedback" }, ok ? "Nu satt det!" : "Inte riktigt. Rätt svar är markerat."), continueRow);
+    } else if (ok) {
       after.replaceChildren(h("p", { class: "step-label center quiz-feedback" }, "Hur lätt var det?"),
         gradeButtons(q => { gradeWord(w.id, q); next(); }, false, backButton(true)));
     } else {
       chosen.classList.add("wrong");
       gradeWord(w.id, 1);
       retryLater(task);
-      after.replaceChildren(h("p", { class: "step-label center quiz-feedback" }, "Inte riktigt – ordet kommer tillbaka strax."),
-        h("div", { class: "buttons" }, backButton(true), h("button", { class: "primary", onclick: next }, "Fortsätt")));
+      after.replaceChildren(h("p", { class: "step-label center quiz-feedback" }, "Inte riktigt – ordet kommer tillbaka strax."), continueRow);
     }
   }
   screen("Vad betyder ordet?", h("div", { class: "card" }, srBlock(w.sr, "", w.id)), h("div", { class: "options" }, buttons), after);
@@ -2065,8 +2088,37 @@ function updateHeader() {
   lessonBtn.textContent = `🦔 ${lesson || "✓"}`;
   lessonBtn.setAttribute("aria-label", lesson ? `Din lektion: ${lesson}. Visa mer.` : "Alla lektioner klara. Visa mer.");
   document.getElementById("streakCount").textContent = `🔥 ${streak()}`;
-  document.getElementById("knownCount").textContent = `🍃 ${knownWords().length}`;
-  document.getElementById("spelledCount").textContent = `❤️ ${spelledWords().length}`;
+  setCounter("knownCount", "🍃", knownWords().length);
+  setCounter("spelledCount", "❤️", spelledWords().length);
+}
+
+// Räknarna med löv och hjärta. Ökar siffran flyger ett löv eller hjärta från där du tryckte
+// upp till räknaren, som sedan studsar till. Minskningar (till exempel Tillbaka) animeras inte.
+const counterValues = {};
+let lastTap = null;  // Var du senast tryckte, så att lövet startar vid betygsknappen
+document.addEventListener("pointerdown", e => { lastTap = { x: e.clientX, y: e.clientY }; }, true);
+
+function setCounter(id, icon, value) {
+  const el = document.getElementById(id);
+  const before = counterValues[id];
+  counterValues[id] = value;
+  el.textContent = `${icon} ${value}`;
+  if (before === undefined || value <= before) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bump = () => { el.classList.remove("counter-bump"); void el.offsetWidth; el.classList.add("counter-bump"); };
+  // Flyger redan ett löv hit (flera ord på en gång, t.ex. Markera som gjord) räcker det att räknaren studsar
+  if (reduced || !lastTap || !el.animate || document.querySelector(`.counter-flyer[data-for="${id}"]`)) return bump();
+  const target = el.getBoundingClientRect();
+  const flyer = h("span", { class: "counter-flyer", "data-for": id, "aria-hidden": "true" }, icon);
+  flyer.style.left = `${lastTap.x}px`;
+  flyer.style.top = `${lastTap.y}px`;
+  document.body.append(flyer);
+  const dx = target.left + 12 - lastTap.x, dy = target.top + target.height / 2 - lastTap.y;
+  flyer.animate([
+    { transform: "translate(-50%, -50%) scale(0.6)", opacity: 0 },
+    { transform: `translate(calc(-50% + ${dx * 0.3}px), calc(-50% + ${dy * 0.3 - 40}px)) scale(1.4)`, opacity: 1, offset: 0.3 },
+    { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.8)`, opacity: 0.9 }
+  ], { duration: 750, easing: "cubic-bezier(.5,0,.4,1)" }).onfinish = () => { flyer.remove(); bump(); };
 }
 
 // Idag: tillbaka till passet om ett pågår. Står du redan i passet frågar appen om du vill avbryta.

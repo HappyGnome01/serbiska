@@ -442,3 +442,15 @@ Nästa steg: pojkvännen granskar listan, sedan nivåtestet.
 - Kan stava-cirkeln står först under Ditt ordförråd.
 - Pushat: nivåöversikt och repetera nivå, skog längs stigen, ljust och mörkt läge, grå tassar, Skriv ord och Kan stava i statistiken.
 
+
+## [2026-11-15] fix | Inget nytt betyg på omtagen
+- Ord som kommer tillbaka i slutet av passet frågar inte efter betyg igen. Betyget från första gången står kvar, både i repetition, repetition i mening, flervalsfrågor och skrivövningen.
+
+
+## [2026-11-15] feature | Animering när ord kommer in i räknarna
+- När 🍃 eller ❤️ ökar flyger ett löv eller hjärta från betygsknappen upp till räknaren, som studsar till. Räknarna uppdateras direkt när du ger betyg.
+
+
+## [2026-11-15] publish | Omtag utan betyg och animerade räknare
+- Pushat: inget nytt betyg på omtagen i slutet av passet, och löv eller hjärta som flyger till räknarna.
+
