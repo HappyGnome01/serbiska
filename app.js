@@ -809,7 +809,9 @@ function showBuild(task) {
     // h() hoppar över null, därför packas allt i en div
     result.replaceChildren(h("div", {},
       ok ? null : h("p", { class: "step-label center quiz-feedback" }, "Nästan! Rätt ordning:"),
-      ok ? null : h("div", { class: "card" }, srBlock(s.sr, "sentence", s.id)),
+      // Rätt mening med orden som länkar till förklaringen, som i Läs och förstå
+      ok ? null : h("div", { class: "card" }, h("div", { class: "sr sentence" }, wordLinks(s, "")),
+        h("div", { class: "cyr" }, toCyrillic(s.sr)), h("div", { class: "speak-row" }, speakButton(s.id, s.sr))),
       h("div", { class: "buttons" }, backButton(true), h("button", { class: "primary", onclick: next }, "Nästa"))));
   }
 
@@ -850,7 +852,8 @@ function showDone() {
     h("div", { class: "buttons" },
       session.trained
         ? h("button", { class: "primary", onclick: showTraining }, "Till Träna")
-        : h("button", { class: "primary", onclick: () => showHome(session.practice ? session.lesson : undefined) }, "Till stigen"),
+        // Efter en repetition (lektion eller nivå) kommer du tillbaka till samma ställe på stigen
+        : h("button", { class: "primary", onclick: () => session.practice ? showHome(session.lesson, true) : showHome() }, "Till stigen"),
       h("button", { onclick: showDashboard }, "Se framsteg")));
   if (finishedLevel) celebrateLevel(finishedLevel);
 }
@@ -1327,7 +1330,12 @@ function scrollToLesson(lesson) {
 }
 
 // focus = lektionen stigen ska visa, annars din egen
-function showHome(focus) {
+// Var på stigen du var när du lämnade den, och om stigen visas just nu
+let pathScrollY = null;
+let pathShown = false;
+
+// focus = lektionen stigen ska visa. restore = tillbaka till samma ställe som när du lämnade stigen.
+function showHome(focus, restore = false) {
   setNav("home");
   const s = buildSession();
   const doneToday = studySessions().some(x => x.date === dateStr(new Date()));
@@ -1338,7 +1346,10 @@ function showHome(focus) {
       h("p", { class: "note" }, "Be Claude lägga till fler lektioner. Tills dess repeterar du."),
       h("div", { class: "buttons" }, h("button", { class: "primary", onclick: startSession }, startLabel))),
     roadmap(startLabel));
-  scrollToLesson(typeof focus === "number" ? focus : s.lesson);
+  const saved = pathScrollY;  // setNav ovan kan inte ha skrivit över det, stigen visades inte då
+  if (restore && saved !== null) window.scrollTo(0, saved);
+  else scrollToLesson(typeof focus === "number" ? focus : s.lesson);
+  pathShown = true;
 }
 
 // En lektion: se innehållet och repetera, utan att din plats ändras
@@ -1479,7 +1490,7 @@ function showSpelledInfo() {
       [["Lätt", byGrade(5)], ["Bra", byGrade(4)], ["Svårt", byGrade(3)], ["Fel senast", byGrade(1)]].map(([label, count]) =>
         h("div", { class: "word-row" }, h("span", {}, label), h("span", { class: "muted" }, String(count))))),
     spelled.length ? h("h2", {}, "Orden") : null,
-    spelled.length ? h("div", { class: "modal-list" }, spelled.map(w =>
+    spelled.length ? h("div", { class: "modal-list" }, alphabetical(spelled).map(w =>
       h("div", { class: "word-row" }, h("span", {}, h("em", {}, w.sr)), h("span", { class: "muted" }, w.sv)))) : null],
     [["Träna", "good", showTraining]]);
 }
@@ -1495,7 +1506,7 @@ function showKnownInfo() {
       [["Lätt", byGrade(5).length], ["Bra", byGrade(4).length], ["Svårt", byGrade(3).length], ["Att repetera nu", due]].map(([label, count]) =>
         h("div", { class: "word-row" }, h("span", {}, label), h("span", { class: "muted" }, String(count))))),
     known.length ? h("h2", {}, "Orden") : null,
-    known.length ? h("div", { class: "modal-list" }, known.map(w =>
+    known.length ? h("div", { class: "modal-list" }, alphabetical(known).map(w =>
       h("div", { class: "word-row" }, h("span", {}, h("em", {}, w.sr)), h("span", { class: "muted" }, w.sv)))) : null],
     [["Träna", "good", showTraining]]);
 }
@@ -1687,7 +1698,13 @@ function showGrammar(items) {
 
 
 // Orden med ett visst senaste betyg
-function showWords(label, list) {
+// Orden i bokstavsordning efter den serbiska stavningen (č, ć, đ, š och ž efter sina grundbokstäver)
+function alphabetical(list) {
+  return [...list].sort((a, b) => a.sr.localeCompare(b.sr, "sr-Latn", { sensitivity: "base" }));
+}
+
+function showWords(label, unsorted) {
+  const list = alphabetical(unsorted);
   showModal(`Ord: ${label}`, [
     h("h2", {}, `${label} (${list.length})`),
     list.length
@@ -2072,6 +2089,8 @@ function importProgress(file) {
 
 // ---------- 11. Navigering och start ----------
 function setNav(active) {
+  // Lämnar du stigen sparas var du var, så att en repetition kan ta dig tillbaka dit
+  if (pathShown) { pathScrollY = window.scrollY; pathShown = false; }
   window.scrollTo(0, 0);  // Stigen är lång, så varje ny vy börjar överst
   onExercise = false;
   document.getElementById("navHome").classList.toggle("active", active === "home");
@@ -2092,6 +2111,38 @@ function updateHeader() {
   setCounter("spelledCount", "❤️", spelledWords().length);
 }
 
+// Fest när du kan stava till 100 ord. Sparas i progress.milestones, så att den bara visas en gång.
+// (Fältet är nytt; äldre framsteg saknar det och fungerar som vanligt.)
+const SPELLING_GOAL = 100;
+
+function checkSpellingMilestone(before, value) {
+  progress.milestones = progress.milestones || {};
+  if (before >= SPELLING_GOAL || value < SPELLING_GOAL || progress.milestones.spelled100) return;
+  progress.milestones.spelled100 = dateStr(new Date());
+  saveProgress();
+  setTimeout(celebrateSpelling, 900);  // Efter att hjärtat flugit upp till räknaren
+}
+
+function celebrateSpelling() {
+  const hedgehog = h("div", { class: "hedgehog-flip" });
+  hedgehog.innerHTML = HEDGEHOG;
+  showModal("100 ord", [
+    h("div", { class: "flip-stage" }, hedgehog),
+    h("h2", { class: "center" }, "❤️ 100 ord! ❤️"),
+    h("p", { class: "center" }, "Du kan stava till 100 ord på serbiska. Bravo!"),
+    h("p", { class: "center muted" }, h("em", {}, "Svaka čast!"), " (heder åt dig!)")], [], "Hurra!");
+  // Hjärtan som regnar över skärmen, om telefonen inte är inställd på minskad rörelse.
+  // De läggs i fönstret, eftersom ett öppet fönster ligger överst och annars skulle täcka dem.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const rain = h("div", { class: "heart-rain", "aria-hidden": "true" },
+    Array.from({ length: 36 }, (_, i) => h("span", {
+      style: `left:${(i * 37) % 100}%;animation-delay:${(i % 12) * 0.18}s;animation-duration:${2.4 + (i % 5) * 0.35}s;font-size:${18 + (i % 4) * 7}px`
+    }, ["❤️", "💖", "💕", "✨"][i % 4])));
+  const dialogs = document.querySelectorAll("dialog.modal");
+  dialogs[dialogs.length - 1].append(rain);
+  setTimeout(() => rain.remove(), 5500);
+}
+
 // Räknarna med löv och hjärta. Ökar siffran flyger ett löv eller hjärta från där du tryckte
 // upp till räknaren, som sedan studsar till. Minskningar (till exempel Tillbaka) animeras inte.
 const counterValues = {};
@@ -2104,6 +2155,7 @@ function setCounter(id, icon, value) {
   counterValues[id] = value;
   el.textContent = `${icon} ${value}`;
   if (before === undefined || value <= before) return;
+  if (id === "spelledCount") checkSpellingMilestone(before, value);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const bump = () => { el.classList.remove("counter-bump"); void el.offsetWidth; el.classList.add("counter-bump"); };
   // Flyger redan ett löv hit (flera ord på en gång, t.ex. Markera som gjord) räcker det att räknaren studsar

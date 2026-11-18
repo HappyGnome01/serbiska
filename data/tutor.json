@@ -8,7 +8,9 @@
     "l31-kuvam", "l28-supa", "l31-rucak", "l13-kuca", "l40-napolju", "l11-imam", "l38-auto", "l42-pisem",
     "l64-necu", "l2-izvini", "l54-izvinite", "l3-razumijem", "l85-ne-razumijem", "l71-odlicno", "l1-dobro",
     "l1-kako-si", "l69-casa", "l70-solja", "l6-kafa", "l6-caj", "l80-cipele", "l30-secer", "l30-so",
-    "l9-gdje", "l10-ovdje", "l50-bas", "l71-zanimljivo", "l33-dobar"
+    "l9-gdje", "l10-ovdje", "l50-bas", "l71-zanimljivo", "l33-dobar",
+    "l58-bozic", "l8-slava", "l98-hristos-se-rodi", "l98-vaistinu-se-rodi", "l6-hljeb", "l70-kolac", "l28-riba",
+    "l96-praznik", "l58-crkva", "l58-obicaj", "l53-prije", "l7-jos", "l34-lijep"
   ],
   "words": [
     { "id": "t-spavati", "date": "2026-11-11", "sr": "spavati", "sv": "sova", "note": "*spavam* = jag sover, *spavala sam* = jag sov.", "grammar": ["presens"] },
@@ -75,7 +77,24 @@
     { "id": "t-imas-li", "date": "2026-11-11", "sr": "imaš li", "sv": "har du (i en fråga)", "note": "*Imaš li šećer?* = har du socker?", "grammar": ["fragor"] },
     { "id": "t-fin", "date": "2026-11-11", "sr": "fin", "sv": "fin, trevlig", "note": "*Baš ste fini!* = ni är så fina!", "grammar": ["adjektiv"] },
     { "id": "t-ljubazan", "date": "2026-11-11", "sr": "ljubazan", "sv": "vänlig, snäll", "note": "*Baš ste ljubazni!* = ni är så snälla!", "grammar": ["adjektiv"] },
-    { "id": "t-covjek", "date": "2026-11-11", "sr": "čovjek", "sv": "människa, man", "note": "Ekaviskt: *čovek*. *dobar čovjek* = en god människa, om både män och kvinnor." }
+    { "id": "t-covjek", "date": "2026-11-11", "sr": "čovjek", "sv": "människa, man", "note": "Ekaviskt: *čovek*. *dobar čovjek* = en god människa, om både män och kvinnor." },
+    { "id": "t-cesnica", "date": "2026-11-18", "sr": "česnica", "sv": "česnica (julbröd)", "note": "Ett runt bröd som bakas till jul. Ofta bakas ett mynt in, och den som får myntet har tur under året." },
+    { "id": "t-poseban", "date": "2026-11-18", "sr": "poseban", "sv": "speciell, särskild", "note": "*posebni hljeb* = det speciella brödet.", "grammar": ["adjektiv"] },
+    { "id": "t-peci", "date": "2026-11-18", "sr": "peći", "sv": "baka, steka", "note": "*pečem* = jag bakar, *peče se* = det bakas.", "grammar": ["oregelbundna"] },
+    { "id": "t-post", "date": "2026-11-18", "sr": "post", "sv": "fasta", "note": "*postiti* = att fasta." },
+    { "id": "t-tada", "date": "2026-11-18", "sr": "tada", "sv": "då (vid den tiden)" },
+    { "id": "t-biljna-hrana", "date": "2026-11-18", "sr": "biljna hrana", "sv": "vegetabilisk mat", "note": "Ordagrant: växtmat. Mat utan kött, ägg och mjölk.", "grammar": ["adjektiv"] },
+    { "id": "t-vazno", "date": "2026-11-18", "sr": "važno", "sv": "viktigt", "note": "*važnije* = viktigare.", "grammar": ["adjektiv"] },
+    { "id": "t-truditi-se", "date": "2026-11-18", "sr": "truditi se", "sv": "anstränga sig, försöka", "note": "*trudim se* = jag försöker." },
+    { "id": "t-djelo", "date": "2026-11-18", "sr": "djelo", "sv": "gärning, verk", "note": "Plural: *djela*. Ekaviskt: *delo*." },
+    { "id": "t-rijec", "date": "2026-11-18", "sr": "riječ", "sv": "ord (ett ord)", "note": "Plural: *riječi*. Ekaviskt: *reč*." },
+    { "id": "t-misao", "date": "2026-11-18", "sr": "misao", "sv": "tanke", "note": "Plural: *misli*." },
+    { "id": "t-porodicni", "date": "2026-11-18", "sr": "porodični", "sv": "familje-", "note": "Av *porodica*. *porodični praznik* = familjehögtid.", "grammar": ["adjektiv"] },
+    { "id": "t-radostan", "date": "2026-11-18", "sr": "radostan", "sv": "glädjefylld", "note": "*radosni dani* = glada dagar.", "grammar": ["adjektiv"] },
+    { "id": "t-badnji-dan", "date": "2026-11-18", "sr": "Badnji dan", "sv": "julafton", "note": "Den 6 januari. *Badnjak* är ekgrenen man tar hem den dagen." },
+    { "id": "t-grana", "date": "2026-11-18", "sr": "grana", "sv": "gren" },
+    { "id": "t-hrast", "date": "2026-11-18", "sr": "hrast", "sv": "ek" },
+    { "id": "t-donijeti", "date": "2026-11-18", "sr": "donijeti", "sv": "ta med, hämta", "note": "*donesemo* = vi tar med. Ekaviskt: *doneti*." }
   ],
   "sentences": [
     { "id": "t-s1", "date": "2026-11-11", "sr": "Kakav ti je bio dan?", "sv": "Hur var din dag?", "source": "lektion", "grammar": ["fragor", "korta-ord", "datid"],
@@ -476,6 +495,112 @@
         { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
         { "sr": "dobar", "sv": "god, bra", "form": "nominativ singular", "base": "dobar", "gender": "m", "grammar": ["adjektiv"] },
         { "sr": "čovjek", "sv": "människa", "form": "nominativ singular", "base": "čovjek", "gender": "m", "note": "Ekaviskt: *čovek*." }
+      ] },
+    { "id": "t-s61", "date": "2026-11-18", "sr": "Hristos se rodi!", "sv": "Kristus är född!", "note": "Hälsningen vid jul, från juldagen och en tid framåt. Svaret är *Vaistinu se rodi!*", "source": "lektion",
+      "parts": [
+        { "sr": "Hristos", "sv": "Kristus", "form": "nominativ singular", "base": "Hristos", "gender": "m" },
+        { "sr": "se rodi", "sv": "föddes, är född", "form": "gammal dåtid (aorist), han-form", "base": "roditi se", "gender": "m", "note": "En gammal dåtidsform som lever kvar i hälsningen.", "check": true }
+      ] },
+    { "id": "t-s62", "date": "2026-11-18", "sr": "Vaistinu se rodi!", "sv": "Han är sannerligen född!", "note": "Svaret på *Hristos se rodi!*", "source": "lektion",
+      "parts": [
+        { "sr": "Vaistinu", "sv": "sannerligen, verkligen", "form": "oböjligt" },
+        { "sr": "se rodi", "sv": "föddes, är född", "form": "gammal dåtid (aorist), han-form", "base": "roditi se", "gender": "m", "check": true }
+      ] },
+    { "id": "t-s63", "date": "2026-11-18", "sr": "Česnica je posebni hljeb-kolač koji se peče za Božić.", "sv": "Česnica är ett speciellt bröd som bakas till jul.", "note": "Ekaviskt: *hleb-kolač*.", "source": "lektion", "grammar": ["biti", "adjektiv", "presens"],
+      "parts": [
+        { "sr": "Česnica", "sv": "česnica (julbröd)", "form": "nominativ singular", "base": "česnica", "gender": "f" },
+        { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+        { "sr": "posebni", "sv": "speciellt", "form": "nominativ singular", "base": "poseban", "gender": "m", "note": "Bestämd form av *poseban*.", "grammar": ["adjektiv"] },
+        { "sr": "hljeb-kolač", "sv": "bröd, kaka", "form": "nominativ singular", "base": "hljeb-kolač", "gender": "m", "note": "Ett bröd som också är en kaka. Ekaviskt: *hleb*." },
+        { "sr": "koji", "sv": "som", "form": "nominativ singular", "base": "koji", "gender": "m" },
+        { "sr": "se", "sv": "(gör verbet till 'bakas')", "form": "oböjligt", "note": "*se peče* = bakas.", "grammar": ["korta-ord"] },
+        { "sr": "peče", "sv": "bakas (bakar)", "form": "presens, han/hon/det-form", "base": "peći", "grammar": ["presens", "oregelbundna"] },
+        { "sr": "za", "sv": "till, för", "form": "oböjligt" },
+        { "sr": "Božić", "sv": "jul", "form": "ackusativ singular", "base": "Božić", "gender": "m", "note": "Samma som grundformen.", "grammar": ["ackusativ"] }
+      ] },
+    { "id": "t-s64", "date": "2026-11-18", "sr": "Prije Božića ima post.", "sv": "Före jul är det fasta.", "note": "Ekaviskt: *Pre Božića ima post.*", "source": "lektion", "grammar": ["genitiv"],
+      "parts": [
+        { "sr": "Prije", "sv": "före", "form": "oböjligt", "note": "Efter *prije* kommer av-form. Ekaviskt: *pre*.", "grammar": ["genitiv"] },
+        { "sr": "Božića", "sv": "jul", "form": "genitiv singular", "base": "Božić", "gender": "m", "grammar": ["genitiv"] },
+        { "sr": "ima", "sv": "det finns, det är", "form": "presens, han/hon/det-form", "base": "imati", "note": "*ima* = det finns.", "grammar": ["presens"] },
+        { "sr": "post", "sv": "fasta", "form": "ackusativ singular", "base": "post", "gender": "m", "note": "Samma som grundformen.", "grammar": ["ackusativ"] }
+      ] },
+    { "id": "t-s65", "date": "2026-11-18", "sr": "Tada se jede biljna hrana i riba.", "sv": "Då äter man vegetabilisk mat och fisk.", "source": "lektion", "grammar": ["presens", "adjektiv"],
+      "parts": [
+        { "sr": "Tada", "sv": "då", "form": "oböjligt" },
+        { "sr": "se", "sv": "man (gör verbet till 'äts')", "form": "oböjligt", "note": "*se jede* = man äter, det äts.", "grammar": ["korta-ord"] },
+        { "sr": "jede", "sv": "äts (äter)", "form": "presens, han/hon/det-form", "base": "jesti", "grammar": ["presens", "oregelbundna"] },
+        { "sr": "biljna", "sv": "vegetabilisk", "form": "nominativ singular", "base": "biljni", "gender": "f", "grammar": ["adjektiv"] },
+        { "sr": "hrana", "sv": "mat", "form": "nominativ singular", "base": "hrana", "gender": "f" },
+        { "sr": "i", "sv": "och", "form": "oböjligt" },
+        { "sr": "riba", "sv": "fisk", "form": "nominativ singular", "base": "riba", "gender": "f" }
+      ] },
+    { "id": "t-s66", "date": "2026-11-18", "sr": "Ne jedu se meso, jaja i mlijeko.", "sv": "Man äter inte kött, ägg och mjölk.", "note": "Ekaviskt: *mleko*.", "source": "lektion", "grammar": ["negation", "presens", "plural"],
+      "parts": [
+        { "sr": "Ne", "sv": "inte", "form": "oböjligt", "grammar": ["negation"] },
+        { "sr": "jedu", "sv": "äts (äter)", "form": "presens, de-form", "base": "jesti", "note": "De-form, eftersom flera saker inte äts.", "grammar": ["presens", "oregelbundna"] },
+        { "sr": "se", "sv": "man (gör verbet till 'äts')", "form": "oböjligt", "grammar": ["korta-ord"] },
+        { "sr": "meso", "sv": "kött", "form": "nominativ singular", "base": "meso", "gender": "n" },
+        { "sr": "jaja", "sv": "ägg", "form": "nominativ plural", "base": "jaje", "gender": "n", "grammar": ["plural"] },
+        { "sr": "i", "sv": "och", "form": "oböjligt" },
+        { "sr": "mlijeko", "sv": "mjölk", "form": "nominativ singular", "base": "mlijeko", "gender": "n", "note": "Ekaviskt: *mleko*." }
+      ] },
+    { "id": "t-s67", "date": "2026-11-18", "sr": "Važno (i važnije od hrane) je da se čovjek trudi da ima dobra djela, riječi i misli.", "sv": "Det viktiga, och viktigare än maten, är att man försöker ha goda gärningar, ord och tankar.", "note": "Ekaviskt: *čovek, dela, reči*.", "source": "lektion", "grammar": ["adjektiv", "genitiv", "da-verb", "plural"],
+      "parts": [
+        { "sr": "Važno", "sv": "viktigt", "form": "nominativ singular", "base": "važan", "gender": "n", "grammar": ["adjektiv"] },
+        { "sr": "i", "sv": "och", "form": "oböjligt" },
+        { "sr": "važnije", "sv": "viktigare", "form": "nominativ singular", "base": "važan", "gender": "n", "note": "Jämförelseform: *važno → važnije*.", "grammar": ["adjektiv"] },
+        { "sr": "od", "sv": "än", "form": "oböjligt", "note": "Efter *od* kommer av-form.", "grammar": ["genitiv"] },
+        { "sr": "hrane", "sv": "maten", "form": "genitiv singular", "base": "hrana", "gender": "f", "grammar": ["genitiv"] },
+        { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+        { "sr": "da", "sv": "att", "form": "oböjligt", "grammar": ["da-verb"] },
+        { "sr": "se", "sv": "(hör till verbet)", "form": "oböjligt", "note": "Verbet heter *truditi se*.", "grammar": ["korta-ord"] },
+        { "sr": "čovjek", "sv": "man (människan)", "form": "nominativ singular", "base": "čovjek", "gender": "m", "note": "Betyder här 'man' i allmänhet. Ekaviskt: *čovek*." },
+        { "sr": "trudi", "sv": "försöker", "form": "presens, han/hon/det-form", "base": "truditi se", "grammar": ["presens"] },
+        { "sr": "da", "sv": "att", "form": "oböjligt", "grammar": ["da-verb"] },
+        { "sr": "ima", "sv": "ha (har)", "form": "presens, han/hon/det-form", "base": "imati", "grammar": ["presens"] },
+        { "sr": "dobra", "sv": "goda", "form": "ackusativ plural", "base": "dobar", "gender": "n", "grammar": ["adjektiv"] },
+        { "sr": "djela", "sv": "gärningar", "form": "ackusativ plural", "base": "djelo", "gender": "n", "note": "Ekaviskt: *dela*.", "grammar": ["plural"] },
+        { "sr": "riječi", "sv": "ord", "form": "ackusativ plural", "base": "riječ", "gender": "f", "note": "Ekaviskt: *reči*.", "grammar": ["plural"] },
+        { "sr": "i", "sv": "och", "form": "oböjligt" },
+        { "sr": "misli", "sv": "tankar", "form": "ackusativ plural", "base": "misao", "gender": "f", "note": "*misao → misli*.", "grammar": ["plural"] }
+      ] },
+    { "id": "t-s68", "date": "2026-11-18", "sr": "Božić je porodični praznik.", "sv": "Jul är en familjehögtid.", "source": "lektion", "grammar": ["biti", "adjektiv"],
+      "parts": [
+        { "sr": "Božić", "sv": "jul", "form": "nominativ singular", "base": "Božić", "gender": "m" },
+        { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+        { "sr": "porodični", "sv": "familje-", "form": "nominativ singular", "base": "porodični", "gender": "m", "grammar": ["adjektiv"] },
+        { "sr": "praznik", "sv": "högtid, helgdag", "form": "nominativ singular", "base": "praznik", "gender": "m" }
+      ] },
+    { "id": "t-s69", "date": "2026-11-18", "sr": "Idemo u crkvu i budu radosni dani, Badnji dan i Božić.", "sv": "Vi går till kyrkan, och det blir glada dagar: julafton och juldagen.", "source": "lektion", "grammar": ["oregelbundna", "ackusativ", "vart-var", "plural"],
+      "parts": [
+        { "sr": "Idemo", "sv": "vi går", "form": "presens, vi-form", "base": "ići", "grammar": ["presens", "oregelbundna"] },
+        { "sr": "u crkvu", "sv": "till kyrkan", "form": "ackusativ singular", "base": "crkva", "gender": "f", "note": "*u* + objektform = vart.", "grammar": ["ackusativ", "vart-var"] },
+        { "sr": "i", "sv": "och", "form": "oböjligt" },
+        { "sr": "budu", "sv": "blir, är", "form": "presens, de-form", "base": "biti", "note": "En form av *biti* som används om det som brukar vara eller blir.", "check": true },
+        { "sr": "radosni", "sv": "glada", "form": "nominativ plural", "base": "radostan", "gender": "m", "grammar": ["adjektiv"] },
+        { "sr": "dani", "sv": "dagar", "form": "nominativ plural", "base": "dan", "gender": "m", "grammar": ["plural"] },
+        { "sr": "Badnji dan", "sv": "julafton", "form": "nominativ singular", "base": "Badnji dan", "gender": "m" },
+        { "sr": "i", "sv": "och", "form": "oböjligt" },
+        { "sr": "Božić", "sv": "juldagen", "form": "nominativ singular", "base": "Božić", "gender": "m" }
+      ] },
+    { "id": "t-s70", "date": "2026-11-18", "sr": "Za Badnji dan donesemo granu hrasta u kuću.", "sv": "Till julafton tar vi hem en ekgren.", "note": "*grana → granu*, och *hrasta* betyder 'av ek'. Ekgrenen kallas *badnjak*.", "source": "lektion", "grammar": ["ackusativ", "genitiv", "vart-var"],
+      "parts": [
+        { "sr": "Za", "sv": "till, inför", "form": "oböjligt" },
+        { "sr": "Badnji dan", "sv": "julafton", "form": "ackusativ singular", "base": "Badnji dan", "gender": "m", "note": "Samma som grundformen.", "grammar": ["ackusativ"] },
+        { "sr": "donesemo", "sv": "vi tar med, vi hämtar", "form": "presens, vi-form", "base": "donijeti", "note": "Ekaviskt grundform: *doneti*.", "grammar": ["presens"] },
+        { "sr": "granu", "sv": "gren", "form": "ackusativ singular", "base": "grana", "gender": "f", "grammar": ["ackusativ"] },
+        { "sr": "hrasta", "sv": "av ek", "form": "genitiv singular", "base": "hrast", "gender": "m", "note": "Ordagrant: en gren av ek.", "grammar": ["genitiv"] },
+        { "sr": "u kuću", "sv": "in i huset, hem", "form": "ackusativ singular", "base": "kuća", "gender": "f", "note": "*u* + objektform = vart.", "grammar": ["ackusativ", "vart-var"] }
+      ] },
+    { "id": "t-s71", "date": "2026-11-18", "sr": "Ima još lijepih običaja za Božić.", "sv": "Det finns fler fina jultraditioner.", "note": "Ekaviskt: *lepih*. Efter *još* (fler) kommer av-form i plural.", "source": "lektion", "grammar": ["genitiv", "plural"],
+      "parts": [
+        { "sr": "Ima", "sv": "det finns", "form": "presens, han/hon/det-form", "base": "imati", "grammar": ["presens"] },
+        { "sr": "još", "sv": "fler, mer", "form": "oböjligt" },
+        { "sr": "lijepih", "sv": "fina", "form": "genitiv plural", "base": "lijep", "gender": "m", "note": "Ekaviskt: *lepih*.", "grammar": ["adjektiv", "genitiv"] },
+        { "sr": "običaja", "sv": "seder, traditioner", "form": "genitiv plural", "base": "običaj", "gender": "m", "grammar": ["genitiv", "plural"] },
+        { "sr": "za", "sv": "till, för", "form": "oböjligt" },
+        { "sr": "Božić", "sv": "jul", "form": "ackusativ singular", "base": "Božić", "gender": "m", "note": "Samma som grundformen.", "grammar": ["ackusativ"] }
       ] }
   ]
 }

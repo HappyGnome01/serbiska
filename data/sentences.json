@@ -421,13 +421,17 @@
   {
     "id": "l7-s5",
     "lesson": 7,
-    "sr": "Jedi, jedi!",
-    "sv": "Ät, ät!",
-    "note": "Klassiskt från värdar och mor- och farföräldrar.",
-    "grammar": ["imperativ"],
+    "sr": "Šta ona hoće da jede?",
+    "sv": "Vad vill hon äta?",
+    "note": "*jedi!* = ät! *jede* = (hon) äter.",
+    "check": true,
+    "grammar": ["fragor", "da-verb", "oregelbundna"],
     "parts": [
-      { "sr": "Jedi", "sv": "ät!", "base": "jesti", "grammar": ["imperativ"], "form": "imperativ, du-form" },
-      { "sr": "jedi", "sv": "ät!", "base": "jesti", "grammar": ["imperativ"], "form": "imperativ, du-form" }
+      { "sr": "Šta", "sv": "vad", "form": "oböjligt", "grammar": ["fragor"] },
+      { "sr": "ona", "sv": "hon", "form": "nominativ", "base": "ona" },
+      { "sr": "hoće", "sv": "vill", "form": "presens, han/hon/det-form", "base": "htjeti", "note": "*hoću* = jag vill, *hoće* = hon vill.", "grammar": ["presens", "oregelbundna"] },
+      { "sr": "da", "sv": "att", "form": "oböjligt", "grammar": ["da-verb"] },
+      { "sr": "jede", "sv": "äta (hon äter)", "form": "presens, han/hon/det-form", "base": "jesti", "grammar": ["presens", "oregelbundna"] }
     ]
   },
   {
@@ -2206,13 +2210,16 @@
   {
     "id": "l34-s5",
     "lesson": 34,
-    "sr": "Teško je.",
-    "sv": "Det är svårt.",
-    "source": "tatoeba:4992592",
-    "grammar": ["biti", "adjektiv"],
+    "sr": "Da li je ukrštenica teška?",
+    "sv": "Är korsordet svårt?",
+    "note": "*težak → teška*, eftersom *ukrštenica* (korsord) är femininum.",
+    "check": true,
+    "grammar": ["fragor", "biti", "adjektiv"],
     "parts": [
-      { "sr": "Teško", "sv": "svårt", "form": "nominativ singular", "base": "težak", "gender": "n", "grammar": ["adjektiv"] },
-      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] }
+      { "sr": "Da li", "sv": "(gör meningen till en fråga)", "form": "oböjligt", "grammar": ["fragor"] },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "ukrštenica", "sv": "korsordet", "form": "nominativ singular", "base": "ukrštenica", "gender": "f" },
+      { "sr": "teška", "sv": "svår", "form": "nominativ singular", "base": "težak", "gender": "f", "note": "Kvinnlig form, som *ukrštenica*.", "grammar": ["adjektiv"] }
     ]
   },
   {
@@ -2501,13 +2508,15 @@
   {
     "id": "l39-s3",
     "lesson": 39,
-    "sr": "Imaš pravo.",
-    "sv": "Du har rätt.",
-    "source": "tatoeba:3243480",
-    "grammar": ["presens"],
+    "sr": "Prodavnica je pravo.",
+    "sv": "Affären ligger rakt fram.",
+    "note": "*pravo* = rakt fram. Men *Imaš pravo* betyder 'du har rätt'.",
+    "check": true,
+    "grammar": ["biti"],
     "parts": [
-      { "sr": "Imaš", "sv": "du har", "form": "presens, du-form", "base": "imati", "grammar": ["presens"] },
-      { "sr": "pravo", "sv": "rätt", "form": "ackusativ singular", "base": "pravo", "gender": "n", "note": "*imati pravo* = ha rätt, samma som *biti u pravu*." }
+      { "sr": "Prodavnica", "sv": "affären", "form": "nominativ singular", "base": "prodavnica", "gender": "f" },
+      { "sr": "je", "sv": "ligger, är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "pravo", "sv": "rakt fram", "form": "oböjligt" }
     ]
   },
   {

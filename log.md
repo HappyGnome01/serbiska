@@ -454,3 +454,27 @@ Nästa steg: pojkvännen granskar listan, sedan nivåtestet.
 ## [2026-11-15] publish | Omtag utan betyg och animerade räknare
 - Pushat: inget nytt betyg på omtagen i slutet av passet, och löv eller hjärta som flyger till räknarna.
 
+
+## [2026-11-18] content | Onsdagslektion om jul (*Božić*)
+- `data/tutor.json`: 17 nya ord (*česnica, poseban, peći, post, tada, biljna hrana, važno, truditi se, djelo, riječ, misao, porodični, radostan, Badnji dan, grana, hrast, donijeti*), 13 befintliga via `refs` (bl.a. *Božić, slava, Hristos se rodi, crkva, običaj*) och 11 meningar (t-s61–t-s71).
+- Lektionen är skriven som en text, så orden och meningarna är fristående: nya ord övas som ord och hela meningarna i Bygg meningen.
+- Ekaviska gjorda ijekaviska: *hleb → hljeb, pre → prije, mleko → mlijeko, čovek → čovjek, dela → djela, reči → riječi, lepih → lijepih*. Den sista meningen delad i två (*Za Badnji dan donesemo granu hrasta u kuću.* och *Ima još lijepih običaja za Božić.*).
+- `check: true` på aoristen *se rodi* och på *budu*.
+
+
+## [2026-11-18] feature | Grammatik vid fel, tillbaka till samma ställe, 100 hjärtan
+- Bygg meningen: vid fel går orden i den rätta meningen att trycka på för grammatiken.
+- Efter Repetera lektionen och Repetera nivå tar Till stigen dig tillbaka till samma ställe på stigen.
+- Ditt ordförråd, 🍃 och ❤️: orden i bokstavsordning.
+- Fest vid 100 stavade ord: kullerbytta och hjärtregn, en gång (`progress.milestones.spelled100`).
+
+## [2026-11-18] content | Tre meningar bytta
+- l34-s5 *Teško je.* → *Da li je ukrštenica teška?* (Är korsordet svårt?)
+- l7-s5 *Jedi, jedi!* → *Šta ona hoće da jede?* (Vad vill hon äta?)
+- l39-s3 *Imaš pravo.* → *Prodavnica je pravo.* (Affären ligger rakt fram.), byggd på lektionens ord *pravo*.
+- Alla tre är egna meningar och har `check: true`. *ukrštenica* är inte ett ord i appen än.
+
+
+## [2026-11-18] publish | Julektion, grammatik vid fel och 100 hjärtan
+- Pushat: julektionen i Lektioner, tre bytta meningar, grammatik i rätt mening vid fel, tillbaka till samma ställe efter repetition, bokstavsordning och fest vid 100 hjärtan.
+
