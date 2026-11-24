@@ -2111,25 +2111,28 @@ function updateHeader() {
   setCounter("spelledCount", "❤️", spelledWords().length);
 }
 
-// Fest när du kan stava till 100 ord. Sparas i progress.milestones, så att den bara visas en gång.
-// (Fältet är nytt; äldre framsteg saknar det och fungerar som vanligt.)
-const SPELLING_GOAL = 100;
+// Fest varje gång du kan stava till ett nytt hundratal ord (100, 200, 300 …).
+// progress.milestones.spelled = högsta hundratalet som firats, så att varje fest bara visas en gång.
+// Äldre framsteg kan ha spelled100 från när bara 100 firades; det räknas som att 100 är firat.
+const SPELLING_STEP = 100;
 
 function checkSpellingMilestone(before, value) {
   progress.milestones = progress.milestones || {};
-  if (before >= SPELLING_GOAL || value < SPELLING_GOAL || progress.milestones.spelled100) return;
-  progress.milestones.spelled100 = dateStr(new Date());
+  const celebrated = progress.milestones.spelled || (progress.milestones.spelled100 ? SPELLING_STEP : 0);
+  const reached = Math.floor(value / SPELLING_STEP) * SPELLING_STEP;
+  if (reached < SPELLING_STEP || reached <= celebrated || Math.floor(before / SPELLING_STEP) * SPELLING_STEP >= reached) return;
+  progress.milestones.spelled = reached;
   saveProgress();
-  setTimeout(celebrateSpelling, 900);  // Efter att hjärtat flugit upp till räknaren
+  setTimeout(() => celebrateSpelling(reached), 900);  // Efter att hjärtat flugit upp till räknaren
 }
 
-function celebrateSpelling() {
+function celebrateSpelling(count = SPELLING_STEP) {
   const hedgehog = h("div", { class: "hedgehog-flip" });
   hedgehog.innerHTML = HEDGEHOG;
-  showModal("100 ord", [
+  showModal(`${count} ord`, [
     h("div", { class: "flip-stage" }, hedgehog),
-    h("h2", { class: "center" }, "❤️ 100 ord! ❤️"),
-    h("p", { class: "center" }, "Du kan stava till 100 ord på serbiska. Bravo!"),
+    h("h2", { class: "center" }, `❤️ ${count} ord! ❤️`),
+    h("p", { class: "center" }, `Du kan stava till ${count} ord på serbiska. Bravo!`),
     h("p", { class: "center muted" }, h("em", {}, "Svaka čast!"), " (heder åt dig!)")], [], "Hurra!");
   // Hjärtan som regnar över skärmen, om telefonen inte är inställd på minskad rörelse.
   // De läggs i fönstret, eftersom ett öppet fönster ligger överst och annars skulle täcka dem.

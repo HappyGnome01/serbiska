@@ -478,3 +478,17 @@ Nästa steg: pojkvännen granskar listan, sedan nivåtestet.
 ## [2026-11-18] publish | Julektion, grammatik vid fel och 100 hjärtan
 - Pushat: julektionen i Lektioner, tre bytta meningar, grammatik i rätt mening vid fel, tillbaka till samma ställe efter repetition, bokstavsordning och fest vid 100 hjärtan.
 
+
+## [2026-11-24] content | Förslag på 500 nya ord och idé om lektionsindelning
+- `raw/forslag-lektion-101-200.json`: 500 föreslagna ord till lektion 101–200 (inte inlagda i appen). Ord som redan finns i `tutor.json` är utbytta.
+- `raw/Granskning-serbiska.xlsx`: orden och 17 förslag på ändrade meningar, för pojkvännen att granska.
+- `raw/ide-ordning-och-lektioner.md`: idé om att flytta fram vanliga ord och dela in lektionerna tematiskt med 4–8 ord. Tillagd i backloggen i `specs.md`.
+
+## [2026-11-24] feature | Fest vid varje hundratal
+- Festen för stavade ord visas vid 100, 200, 300 och så vidare. `progress.milestones.spelled` sparar högsta firade hundratalet. Äldre `spelled100` räknas som att 100 redan är firat.
+
+
+## [2026-11-24] content | Ordförslagen omgjorda till situationslektioner
+- `raw/forslag-lektion-101-183.json`: samma 500 ord i 83 lektioner med 4–8 ord, byggda kring situationer (t.ex. *Komma på besök*, *Betala*, *Hos läkaren*). Lika ord och motsatspar ligger i olika lektioner.
+- `raw/Granskning-serbiska.xlsx` uppdaterad, med kolumnen Tidigare lektion. `raw/forslag-lektion-101-200.json` är den gamla versionen.
+- `raw/forslag-lektion-101-200.json` borttagen (ersatt av `raw/forslag-lektion-101-183.json`).

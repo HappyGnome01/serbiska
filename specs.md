@@ -30,7 +30,7 @@ Flikarna ligger alltid längst ner på skärmen, på alla sidor, och visas som i
 - **Förstoringsglas:** Navigering.
 - **Krona:** Framsteg.
 
-Raden överst ligger kvar när du scrollar. Bredvid rubriken Serbiska står 🦔 med din lektion, 🔥 med antal dagar i rad och 🍃 med antal ord du kan: ord vars senaste betyg är Lätt eller Bra, och ❤️ med antal ord du kan stava: ord vars senaste betyg i skrivövningen är Lätt eller Bra. När ❤️ når 100 ord visas en gång ett firande: igelkotten gör en kullerbytta, hjärtan regnar över skärmen och det står *Svaka čast!* (sparas i `progress.milestones`). När ett ord kommer in i 🍃 eller ❤️ flyger ett litet löv eller hjärta från knappen du tryckte på upp till räknaren, som studsar till. Minskningar animeras inte, och med minskad rörelse på telefonen studsar bara räknaren. Ett tryck öppnar ett fönster med mer information:
+Raden överst ligger kvar när du scrollar. Bredvid rubriken Serbiska står 🦔 med din lektion, 🔥 med antal dagar i rad och 🍃 med antal ord du kan: ord vars senaste betyg är Lätt eller Bra, och ❤️ med antal ord du kan stava: ord vars senaste betyg i skrivövningen är Lätt eller Bra. Varje gång ❤️ når ett nytt hundratal (100, 200, 300 …) visas ett firande: igelkotten gör en kullerbytta, hjärtan regnar över skärmen och det står *Svaka čast!*. Högsta firade hundratalet sparas i `progress.milestones.spelled`, så att varje fest bara visas en gång. När ett ord kommer in i 🍃 eller ❤️ flyger ett litet löv eller hjärta från knappen du tryckte på upp till räknaren, som studsar till. Minskningar animeras inte, och med minskad rörelse på telefonen studsar bara räknaren. Ett tryck öppnar ett fönster med mer information:
 - Fönstren har två lika stora knappar längst ner: 🦔 Visa på stigen, 🔥 Se framsteg, 🍃 och ❤️ Träna, var och en bredvid Stäng.
 - **🦔:** lektionen du är på, dess tema, var på nivån du är, hur många som är kvar på nivån, avklarade och överhoppade lektioner, och en knapp till stigen.
 - **🔥:** om du gjort ett pass idag, de senaste sju dagarna, längsta sviten och antal dagar du pluggat.
@@ -147,3 +147,4 @@ GitHub Pages från ett publikt repo. `raw/` publiceras aldrig (`.gitignore`). Se
 - [x] Ikon: igelkottansikte på hemskärmen (`apple-touch-icon.png`, ritas av `tools/make-icon.ps1`)
 - [ ] Offline-läge (PWA)
 - [ ] Ta bort ord som strukits ur data från sparade framsteg
+- [ ] Ny ordning på orden och lektioner med 4–8 ord byggda kring situationer i stället för alltid 5 (se `raw/ide-ordning-och-lektioner.md`)
