@@ -7,7 +7,7 @@
 const MIN_REVIEWS = 3;            // Minsta antal repetitioner per pass
 const MAX_REVIEWS = 15;           // Högsta antal repetitioner per pass
 const WORDS_PER_REVIEW = 4;       // En extra repetition per så här många ord att befästa
-const NEW_PER_SESSION = 5;        // Nya ord per pass
+const BASE_NEW_WORDS = 5;         // Så många nya ord ryms i ett vanligt pass. Fler ger färre repetitioner.
 const NEW_WRITE_PER_SESSION = 3;  // Ord som går in i skrivövningen för första gången, per pass
 const MAX_WRITE_PER_SESSION = 6;  // Högst så många skrivuppgifter per pass, räknas in i MAX_REVIEWS
 const SENTENCES_PER_SESSION = 5;  // Meningar per pass
@@ -262,6 +262,31 @@ function countGrades() {
   return counts;
 }
 
+// ---------- Ny lektionsordning (version 2) ----------
+// I november 2026 delades alla ord om i lektioner efter situation, med 4–8 ord per lektion.
+// Orden behöll sina id, så betygen finns kvar. Lektionsnumren har nytt innehåll, så sparade pass
+// och din plats räknas om en gång:
+// - gamla pass behålls för sviten och grafen, men pekar inte längre på en lektion
+// - en ny lektion där du redan sett alla ord räknas som gjord (markerad, räknas inte i sviten)
+// - din plats blir den första lektionen som inte är gjord
+const CURRICULUM_VERSION = 2;
+const UNCHANGED_LESSONS = 0;
+
+function migrateCurriculum() {
+  if ((progress.curriculum || 1) >= CURRICULUM_VERSION) return;
+  progress.sessions = (progress.sessions || []).map(s =>
+    s.lesson > UNCHANGED_LESSONS ? { ...s, oldLesson: s.lesson, lesson: null } : s);
+  const today = dateStr(new Date());
+  const lessons = [...new Set(WORDS.map(w => w.lesson))].filter(l => l > UNCHANGED_LESSONS).sort((a, b) => a - b);
+  const done = lessons.filter(l => WORDS.filter(w => w.lesson === l).every(w => progress.words[w.id]));
+  done.forEach(l => progress.sessions.push({ date: today, lesson: l, reviewed: 0, newWords: 0, marked: true, migrated: true }));
+  if (progress.currentLesson > UNCHANGED_LESSONS || done.length) {
+    progress.currentLesson = lessons.find(l => !done.includes(l)) || lessons[lessons.length - 1] + 1;
+  }
+  progress.curriculum = CURRICULUM_VERSION;
+  saveProgress();
+}
+
 // Äldre framsteg saknar betyg per dag. Historiken byggs då upp ur senaste betyget och
 // dagen det gavs, så den blir en uppskattning: tidigare betyg på samma ord är inte sparade.
 function seedGradeDays() {
@@ -334,10 +359,30 @@ function writingWords(newWords) {
   return [...due, ...starting].slice(0, MAX_WRITE_PER_SESSION);
 }
 
+// Meningarna i en lektion: först de som tillsammans täcker flest av lektionens ord, sedan resten.
+// Ungefär hälften så många meningar som nya ord, minst 3 och högst SENTENCES_PER_SESSION.
+function lessonSentences(lesson, newWords) {
+  const pool = SENTENCES.filter(s => s.lesson === lesson);
+  const count = Math.min(SENTENCES_PER_SESSION, Math.max(3, Math.ceil(newWords.length / 2)));
+  const left = new Set(newWords);
+  const picked = [];
+  while (picked.length < count && pool.length > picked.length) {
+    const rest = pool.filter(s => !picked.includes(s));
+    const gain = s => newWords.filter(w => left.has(w) && wordPositions(s, w).size > 0).length;
+    const best = rest.reduce((a, b) => gain(b) > gain(a) ? b : a);
+    picked.push(best);
+    newWords.forEach(w => { if (wordPositions(best, w).size > 0) left.delete(w); });
+  }
+  return picked;
+}
+
 function buildSession() {
   const lesson = currentLesson();
-  const newWords = WORDS.filter(w => w.lesson === lesson).slice(0, NEW_PER_SESSION);
+  // Alla ord i lektionen är nya ord. Lektionerna har 4–8 ord.
+  const newWords = WORDS.filter(w => w.lesson === lesson);
   const write = writingWords(newWords);
+  // Många nya ord ger ett längre pass, så då blir det färre repetitioner: två färre per ord över fem
+  const fewer = Math.max(0, newWords.length - BASE_NEW_WORDS) * 2;
 
   // Ett ord som ska skrivas visas inte också från serbiska till svenska, då skulle svaret avslöjas.
   // Ord du senast gav Lätt repeteras inte här, bara i skrivövningen.
@@ -346,12 +391,12 @@ function buildSession() {
       const [p, q] = [progress.words[a.id], progress.words[b.id]];
       return reviewRank(p) - reviewRank(q) || p.due - q.due;
     })
-    .slice(0, Math.min(reviewCount(), MAX_REVIEWS - write.length));
+    .slice(0, Math.max(MIN_REVIEWS, Math.min(reviewCount(), MAX_REVIEWS - write.length) - fewer));
 
   if (!lesson) {
     return { review, write, newWords: [], sentences: shuffle(SENTENCES).slice(0, SENTENCES_PER_SESSION), lesson: null };
   }
-  const sentences = SENTENCES.filter(s => s.lesson === lesson).slice(0, SENTENCES_PER_SESSION);
+  const sentences = lessonSentences(lesson, newWords);
   return { review, write, newWords, sentences, lesson, theme: newWords[0].theme };
 }
 
@@ -369,9 +414,8 @@ function sentenceParts(sentence) {
 
 // Nya ord testas i blandad ordning, men det ord du såg sist kommer inte först,
 // annars testas bara korttidsminnet
-function quizOrder(newWords) {
+function quizOrder(newWords, last = newWords[newWords.length - 1]) {
   const order = shuffle(newWords);
-  const last = newWords[newWords.length - 1];
   if (order.length > 1 && order[0] === last) [order[0], order[1]] = [order[1], order[0]];
   return order;
 }
@@ -388,8 +432,11 @@ function startSession() {
     else queue.push({ type: "review", word: w });
   });
   shuffle(session.write).forEach(w => queue.push({ type: "write", word: w }));   //         ...och skriv ord du kan
-  session.newWords.forEach(w => queue.push({ type: "intro", word: w }));         // Steg 2: nya ord
-  quizOrder(session.newWords).forEach(w => queue.push({ type: "quiz", word: w })); //         ...och testa dem
+  // Steg 2: nya ord. Ord du redan sett (t.ex. från före den nya lektionsordningen) presenteras inte igen,
+  // men testas som de andra.
+  const unseen = session.newWords.filter(w => !progress.words[w.id]);
+  unseen.forEach(w => queue.push({ type: "intro", word: w }));
+  quizOrder(session.newWords, unseen[unseen.length - 1]).forEach(w => queue.push({ type: "quiz", word: w })); // ...och testa dem
   session.sentences.forEach(s => queue.push({ type: "read", sentence: s }));     // Steg 3: läs meningar
   session.sentences.filter(s => sentenceParts(s).length >= 2)
     .forEach(s => queue.push({ type: "build", sentence: s }));                   //         ...och bygg dem
@@ -678,7 +725,7 @@ function wordKind(w) {
 }
 
 function sharesCategory(a, b) {
-  return CATEGORIES.some(c => c.lessons && c.lessons.includes(a.lesson) && c.lessons.includes(b.lesson));
+  return CATEGORIES.some(c => c.words && c.words.includes(a.id) && c.words.includes(b.id));
 }
 
 // Högre poäng = lättare att förväxla med rätt svar
@@ -1819,11 +1866,12 @@ function undoPlacement() {
 
 // ---------- Träna ----------
 function categoryWords(category) {
-  return WORDS.filter(w => (category.lessons || []).includes(w.lesson));
+  // Kategorierna pekar på ord och meningar med id, så att de inte ändras när lektionerna flyttas
+  return WORDS.filter(w => (category.words || []).includes(w.id));
 }
 
 function categorySentences(category) {
-  return SENTENCES.filter(s => category.sentences ? category.sentences.includes(s.id) : category.lessons.includes(s.lesson));
+  return SENTENCES.filter(s => (category.sentences || []).includes(s.id));
 }
 
 // Ord du senast tyckte var svåra eller inte kunde. Bara ord du betygsatt räknas.
@@ -2080,6 +2128,7 @@ function importProgress(file) {
     if (!data.words || !data.sessions) throw new Error("fel format");
     if (confirm("Ersätta dina nuvarande framsteg med innehållet i filen?")) {
       progress = data;
+      migrateCurriculum();  // En äldre export har den gamla lektionsordningen
       saveProgress();
       seedGradeDays();
       showDashboard();
@@ -2242,6 +2291,7 @@ Promise.all([
   TUTOR_WORDS = [...(tutor.refs || []).map(id => words.find(w => w.id === id)).filter(Boolean), ...(tutor.words || [])];
   TUTOR_SENTENCES = tutor.sentences || [];
   ALL_WORDS = [...words, ...(tutor.words || [])];
+  migrateCurriculum();
   SENTENCES = sentences;
   GRAMMAR = grammar;
   CATEGORIES = categories;

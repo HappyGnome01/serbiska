@@ -45,7 +45,7 @@ Raden överst ligger kvar när du scrollar. Bredvid rubriken Serbiska står 🦔
 
 ## Träna
 - Fliken **Träna** har runda knappar i fyra grupper: Extralektioner, Ämnen, Grammatik och Småord. Extralektioner har tre knappar: Svåra ord, Lektioner och Skriv ord.
-- **Skriv ord** (✏️) är ett pass med bara skrivuppgifter (svenska → serbiska), högst 8 ord. Orden är de du förstår (senaste betyg Lätt eller Bra) men inte redan gett Lätt i skrivövningen. Ord du aldrig skrivit kommer först, sedan ord där skrivschemat säger att det är dags. Ringen visar hur stor andel av orden du förstår som du också kan stava. Betygen räknas i ❤️ och aktivt ordförråd. Kategorierna finns i `data/categories.json` och pekar på lektioner eller på enskilda meningar.
+- **Skriv ord** (✏️) är ett pass med bara skrivuppgifter (svenska → serbiska), högst 8 ord. Orden är de du förstår (senaste betyg Lätt eller Bra) men inte redan gett Lätt i skrivövningen. Ord du aldrig skrivit kommer först, sedan ord där skrivschemat säger att det är dags. Ringen visar hur stor andel av orden du förstår som du också kan stava. Betygen räknas i ❤️ och aktivt ordförråd. Kategorierna finns i `data/categories.json` och pekar på ord och meningar med id, så att de inte ändras när lektionerna flyttas. De nya orden från lektionsomgörningen ingår inte i några kategorier än.
 - Ringarna har samma ljusa bakgrund inuti som korten. **Ringen** visar hur stor andel av kategorins ord du kan (Lätt eller Bra). Vid en kategori som bara har meningar visar ringen meningar du byggt rätt. Vid Svåra ord visar ringen andelen betygsatta ord som inte är svåra.
 - **Alla ord** i en kategori kan övas, även från lektioner du inte nått. Ord du aldrig sett presenteras innan frågan. Undantag: **Svåra ord** består bara av ord du senast gav Kunde inte eller Svårt.
 - **Lektioner** (🎓) övar ord och meningar från onsdagslektionerna med en serbisktalande lärare. De ligger i `data/tutor.json`, utanför stigen, och fylls på allt eftersom. Ord som redan finns i appen pekas ut med `refs` och delar betyg med samma ord på stigen. Ringen visar andelen av orden du kan. Utan ord står det "Inga ord än" och knappen går inte att trycka på. Orden får betyg som andra ord och räknas i 🍃, ❤️, cirklarna, Ditt ordförråd, Din utveckling och Svåra ord. Ord du kan (Lätt eller Bra) kommer med i skrivövningen i dagens pass, men nya ord från lektionerna läggs inte in i passet och flyttar dig inte på stigen.
@@ -68,7 +68,7 @@ När sista lektionen på en nivå blir gjord visas ett fönster där igelkotten 
    - **Skriv på serbiska:** ord du kan (senaste betyg Bra eller Lätt när du översätter till svenska) får ett eget skrivschema, skilt från att känna igen ordet. Du ser svenskan och skriver serbiskan, med knappar för *č ć š ž đ*. Skrivuppgifter som det är dags för kommer först, sedan högst 3 ord per pass som skrivs för första gången, i lektionernas ordning. Högst 6 skrivuppgifter per pass, och de räknas in i gränsen på 15 repetitioner. Ett ord som ska skrivas visas inte samma pass från serbiska till svenska.
    - **Rättning:** stor bokstav och skiljetecken räknas inte. Saknade *č ć š ž đ* godkänns men stavningen visas. Former i noten (*Man:*, *Artigt:*, *Även:*) och ord med samma svenska betydelse godkänns. Ekavisk form godkänns med en kommentar. En bokstav fel i ett ord på minst 5 bokstäver räknas som Svår. Annars räknas det som Kan inte och ordet kommer tillbaka senare i passet.
    - **Omtag i slutet av passet:** ett ord du inte kunde (fel svar eller Kan inte) kommer tillbaka en gång sist i passet. Då frågar appen inte efter betyg igen: betyget du gav första gången står kvar. Repetitionen visar bara *Visa svaret* och *Nästa*, och flervalsfrågan och skrivövningen säger *Nu satt det!* eller visar rätt svar, följt av *Fortsätt*.
-2. **Nya ord – 5 ord** från lektionen du är på. Efter passet går appen till nästa lektion. Orden testas i blandad ordning, men det ord som visades sist testas aldrig först.
+2. **Nya ord – alla ord (4–8)** i lektionen du är på. Ord du redan sett presenteras inte igen men testas. Lektionerna är byggda kring en situation. Har lektionen fler än 5 ord blir det två repetitioner färre per extra ord, men minst 3. Meningarna i passet är ungefär hälften så många som orden (minst 3, högst 5) och väljs så att de tillsammans täcker så många av lektionens ord som möjligt. Efter passet går appen till nästa lektion. Orden testas i blandad ordning, men det ord som visades sist testas aldrig först.
    - Presentation: ordet, kyrilliska, översättning, tips.
    - Flervalsfråga: "Vad betyder ordet?" (4 alternativ). De fel svaren väljs bland ord som liknar rätt svar i stavning, tema, kategori eller ordtyp, med lite slump. Rätt → grön bock i blank 3D-stil på svaret (längst till höger, sticker upp lite ovanför fältet) och "Hur lätt var det?" i samma stil som rubriken, sedan Svår/Bra/Lätt. Fel → rött kryss på det valda svaret, rätt svar blir grönt, texten "Inte riktigt – ordet kommer tillbaka strax." i rubrikstil. Räknas som "Kan inte" och frågan kommer tillbaka sist.
 3. **Meningar – 5 meningar** med lektionens ord.
@@ -84,7 +84,8 @@ Ord som får "Kunde inte" visas igen senare i samma pass (en gång) och först i
 När alla lektioner är klara visas bara repetition och slumpade meningar, tills nya lektioner läggs till.
 
 ## Navigering
-- En nivå är 7 lektioner. Med 100 lektioner blir det 15 nivåer, och den sista har 2 lektioner.
+- En nivå är 7 lektioner. Med 166 lektioner blir det 24 nivåer, och den sista har 5 lektioner. Nivåerna kan ha olika många ord, eftersom lektionerna har 4–8 ord.
+- **Lektionsordningen (version 2, 2026-11-26):** alla ord är indelade efter situation, med kärnord tidigt (*ti, sam/je, i, moj/tvoj, on/ona* redan i lektion 1–5) och sedan hemma, ute, och sist samtal och kultur. Sparade framsteg konverteras en gång (`progress.curriculum`): gamla pass finns kvar för sviten och grafen men pekar inte på någon lektion, nya lektioner där alla ord redan är sedda räknas som gjorda, och platsen blir första lektionen som inte är gjord. Ord du redan sett presenteras inte igen som nya ord, men testas i flervalsfrågan.
 - Fliken **Navigering** visar alla nivåer med nivånummer, teman och en bar med hur många lektioner som är klara. Klar betyder att du gjort ett pass på lektionen, så överhoppade lektioner räknas inte. En helt klar nivå är lila och nivån du är på ljusare lila.
 - Överst står en bar, utan text och direkt på bakgrunden, med hur många lektioner du gjort av alla. Den ser ut som barerna på nivåkorten.
 - Ett tryck på en nivå öppnar ett fönster med nivåns lektioner: nummer, tema, läge (✓ gjord, 🦔 du är här, ↷ överhoppad) och lektionens ord. Ett tryck på en lektion visar den på stigen under Idag. Din lektion ändras inte.
@@ -123,7 +124,7 @@ Intervall: 1 dag → 6 dagar → föregående × "lätthet" (startar på 2,5, mi
   - En statisk sida (GitHub Pages) kan inte skriva till JSON-filerna. Därför sparas framsteg lokalt.
   - På iPhone har appen på hemskärmen en egen lagring, skild från Safari.
   - Om framsteg inte kan sparas eller läsas visas en röd varning överst.
-- Nu: 100 lektioner, 500 ord, 500 meningar.
+- Nu: 166 lektioner, 1000 ord, 552 meningar. Lektion 1–20 har en mening till varje ord, och 25 lektioner längre fram saknar meningar än (första: L39).
 - **Källor:** lektion 11–60 bygger på frekvenslistan och Wiktionary (CC BY-SA 4.0) och på meningar från Tatoeba (CC BY 2.0 FR). Lektion 61–100 är Claudes egna ordval och meningar, märkta `check` tills de är granskade. Materialet hämtas när lektioner skapas och sparas i `data/`, appen anropar inga externa tjänster. Källorna anges under Framsteg.
 
 ## Teknik
@@ -147,4 +148,7 @@ GitHub Pages från ett publikt repo. `raw/` publiceras aldrig (`.gitignore`). Se
 - [x] Ikon: igelkottansikte på hemskärmen (`apple-touch-icon.png`, ritas av `tools/make-icon.ps1`)
 - [ ] Offline-läge (PWA)
 - [ ] Ta bort ord som strukits ur data från sparade framsteg
-- [ ] Ny ordning på orden och lektioner med 4–8 ord byggda kring situationer i stället för alltid 5 (se `raw/ide-ordning-och-lektioner.md`)
+- [x] Ny ordning på orden och lektioner med 4–8 ord byggda kring situationer (2026-11-26)
+- [ ] Meningar till lektion 21 och framåt, i omgångar om 10
+- [ ] Pojkvännen granskar de 500 nya orden (`raw/Granskning-serbiska (1).xlsx`, fliken Nya ord)
+- [ ] Lägg in de nya orden i kategorierna under Träna

@@ -39,7 +39,7 @@ En webbapp för att lära sig **serbiska** på 5–10 minuter per dag.
 | `tools/make-icon.ps1` | Ritar ikonen. Kör igen om den ska ändras. |
 | `tools/make-audio.ps1` | Skapar ljudfilerna med Azure Speech. Nyckeln läggs i miljövariabler, aldrig i en fil. |
 | `data/tutor.json` | Ord och meningar från onsdagslektionerna: `{ refs: [...], words: [...], sentences: [...] }`. Övas under Träna → Lektioner, ligger utanför stigen. |
-| `data/categories.json` | Kategorierna under Träna. Nya lektioner och meningar i dåtid eller framtid läggs till här. |
+| `data/categories.json` | Kategorierna under Träna. Pekar på ord och meningar med id (`words`, `sentences`), inte på lektionsnummer. Nya ord och meningar som passar en kategori läggs till här. |
 | `specs.md` | Vad appen ska göra |
 | `process.md` | Hur vi arbetar, steg för steg |
 | `log.md` | Logg över allt som gjorts (bara tillägg, inget raderas) |
@@ -55,14 +55,20 @@ En webbapp för att lära sig **serbiska** på 5–10 minuter per dag.
 - `parts` förklarar meningens delar ord för ord, i meningens ordning: `{ sr, sv, form, base?, gender?, note?, grammar?, check? }`. `sr` är ett eller flera ord ur meningen som de står där (*je prošao*), `sv` betydelsen här, `form` formen på svenska (*nominativ singular*, *presens, jag-form*, *dåtid, han/den-form (manlig)*, *imperativ, du-form*, *oböjligt*), `base` grundformen (*proći*, *kafa*; utelämnas bara för oböjliga ord), `gender` `m`, `f` eller `n` för substantiv, adjektiv och dåtidsformer. Täck alla ord i meningen. Alla meningar har `parts`, och nya meningar ska få det när de läggs till. `form` skrivs med fackord i datan; appen visar vardagliga namn (grundform, objektform, av-form …).
 **grammar.json**: `{ id, title, lessons, text, examples, check? }`, där `lessons` är lektionerna där regeln tas upp, `text` en lista med stycken och `examples` par av serbiska och svenska.
 - `grammar` i ord och meningar listar id från `grammar.json` som gäller just det ordet eller den meningen. Det är det appen visar. Koppla bara det som syns i ordet eller meningen: *danas* får ingen, *Idem kući* får `presens`, `oregelbundna` och `kuci`. Nya ord och meningar ska få fältet när de läggs till.
-- id-format: `l<lektion>-<ord-utan-diakritiska-tecken>` och `l<lektion>-s<nummer>`.
+- **id ändras aldrig**, inte ens när ett ord eller en mening flyttas till en annan lektion: sparade betyg hänger på id. Därför stämmer siffran i id inte alltid med `lesson`. Nya ord: `l<lektion>-<ord-utan-diakritiska-tecken>` (lägg till en siffra om id:t redan finns). Nya meningar: `n<lektion>-s<nummer>`.
 - **tutor.json** (onsdagslektionerna): samma fält som words och sentences men utan `lesson`, och med `date` (lektionens datum, `ÅÅÅÅ-MM-DD`). id-format: `t-<ord-utan-diakritiska-tecken>` och `t-s<nummer>`. Meningar får `parts` och `"source": "lektion"`. Ord som redan finns i `words.json` läggs i `refs` (deras id) i stället för att dupliceras, så att de delar betyg och inte dyker upp två gånger i flervalsfrågor. Ge inte ett nytt ord samma svenska översättning som ett befintligt. Läraren skriver ekaviskt: gör om till ijekaviska och skriv den ekaviska formen i `note`. Översätt till svenska. Inga namn eller privata detaljer.
 - Skriv **bara latin** i `sr`. Appen gör kyrilliska.
-- En lektion = **5 ord + 5 meningar**. Meningarna använder lektionens ord och i övrigt helst bara tidigare ord.
+- En lektion = **4–8 ord kring en situation** (t.ex. "Bestämma en tid"), och ungefär **hälften så många meningar** som ord. Varje ord ska finnas i minst en mening i sin lektion, och en mening får gärna ha flera av lektionens ord. Meningarna använder lektionens ord och i övrigt helst bara tidigare ord, och är helst 4–7 ord långa.
+- **Sprid ut lika ord:** veckodagar, färger, siffror och motsatspar läggs 2–3 åt gången i olika lektioner, inte alla i samma.
+- **Ordningen** finns i `words.json` (`lesson` och `theme`). Alla lektioner gjordes om 2026-11-26. Lektioner som saknar meningar får dem i omgångar om 10, före där hon är på stigen.
+- De 500 orden från förslaget har `"check": true` tills pojkvännen granskat dem.
 - **Nybörjarnivå:** korta meningar, vanliga ord, fraser som helheter ("chunks", t.ex. *drago mi je*) snarare än grammatikregler.
 - Teman utgår från verkliga situationer med familj och vänner.
 - **Ijekaviska former.** Skriv ekavisk form i `note` när den skiljer sig.
-- **Ordval som granskats:** *kuvam* (inte kuham), *juče* (inte jučer), *sto* (inte stol), *Vaskrs* före Uskrs, *prodavnica* före trgovina, *marka* (inte dinar), *avgust* (inte august), *vidjećemo* (inte vidjet ćemo), *snaja* före snajka och snaha, *Izvini?* eller *Molim?* (inte Izvini, molim?), *dobro došli* (inte dobrodošli), *nazdravlje* (inte na zdravlje).
+- **Ordval som granskats:** *kuvam* (inte kuham), *juče* (inte jučer), *sto* (inte stol), *Vaskrs* före Uskrs, *prodavnica* före trgovina, *marka* (inte dinar), *avgust* (inte august), *vidjećemo* (inte vidjet ćemo), *snaja* före snajka och snaha, *Izvini?* eller *Molim?* (inte Izvini, molim?), *dobro došli* (inte dobrodošli), *nazdravlje* (inte na zdravlje), *prekasno* (inte previše kasno), *pričam* före *govorim* i vardagligt tal, *Ne pričam dobro srpski* (inte govorim malo srpski), *siđi* för att komma ner, *još* före *nije* (*Voz još nije stigao*).
+- **Da + presens:** efter *želim, mogu, hoću* skriver vi *da* + nutid (*želi da radi*), som serber oftast säger. Infinitiv (*želi raditi*) är också rätt men vanligare i Kroatien och delar av Bosnien.
+- **Ton:** undvik meningar som låter irriterade eller som order. *U čemu je problem?* hellre än *Koji je tvoj problem?*, och *molim te* med uppmaningar.
+- **Språk och identitet:** vilket språk man säger att man talar (*srpski, bosanski*) hänger ihop med identitet. Appen lär ut *srpski*.
 - **Informellt:** *molim te*, inte bara *molim*, när man ber någon man säger du till om något.
 - **Feminina former** när användaren pratar om sig själv (*sita sam, umorna, sretna*).
 - Skriv grammatiktips i `note` när ett ord böjs (t.ex. *kafa → kafu*).
@@ -80,7 +86,7 @@ Wikin är en kunskapsbas som **du underhåller**: hon läser, du skriver. Den v�
 ### Arbetsflöden
 - **Ingest** ("ingest raw/fil.md"): läs filen → föreslå vad som ska bli nya ord, meningar och wikisidor → efter ok: uppdatera `data/`, `wiki/` och `wiki/index.md` → logga.
 - **Query** (frågor om serbiska, t.ex. "varför blir kafa kafu?"): svara utifrån `wiki/` först. Erbjud att spara bra svar som en ny wikisida.
-- **Lint** ("kör lint"): kontrollera att JSON är giltig, att varje lektion har 5+5, dubbletter, ekaviska former som smugit in, saknade `note` vid böjning, att `wiki/index.md` stämmer och att länkar fungerar. Rapportera, ändra inget utan ok.
+- **Lint** ("kör lint"): kontrollera att JSON är giltig, att varje lektion har 4–8 ord och att varje ord finns i minst en mening i sin lektion, dubbletter, ekaviska former som smugit in, saknade `note` vid böjning, att `wiki/index.md` stämmer och att länkar fungerar. Rapportera, ändra inget utan ok.
 
 ## Logg
 `log.md` är append-only. Format:

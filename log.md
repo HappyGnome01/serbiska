@@ -492,3 +492,35 @@ Nästa steg: pojkvännen granskar listan, sedan nivåtestet.
 - `raw/forslag-lektion-101-183.json`: samma 500 ord i 83 lektioner med 4–8 ord, byggda kring situationer (t.ex. *Komma på besök*, *Betala*, *Hos läkaren*). Lika ord och motsatspar ligger i olika lektioner.
 - `raw/Granskning-serbiska.xlsx` uppdaterad, med kolumnen Tidigare lektion. `raw/forslag-lektion-101-200.json` är den gamla versionen.
 - `raw/forslag-lektion-101-200.json` borttagen (ersatt av `raw/forslag-lektion-101-183.json`).
+
+## [2026-11-26] content | Pojkvännens granskning av 17 meningar
+- Källa: `raw/Granskning-serbiska (1).xlsx`, fliken Meningar. Orden är inte granskade än.
+- Bytta: l38-s3 *Voz još nije stigao.*, l21-s3 *Prekasno je.*, l40-s3 *Siđi dolje!*, l23-s3 *To je naše.*, l13-s4 *Čak i dijete to zna.*, l51-s3 *U čemu je problem?*, l54-s3 *Stvarno? Ne mogu da vjerujem!*, l30-s5 *Donesi vino, molim te.*, l52-s2 *Ne mogu da živim bez kafe.*, l35-s1 *Imam bijelu mačku.*, l34-s5 *Da li je srpski težak?*, l43-s4 *Ja plaćam!*, l17-s5 *Brojim od jedan do deset.*, l35-s2 *On ima crne oči.*, l48-s4 *Ona želi da radi u bolnici.*
+- l42-s1 *Govorim bosanski.* → *Ne pričam dobro srpski.* *govorim* fick en note om att *pričam* är vanligare.
+- Behållen: l96-s2 *Ovo ljeto idemo na more.* (låter mest naturlig enligt granskningen), utan `check`. *Ovog ljeta* och *Ljetos* står i noten.
+- Gamla ordföljder som `alt` där granskningen sa att båda går: l38-s3, l13-s4, l30-s5.
+- `CLAUDE.md`: nya regler om *pričam*, *prekasno*, *siđi*, *još nije*, *da* + presens, ton och språk och identitet.
+
+
+## [2026-11-26] content | Ny lektionsordning efter situation
+- 1000 ord (stigens 500 och de 500 föreslagna) i 167 lektioner med 4–8 ord kring en situation. Lektion 1–8 oförändrade. Kärnord tidigt (*sam/si/je, ti, kako, i, u, na, moj/tvoj*). Lika ord (siffror, veckodagar, månader, färger) utspridda. Orden behöll sina id.
+- Meningarna flyttade automatiskt till första lektionen där alla deras ord finns. Meningarna i lektion 1–8 ligger kvar.
+- 33 nya meningar (`n3-s1` till `n20-s3`) så att varje ord i lektion 1–20 har en mening, med flera av lektionens ord per mening. Alla har `check: true`.
+- De 500 nya orden har `check: true` tills de är granskade.
+- `categories.json` pekar på ord- och menings-id i stället för lektionsnummer. `grammar.json`: `lessons` omräknade.
+
+## [2026-11-26] feature | 4–8 ord per lektion och konvertering av framsteg
+- Alla ord i lektionen är nya ord (spärren på 5 borttagen). Två repetitioner färre per ord över fem, minst 3. Meningarna i passet väljs så att de täcker lektionens ord, ungefär hälften så många som orden.
+- `migrateCurriculum()`: konverterar sparade framsteg en gång (`progress.curriculum = 2`). Gamla pass på lektion över 8 blir utan lektion (sviten finns kvar), nya lektioner med bara sedda ord räknas som gjorda, platsen räknas om. Körs också vid import av en äldre export.
+- `CLAUDE.md`: nya regler för lektioner (4–8 ord, ungefär hälften så många meningar, sprid ut lika ord) och att id aldrig ändras.
+
+
+## [2026-11-26] content | Lektion 1–8 med i omgörningen
+- Lektion 1–8 hade lämnats orörda av misstag. Nu ingår de: kärnorden kommer redan i lektion 1–5 (*ti* i 1, *i* i 2, *sam/je* i 3, *moj/tvoj* i 4, *on/ona/si* i 5). Totalt 166 lektioner.
+- Alla meningar, även de i gamla lektion 1–8, flyttade till första lektionen där alla deras ord finns. 19 nya meningar (`n1-s1` till `n20-s5`) så att varje ord i lektion 1–20 har en mening.
+- Konverteringen räknar om alla gamla pass. Ord man redan sett presenteras inte igen som nya ord men testas i flervalsfrågan.
+
+
+## [2026-11-26] publish | Ny lektionsordning
+- Pushat: 166 situationslektioner med 1000 ord, meningar till lektion 1–20, pojkvännens granskning av 17 meningar och konvertering av sparade framsteg.
+
