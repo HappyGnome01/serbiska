@@ -10,7 +10,8 @@
     "l1-kako-si", "l69-casa", "l70-solja", "l6-kafa", "l6-caj", "l80-cipele", "l30-secer", "l30-so",
     "l9-gdje", "l10-ovdje", "l50-bas", "l71-zanimljivo", "l33-dobar",
     "l58-bozic", "l8-slava", "l98-hristos-se-rodi", "l98-vaistinu-se-rodi", "l6-hljeb", "l70-kolac", "l28-riba",
-    "l96-praznik", "l58-crkva", "l58-obicaj", "l53-prije", "l7-jos", "l34-lijep"
+    "l96-praznik", "l58-crkva", "l58-obicaj", "l53-prije", "l7-jos", "l34-lijep",
+    "l86-ti", "l22-vi", "l51-kako", "l2-da", "l49-i", "l2-ne", "l3-ja", "l61-sam", "l86-ovo", "l61-je", "l88-da-li", "l88-mozes-li", "l127-putujem", "l138-spremam", "l22-mi", "l1-hvala", "l88-imas-li", "l61-si", "l86-to", "l22-on", "l51-koji", "l52-za", "l180-vazan", "l52-od", "l89-idemo"
   ],
   "words": [
     { "id": "t-spavati", "date": "2026-11-11", "sr": "spavati", "sv": "sova", "note": "*spavam* = jag sover, *spavala sam* = jag sov.", "grammar": ["presens"] },

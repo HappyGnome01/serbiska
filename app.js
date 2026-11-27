@@ -350,11 +350,13 @@ function currentLesson() {
 
 // Skrivuppgifter: först ord vars skrivschema säger att det är dags, sedan högst 3 ord som går in
 // i skrivövningen för första gången. De ord du kan (Bra eller Lätt) tas i den ordning de står i lektionerna.
-function writingWords(newWords) {
+// Bara ord från lektioner före din lektion på stigen. Ord från onsdagslektionerna övas under Träna → Skriv ord.
+function writingWords(newWords, lesson = currentLesson()) {
   const writing = progress.writing || {};
-  const due = ALL_WORDS.filter(w => writing[w.id] && writing[w.id].due <= Date.now())
+  const pool = WORDS.filter(w => !lesson || w.lesson < lesson);
+  const due = pool.filter(w => writing[w.id] && writing[w.id].due <= Date.now())
     .sort((a, b) => writing[a.id].due - writing[b.id].due);
-  const starting = ALL_WORDS.filter(w => !writing[w.id] && !newWords.includes(w) &&
+  const starting = pool.filter(w => !writing[w.id] && !newWords.includes(w) &&
     progress.words[w.id] && progress.words[w.id].lastGrade >= 4).slice(0, NEW_WRITE_PER_SESSION);
   return [...due, ...starting].slice(0, MAX_WRITE_PER_SESSION);
 }
@@ -386,7 +388,9 @@ function buildSession() {
 
   // Ett ord som ska skrivas visas inte också från serbiska till svenska, då skulle svaret avslöjas.
   // Ord du senast gav Lätt repeteras inte här, bara i skrivövningen.
-  const review = WORDS.filter(w => progress.words[w.id] && progress.words[w.id].lastGrade !== 5 && !newWords.includes(w) && !write.includes(w))
+  // Bara ord från lektioner före din lektion på stigen repeteras, inte ord du övat på längre fram under Träna.
+  const passed = w => !lesson || w.lesson < lesson;
+  const review = WORDS.filter(w => passed(w) && progress.words[w.id] && progress.words[w.id].lastGrade !== 5 && !newWords.includes(w) && !write.includes(w))
     .sort((a, b) => {
       const [p, q] = [progress.words[a.id], progress.words[b.id]];
       return reviewRank(p) - reviewRank(q) || p.due - q.due;
@@ -1875,8 +1879,14 @@ function categorySentences(category) {
 }
 
 // Ord du senast tyckte var svåra eller inte kunde. Bara ord du betygsatt räknas.
+// Ord som följer stigen: stigens ord från lektioner före din lektion, och onsdagsorden (som inte ligger på stigen)
+function passedWords() {
+  const lesson = currentLesson();
+  return ALL_WORDS.filter(w => w.lesson === undefined || !lesson || w.lesson < lesson);
+}
+
 function hardWords() {
-  return ALL_WORDS.filter(w => progress.words[w.id] && [1, 3].includes(progress.words[w.id].lastGrade));
+  return passedWords().filter(w => progress.words[w.id] && [1, 3].includes(progress.words[w.id].lastGrade));
 }
 
 // Hur mycket du gjort: ord du kan, eller meningar du byggt rätt när kategorin bara har meningar
@@ -1913,7 +1923,7 @@ function trainButton(title, icon, share, detail, start) {
 function writingPracticeWords() {
   const writing = progress.writing || {};
   const rank = w => !writing[w.id] ? 0 : writing[w.id].due <= Date.now() ? 1 : 2;
-  return shuffle(knownWords().filter(w => !(writing[w.id] && writing[w.id].lastGrade === 5)))
+  return shuffle(knownWords(passedWords()).filter(w => !(writing[w.id] && writing[w.id].lastGrade === 5)))
     .sort((a, b) => rank(a) - rank(b));
 }
 
@@ -1929,11 +1939,11 @@ function startWritingTraining(words) {
 function showTraining() {
   setNav("train");
   const hard = hardWords();
-  const graded = ALL_WORDS.filter(w => progress.words[w.id] && progress.words[w.id].lastGrade).length;
+  const graded = passedWords().filter(w => progress.words[w.id] && progress.words[w.id].lastGrade).length;
   const groups = [...new Set(CATEGORIES.map(c => c.group))];
   const tutorKnown = knownWords(TUTOR_WORDS).length;
   const tutorTotal = TUTOR_WORDS.length || TUTOR_SENTENCES.length;
-  const known = knownWords();
+  const known = knownWords(passedWords());
   const toWrite = writingPracticeWords();
   fillMain(
     h("div", { class: "section-title" }, "Extralektioner"),
@@ -1956,7 +1966,16 @@ function showTraining() {
 }
 
 // ---------- 10. Dashboard ----------
-let chartDays = 7;  // Vald period i grafen: 7, 30 eller 91 dagar
+// Vald period i grafen: 7, 30 eller 91 dagar. Valet sparas i webbläsaren, skilt från framstegen.
+const CHART_DAYS_KEY = "serbiska-chart-days";
+let chartDays = (() => {
+  try { const d = Number(localStorage.getItem(CHART_DAYS_KEY)); return [7, 30, 91].includes(d) ? d : 7; } catch (e) { return 7; }
+})();
+
+function setChartDays(days) {
+  chartDays = days;
+  try { localStorage.setItem(CHART_DAYS_KEY, String(days)); } catch (e) {}
+}
 
 function daysAgo(n) {
   const d = new Date();
@@ -2048,11 +2067,34 @@ function ringSvg(share) {
 }
 
 // Cirkel som fylls i takt med hur mycket du gjort av ett totalt antal
-function progressRing(known, total, label) {
+// icon = samma symbol som räknaren högst upp, ovanför siffran
+function progressRing(known, total, label, icon = null) {
   return h("div", { class: "ring", role: "img", "aria-label": `${label}: ${known} av ${total}` },
     h("div", { class: "ring-circle" }, ringSvg(known / total),
-      h("div", { class: "ring-text" }, h("span", { class: "ring-num" }, String(known)), h("span", { class: "muted" }, `av ${total}`))),
+      h("div", { class: "ring-text" },
+        icon ? h("span", { class: "ring-icon", "aria-hidden": "true" }, icon) : null,
+        h("span", { class: "ring-num" }, String(known)), h("span", { class: "muted" }, `av ${total}`))),
     h("div", { class: "muted ring-label" }, label));
+}
+
+// Ordförråd med rubrik, en bar för hur långt du kommit och hur många ord du har på varje nivå.
+// Baren fylls med Lätt (blått) och Bra (grönt), som är de ord som räknas. Varje nivå går att trycka på.
+function vocabSection(title, icon, unit, groups) {
+  const total = ALL_WORDS.length;
+  const counted = groups.filter(([, cls]) => cls === "easy" || cls === "good");
+  const known = counted.reduce((sum, [, , list]) => sum + list.length, 0);
+  return h("div", {},
+    h("div", { class: "section-title" }, `${icon} ${title}`),
+    h("div", { class: "card vocab-card" },
+      h("div", { class: "vocab-head" },
+        h("span", { class: "vocab-num" }, String(known)),
+        h("span", { class: "muted" }, ` av ${total} ${unit}`)),
+      h("div", { class: "progress vocab-bar", role: "img", "aria-label": `${title}: ${known} av ${total}` },
+        counted.map(([, cls, list]) => h("div", { class: `bar vocab-seg ${cls}`, style: `width:${list.length / total * 100}%` }))),
+      h("div", { class: "vocab-levels" }, groups.map(([label, cls, list]) =>
+        h("button", { class: `vocab-level ${cls}`, "aria-label": `${title}, ${label}: ${list.length} ord. Visa orden.`,
+          onclick: () => showWords(`${label} (${title.toLowerCase()})`, list) },
+          h("span", { class: "vocab-level-num" }, String(list.length)), h("span", {}, label))))));
 }
 
 function progressSection() {
@@ -2063,7 +2105,7 @@ function progressSection() {
     h("div", { class: "section-title" }, "Din utveckling"),
     h("div", { class: "ranges" }, ranges.map(([days, label]) =>
       h("button", { class: "range-btn" + (days === chartDays ? " active" : ""),
-        onclick: () => { chartDays = days; showDashboard(); } }, label))),
+        onclick: () => { setChartDays(days); showDashboard(); } }, label))),
     h("div", { class: "card chart-card" },
       withWords.length ? progressChart(buckets) : h("p", { class: "muted" }, "Inga ord med betyg än.")),
     withWords.length ? h("details", {},
@@ -2079,12 +2121,8 @@ function showDashboard() {
   if (JSON.stringify(gradesOn(today)) !== JSON.stringify(now)) { progress.gradeDays[today] = now; saveProgress(); }
   const seen = ALL_WORDS.filter(w => progress.words[w.id]);
   const byGrade = g => seen.filter(w => progress.words[w.id].lastGrade === g);
-  // Den lila först: hur många ord du kan stava (samma som ❤️). Sedan hur väl du förstår orden.
-  const groups = [["Kan stava", "spelled", spelledWords()],
-    ["Lätt", "easy", byGrade(5)], ["Bra", "good", byGrade(4)], ["Svårt", "hard", byGrade(3)]];
-  const rings = h("div", { class: "rings" },
-    progressRing(spelledWords().length, ALL_WORDS.length, "Aktivt ordförråd"),
-    progressRing(knownWords().length, ALL_WORDS.length, "Passivt ordförråd"));
+  const writing = progress.writing || {};
+  const byWriting = g => ALL_WORDS.filter(w => writing[w.id] && writing[w.id].lastGrade === g);
 
   const fileInput = h("input", { type: "file", accept: ".json", class: "hidden",
     onchange: e => { if (e.target.files[0]) importProgress(e.target.files[0]); } });
@@ -2094,12 +2132,11 @@ function showDashboard() {
     h("div", { class: "today" },
       h("div", { class: "today-title" }, "Dina framsteg"),
       h("div", { class: "muted today-streak" }, streakText())),
-    rings,
+    vocabSection("Passivt ordförråd", "🍃", "ord du förstår",
+      [["Lätt", "easy", byGrade(5)], ["Bra", "good", byGrade(4)], ["Svårt", "hard", byGrade(3)], ["Kan inte", "again", byGrade(1)]]),
+    vocabSection("Aktivt ordförråd", "❤️", "ord du kan stava",
+      [["Lätt", "easy", byWriting(5)], ["Bra", "good", byWriting(4)], ["Svårt", "hard", byWriting(3)], ["Fel senast", "again", byWriting(1)]]),
     progressSection(),
-    h("div", { class: "section-title" }, "Ditt ordförråd"),
-    h("div", { class: "stats" }, groups.map(([label, cls, list]) =>
-      h("button", { class: "stat " + cls, "aria-label": `${label}: ${list.length} ord. Visa orden.`, onclick: () => showWords(label, list) },
-        h("span", { class: "stat-num" }, String(list.length)), label))),
     Object.values(progress.words).some(p => p.placed) ? h("div", { class: "buttons" },
       h("button", { class: "link-btn", onclick: undoPlacement }, "Ångra hoppet")) : null,
     h("div", { class: "section-title" }, "Säkerhetskopia"),

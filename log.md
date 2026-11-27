@@ -524,3 +524,31 @@ Nästa steg: pojkvännen granskar listan, sedan nivåtestet.
 ## [2026-11-26] publish | Ny lektionsordning
 - Pushat: 166 situationslektioner med 1000 ord, meningar till lektion 1–20, pojkvännens granskning av 17 meningar och konvertering av sparade framsteg.
 
+
+## [2026-11-27] feature | Repetition bakåt, cirklar med ikoner, sparad tidsram
+- Repetitionen i dagens pass tar bara ord från lektioner före din lektion på stigen.
+- Framsteg: Passivt ordförråd till vänster med 🍃, Aktivt till höger med ❤️ ovanför siffran.
+- Vald tidsram i Din utveckling sparas (`serbiska-chart-days`).
+
+
+## [2026-11-27] feature | Ordförrådet med barer, skrivövning bakåt, fler ord i Lektioner
+- Skrivuppgifterna i dagens pass tar bara ord från lektioner före din lektion på stigen.
+- Lektioner: 25 ord från appen som finns i onsdagsmeningarna men saknades i `refs` (t.ex. *ja, sam, je, kako, hvala*) är tillagda. Lektioner har nu alla appens ord som förekommer i lektionernas meningar.
+- Framsteg (förslag): cirklarna och Ditt ordförråd ersatta av två delar, 🍃 Passivt och ❤️ Aktivt ordförråd, med antal, bar och en knapp per nivå.
+
+
+## [2026-11-27] content | Meningar till lektion 21–40
+- 44 nya meningar (`n21-s1` till `n40-s2`) så att varje ord i lektion 21–40 har en mening. Alla har `check: true`.
+- Flyttningen av meningar: när två ord stavas likadant (*sto* = bord/hundra) räknas den tidigaste lektionen.
+
+## [2026-11-27] feature | Kan inte i passivt ordförråd, gul Svårt i grafen
+- Passivt ordförråd har en knapp för Kan inte. Svårt i grafen har samma gula färg som under ordförrådet.
+
+
+## [2026-11-27] feature | Svåra ord och Skriv ord följer stigen, nya ord i kategorierna
+- Svåra ord och Skriv ord tar bara stigens ord från lektioner före din lektion, och onsdagsorden som inte ligger på stigen.
+- `categories.json`: de 500 nya orden indelade efter lektionstema (siffror, färger och pronomen till sina kategorier), och 96 meningar som saknade kategori tillagda där de har flest ord.
+
+## [2026-11-27] publish | Ordförrådet med barer och meningar till lektion 40
+- Pushat: Passivt och Aktivt ordförråd med barer och nivåer, Kan inte, gul Svårt i grafen, meningar till lektion 21–40, repetition och skrivövningar som följer stigen, fler ord i Lektioner och alla ord i kategorierna.
+
