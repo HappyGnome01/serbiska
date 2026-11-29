@@ -869,6 +869,19 @@ function showBuildResult(s, ok, written, box, result, message = null) {
     h("div", { class: "buttons" }, backButton(true), h("button", { class: "primary", onclick: next }, "Nästa"))));
 }
 
+// Orden som står i meningen precis som de stavas i ordlistan (inte böjda former, som kafu för kafa).
+// Får betyget Bra i skrivövningen, om de inte redan är Lätt. Svarar med orden som räknades.
+function markSpelledInSentence(s) {
+  const tokens = cachedTokens(s).map(t => bareWord(t.word));
+  const written = ALL_WORDS.filter(w => w.sr.split(" / ").some(variant => {
+    const target = variant.split(" ").map(bareWord).filter(Boolean);
+    return target.length && tokens.some((_, i) => target.every((x, k) => tokens[i + k] === x));
+  }) && wordPositions(s, w).size > 0);  // wordPositions ser till att ordet betyder rätt sak här (mi = mig eller vi)
+  const writing = progress.writing || {};
+  written.forEach(w => { if (!(writing[w.id] && writing[w.id].lastGrade === 5)) gradeWriting(w.id, 4); });
+  return written.map(w => w.sr);
+}
+
 // Skriv hela meningen själv. Stor bokstav och skiljetecken räknas inte, och saknade č ć š ž đ godkänns med en kommentar.
 function showBuildWrite(task) {
   const s = task.sentence;
@@ -898,8 +911,10 @@ function showBuildWrite(task) {
     const almost = !exact && right.map(withoutDiacritics).includes(withoutDiacritics(answer));
     letters.classList.add("hidden");
     checkRow.classList.add("hidden");
+    // Helt rätt med č ć š ž đ: orden du skrivit i sin grundform räknas som ord du kan stava
+    const spelled = exact ? markSpelledInSentence(s) : [];
     showBuildResult(s, exact || almost, input.value.trim(), box, result,
-      almost ? "Rätt, men det stavas med serbiska bokstäver:" : null);
+      almost ? "Rätt, men det stavas med serbiska bokstäver:" : spelled.length ? `Du kan stava: ${spelled.join(", ")}` : null);
     if (almost) result.firstChild.insertBefore(h("div", { class: "card" }, srBlock(s.sr, "sentence", s.id)), result.firstChild.children[1]);
   }
 
@@ -2539,6 +2554,9 @@ function showLessonBarOnScroll() {
   const bar = main.querySelector(".lesson-bar");
   if (!bar) return;
   const show = window.scrollY > 120;
+  // Raden placeras precis under appens översta rad, mätt nu. På iPhone kan den översta raden bli högre
+  // efter start (utrymmet för klockan), och då skulle en tidigare mätning gömma raden bakom den.
+  bar.style.top = `${document.querySelector("header").getBoundingClientRect().bottom}px`;
   bar.classList.toggle("show", show);
   bar.setAttribute("aria-hidden", String(!show));
 }

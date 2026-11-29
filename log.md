@@ -586,3 +586,12 @@ Nästa steg: pojkvännen granskar listan, sedan nivåtestet.
 ## [2026-11-29] publish | Rättade meningar, översikter och igelkotten
 - Pushat: meningar matchade efter betydelse, repetition med sedda meningar, lektions- och nivåöversikter med betyg (löv och hjärta), skrivövning med pronomen, Bygg meningen med brickor eller skriv själv, och igelkotten på första ogjorda lektionen.
 
+
+## [2026-11-29] fix | Raden i översikten på iPhone, stavade ord i Skriv själv
+- Den smala raden i lektionsöversikten hamnade bakom appens översta rad på iPhone, eftersom höjden mättes innan utrymmet för klockan räknats in. Nu mäts den varje gång raden visas, och raden ligger ovanpå.
+- Skriv själv: en helt rätt skriven mening ger betyget Bra i skrivövningen till orden som står i sin grundform.
+
+
+## [2026-11-29] publish | Raden på iPhone och stavade ord i Skriv själv
+- Pushat: raden i lektionsöversikten mäts när den visas, och helt rätt skrivna meningar ger orden stavningsbetyg.
+
