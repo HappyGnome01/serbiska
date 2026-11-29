@@ -552,3 +552,37 @@ Nästa steg: pojkvännen granskar listan, sedan nivåtestet.
 ## [2026-11-27] publish | Ordförrådet med barer och meningar till lektion 40
 - Pushat: Passivt och Aktivt ordförråd med barer och nivåer, Kan inte, gul Svårt i grafen, meningar till lektion 21–40, repetition och skrivövningar som följer stigen, fler ord i Lektioner och alla ord i kategorierna.
 
+
+## [2026-11-29] fix | Meningar som inte hörde till lektionen
+- Meningarna flyttades efter fel regler: *mi* (mig) räknades som *mi* (vi), fraser som *kako si?* räknades också som sina enskilda ord, och ord utanför ordlistan hoppades över. Nu matchas ord efter betydelse och grundform, och en mening med okända ord hamnar inte tidigare än lektionen den skrevs för. Lektion 13 har nu bara meningar om *mi, vi, oni, svi, zajedno*.
+- 18 nya meningar så att varje ord i lektion 1–40 fortfarande har en mening.
+
+## [2026-11-29] feature | Översikter, sedda meningar, skriv själv
+- Lektionsöversikten: fast rad med Till stigen och lektionen, betygsmärke per ord som går att ändra, och samma meningar som passet.
+- Nivåöversikten öppnas direkt med Repetera föregående nivå överst. Lektionerna i den öppnar lektionens översikt.
+- Repetitionen använder bara meningar du sett (`progress.seenSentences`).
+- Skrivövningen godkänner pronomen först (*ja sam* och *sam*).
+- Bygg meningen: välj Brickor eller Skriv själv.
+
+
+## [2026-11-29] fix | Igelkotten framför ogjorda lektioner
+- Platsen på stigen sparades för sig (`progress.currentLesson`) och kunde hamna längre fram än ogjorda lektioner, t.ex. 12 när 8, 9 och 11 inte var gjorda. Nu räknas din lektion alltid fram som den första lektionen utan pass. Den går att starta, och tidigare lektioner är gjorda och går att repetera.
+
+## [2026-11-29] feature | Prickar för betyg, raden vid scroll, välj byggsätt
+- Lektionsöversikten: två prickar per ord (förstå och stava), grå utan betyg. Tryck för att ändra båda.
+- Raden med Till stigen glider fram först när du scrollar ner.
+- Bygg meningen: valet Brickor eller Skriv själv står under meningen, inga brickor innan du valt, och valet sparas inte.
+
+
+## [2026-11-29] feature | Löv och hjärta i betygets färg
+- Lektionsöversikten: prickarna ersatta av ett löv (förstå) och ett hjärta (stava) som fylls med betygets färg, grå utan betyg.
+- Betygsfönstret: två kolumner, 🍃 Förstå och ❤️ Stava, under ordet.
+
+
+## [2026-11-29] fix | Betygsfönstret
+- Texten under Förstå och Stava borttagen. Betyget syns bara som den markerade knappen. Ny grå knapp Inget betyg, som tar bort betyget. Smalare knappar med mer luft.
+
+
+## [2026-11-29] publish | Rättade meningar, översikter och igelkotten
+- Pushat: meningar matchade efter betydelse, repetition med sedda meningar, lektions- och nivåöversikter med betyg (löv och hjärta), skrivövning med pronomen, Bygg meningen med brickor eller skriv själv, och igelkotten på första ogjorda lektionen.
+

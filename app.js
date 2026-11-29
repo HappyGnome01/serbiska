@@ -341,11 +341,18 @@ function reviewRank(p) {
   return needsWork(p) ? 1 : 2;
 }
 
-// Lektionen du är på. Utan sparad lektion: den första med ord du inte sett.
+// Lektionen du är på: den första lektionen som inte är gjord (har inget pass och är inte markerad).
+// Tidigare sparades platsen för sig (progress.currentLesson), och den kunde hamna längre fram än
+// lektioner som inte var gjorda. Nu räknas den alltid fram, så att ingen lektion hoppas över.
+// Svaret sparas tills passen ändras, eftersom stigen frågar efter det för varje lektion.
+let currentCache = { key: null, value: null };
 function currentLesson() {
-  if (progress.currentLesson <= Math.max(...WORDS.map(w => w.lesson))) return progress.currentLesson;
-  const unseen = WORDS.filter(w => !progress.words[w.id]);
-  return unseen.length ? Math.min(...unseen.map(w => w.lesson)) : null;
+  const key = `${progress.sessions.length}:${WORDS.length}`;
+  if (currentCache.key !== key) {
+    const done = new Set(progress.sessions.map(s => s.lesson));
+    currentCache = { key, value: allLessons().find(l => !done.has(l)) ?? null };
+  }
+  return currentCache.value;
 }
 
 // Skrivuppgifter: först ord vars skrivschema säger att det är dags, sedan högst 3 ord som går in
@@ -451,7 +458,8 @@ function startSession() {
 // Repetition av en lektion: övar orden och meningarna, men flyttar dig inte på stigen
 function startPractice(lesson) {
   const words = WORDS.filter(w => w.lesson === lesson);
-  const sentences = SENTENCES.filter(s => s.lesson === lesson);
+  // Samma meningar som lektionens pass, alltså de du redan sett
+  const sentences = lessonSentences(lesson, words);
   session = { review: words, newWords: [], sentences, lesson, practice: true };
   queue = shuffle(words).map(w => ({ type: "quiz", word: w }));
   sentences.forEach(s => queue.push({ type: "read", sentence: s }));
@@ -522,6 +530,7 @@ function showTask() {
   const task = queue[pos];
   takeSnapshot();
   stepAnswered = false;
+  if (task.sentence) markSentenceSeen(task.sentence);  // Repetitionen använder bara meningar du sett
   if (task.type === "review") showReview(task);
   if (task.type === "inSentence") showInSentence(task);
   if (task.type === "intro") showIntro(task);
@@ -629,12 +638,27 @@ function acceptedAnswers(w) {
   return { exact: [...sameMeaning, ...variants].map(normalizeAnswer), ekavian: ekavian.map(normalizeAnswer) };
 }
 
+// Pronomenet först kan utelämnas, som i serbiskan: "sam" och "ja sam" betyder båda "jag är"
+const SUBJECTS = /^(ja|ti|on|ona|ono|mi|vi|oni|one) (.+)$/;
+const withoutSubject = text => (text.match(SUBJECTS) || [null, null, text])[2];
+// Pronomenet som passar den svenska översättningen: "jag är" → ja, "du är" → ti
+const SV_SUBJECT = { jag: ["ja"], du: ["ti"], han: ["on"], hon: ["ona"], vi: ["mi"], ni: ["vi"], de: ["oni", "one"] };
+function withoutMatchingSubject(text, w) {
+  const m = text.match(SUBJECTS);
+  const allowed = SV_SUBJECT[w.sv.toLowerCase().split(/[\s,/]+/)[0]] || [];
+  return m && allowed.includes(m[1]) ? m[2] : text;
+}
+
 // correct, diacritics (rätt men utan č ć š ž đ), ekavian, almost (en bokstav fel) eller wrong
 function judgeWriting(input, w) {
   const answer = normalizeAnswer(input);
-  const { exact, ekavian } = acceptedAnswers(w);
-  if (exact.includes(answer)) return "correct";
-  if (exact.map(withoutDiacritics).includes(withoutDiacritics(answer))) return "diacritics";
+  const accepted = acceptedAnswers(w);
+  // Varje rätt svar godkänns både med och utan pronomen först
+  const exact = [...new Set([...accepted.exact, ...accepted.exact.map(withoutSubject)])];
+  const ekavian = [...new Set([...accepted.ekavian, ...accepted.ekavian.map(withoutSubject)])];
+  const bare = withoutMatchingSubject(answer, w);
+  if (exact.includes(answer) || exact.includes(bare)) return "correct";
+  if (exact.map(withoutDiacritics).includes(withoutDiacritics(bare))) return "diacritics";
   if (ekavian.includes(answer) || ekavian.map(withoutDiacritics).includes(withoutDiacritics(answer))) return "ekavian";
   const plain = withoutDiacritics(answer);
   const close = exact.some(a => {
@@ -819,8 +843,80 @@ function showRead(task) {
     h("div", { class: "buttons" }, backBtn, showBtn, nextBtn));
 }
 
-function showBuild(task) {
+// Bygg meningen med brickor eller skriv den själv. Du väljer under meningen varje gång (valet sparas inte).
+// mode = null visar bara meningen och valet, utan brickor.
+function buildModeRow(task, mode) {
+  return h("div", { class: "build-modes", role: "group", "aria-label": "Välj hur du bygger meningen" },
+    [["tiles", "Brickor"], ["write", "Skriv själv"]].map(([value, label]) =>
+      h("button", { class: mode ? "range-btn" + (mode === value ? " active" : "") : "", "aria-pressed": String(mode === value),
+        onclick: () => { if (mode !== value && !stepAnswered) showBuild(task, value); } }, label)));
+}
+
+// Resultatet efter Kontrollera: meningen du byggde eller skrev som text i en grön eller röd ruta,
+// och vid fel den rätta meningen med ord att trycka på
+function showBuildResult(s, ok, written, box, result, message = null) {
+  if (ok) {
+    progress.builtSentences = { ...progress.builtSentences, [s.id]: true };
+    saveProgress();
+  }
+  box.replaceChildren(h("span", { class: "built-text" }, written[0].toUpperCase() + written.slice(1)), optionMark(ok));
+  box.className = "tiles answer-row built " + (ok ? "correct" : "wrong");
+  result.replaceChildren(h("div", {},
+    message ? h("p", { class: "step-label center quiz-feedback" }, message) : null,
+    ok ? null : h("p", { class: "step-label center quiz-feedback" }, "Nästan! Rätt mening:"),
+    ok ? null : h("div", { class: "card" }, h("div", { class: "sr sentence" }, wordLinks(s, "")),
+      h("div", { class: "cyr" }, toCyrillic(s.sr)), h("div", { class: "speak-row" }, speakButton(s.id, s.sr))),
+    h("div", { class: "buttons" }, backButton(true), h("button", { class: "primary", onclick: next }, "Nästa"))));
+}
+
+// Skriv hela meningen själv. Stor bokstav och skiljetecken räknas inte, och saknade č ć š ž đ godkänns med en kommentar.
+function showBuildWrite(task) {
   const s = task.sentence;
+  const input = h("input", { type: "text", class: "write-input build-input", autocomplete: "off", autocapitalize: "sentences",
+    autocorrect: "off", spellcheck: "false", lang: "sr-Latn", enterkeyhint: "done", "aria-label": "Skriv meningen på serbiska" });
+  const checkBtn = h("button", { class: "primary", disabled: "disabled", onclick: check }, "Kontrollera");
+  const letters = h("div", { class: "letter-row" }, SERBIAN_LETTERS.map(letter =>
+    h("button", { class: "letter-btn", "aria-label": `Skriv ${letter}`, onclick: () => {
+      const start = input.selectionStart ?? input.value.length, end = input.selectionEnd ?? input.value.length;
+      input.value = input.value.slice(0, start) + letter + input.value.slice(end);
+      input.setSelectionRange(start + 1, start + 1);
+      input.focus();
+      checkBtn.disabled = false;
+    } }, letter)));
+  const checkRow = h("div", { class: "buttons" }, backButton(), checkBtn);
+  const box = h("div", { class: "mark-box" }, input);
+  const result = h("div");
+  input.addEventListener("input", () => { checkBtn.disabled = !input.value.trim(); });
+  input.addEventListener("keydown", e => { if (e.key === "Enter" && input.value.trim()) check(); });
+
+  function check() {
+    if (stepAnswered) return;
+    answered();
+    const answer = normalizeAnswer(input.value);
+    const right = [s.sr, ...(s.alt || [])].map(normalizeAnswer);
+    const exact = right.includes(answer);
+    const almost = !exact && right.map(withoutDiacritics).includes(withoutDiacritics(answer));
+    letters.classList.add("hidden");
+    checkRow.classList.add("hidden");
+    showBuildResult(s, exact || almost, input.value.trim(), box, result,
+      almost ? "Rätt, men det stavas med serbiska bokstäver:" : null);
+    if (almost) result.firstChild.insertBefore(h("div", { class: "card" }, srBlock(s.sr, "sentence", s.id)), result.firstChild.children[1]);
+  }
+
+  screen("Bygg meningen", h("div", { class: "card" }, h("div", { class: "sv" }, s.sv)), buildModeRow(task, "write"),
+    box, letters, checkRow, result);
+  input.focus();
+}
+
+function showBuild(task, mode = null) {
+  const s = task.sentence;
+  // Först bara meningen och valet. Brickorna eller skrivfältet visas när du valt.
+  if (!mode) {
+    return screen("Bygg meningen", h("div", { class: "card" }, h("div", { class: "sv" }, s.sv)),
+      h("p", { class: "muted center build-choose" }, "Hur vill du bygga meningen?"), buildModeRow(task, null),
+      h("div", { class: "buttons" }, backButton()));
+  }
+  if (mode === "write") return showBuildWrite(task);
   const parts = sentenceParts(s);
   const pool = shuffle(parts.map((part, i) => ({ word: part.word, i })));  // i skiljer på dubbletter
   const slots = parts.map(() => null);  // Vilken bricka som ligger på varje tom rad
@@ -845,30 +941,18 @@ function showBuild(task) {
     // Serbiskans ordföljd är fri, så en mening kan ha flera rätta svar (fältet alt)
     const wordsOf = sr => sentenceParts({ sr }).map(p => p.word.toLowerCase()).join(" ");
     const ok = [s.sr, ...(s.alt || [])].map(wordsOf).includes(slots.map(t => t.word.toLowerCase()).join(" "));
-    if (ok) {
-      progress.builtSentences = { ...progress.builtSentences, [s.id]: true };
-      saveProgress();
-    }
     answered();
     answerRow.querySelectorAll("button").forEach(b => b.disabled = true);
     checkRow.classList.add("hidden");
+    poolRow.classList.add("hidden");  // Den tomma raden med brickor behövs inte längre
     // Brickorna blir vanlig text, och hela rutan blir grön eller röd med bock eller kryss
     const written = parts.map((part, i) => part.before + slots[i].word + part.after).join(" ");
-    answerRow.replaceChildren(h("span", { class: "built-text" }, written[0].toUpperCase() + written.slice(1)), optionMark(ok));
-    answerRow.classList.add("built", ok ? "correct" : "wrong");
-    poolRow.classList.add("hidden");  // Den tomma raden med brickor behövs inte längre
-    // h() hoppar över null, därför packas allt i en div
-    result.replaceChildren(h("div", {},
-      ok ? null : h("p", { class: "step-label center quiz-feedback" }, "Nästan! Rätt ordning:"),
-      // Rätt mening med orden som länkar till förklaringen, som i Läs och förstå
-      ok ? null : h("div", { class: "card" }, h("div", { class: "sr sentence" }, wordLinks(s, "")),
-        h("div", { class: "cyr" }, toCyrillic(s.sr)), h("div", { class: "speak-row" }, speakButton(s.id, s.sr))),
-      h("div", { class: "buttons" }, backButton(true), h("button", { class: "primary", onclick: next }, "Nästa"))));
+    showBuildResult(s, ok, written, answerRow, result);
   }
 
   const checkRow = h("div", { class: "buttons" }, backButton(), checkBtn);
   draw();
-  screen("Bygg meningen", h("div", { class: "card" }, h("div", { class: "sv" }, s.sv)),
+  screen("Bygg meningen", h("div", { class: "card" }, h("div", { class: "sv" }, s.sv)), buildModeRow(task, "tiles"),
     answerRow, poolRow, checkRow, result);
 }
 
@@ -1404,13 +1488,77 @@ function showHome(focus, restore = false) {
 }
 
 // En lektion: se innehållet och repetera, utan att din plats ändras
+// Betygen som visas och kan väljas i lektionsöversikten
+const GRADE_CHIPS = { 5: ["Lätt", "easy"], 4: ["Bra", "good"], 3: ["Svår", "hard"], 1: ["Kan inte", "again"] };
+
+// Två prickar med ordets betyg: att förstå (passivt) och att stava (aktivt). Grå = inget betyg än.
+// Ett tryck öppnar ett fönster där du kan välja ett annat betyg för vart och ett.
+function gradeOf(record) {
+  return record && GRADE_CHIPS[record.lastGrade] ? GRADE_CHIPS[record.lastGrade] : ["Inget betyg än", "new"];
+}
+
+// Ett löv (förstå) och ett hjärta (stava) i betygets färg, ritade som bild så att färgen kan ändras
+const LEAF_PATH = "M4 20C4 11 10 4 21 3c0 11-7 17-16 17Z";
+const HEART_PATH = "M12 21C5 16 2 12 2 8.5 2 5.5 4.5 3 7.5 3c2 0 3.5 1 4.5 2.5C13 4 14.5 3 16.5 3 19.5 3 22 5.5 22 8.5 22 12 19 16 12 21Z";
+function gradeIcon(path, cls, outline = false) {
+  const icon = h("span", { class: `grade-icon ${cls}`, "aria-hidden": "true" });
+  // Lövet får en ljus nerv mitt i, så att det ser ut som ett löv
+  const vein = path === LEAF_PATH ? `<path d="M5 19C9 14 13 10 18 6" fill="none" stroke="var(--card)" stroke-width="1.6" stroke-linecap="round"/>` : "";
+  icon.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20"><path class="grade-shape" d="${path}" ${outline ? 'fill="none" stroke-width="2" stroke-linecap="round"' : ""}/>${vein}</svg>`;
+  return icon;
+}
+const leafIcon = cls => gradeIcon(LEAF_PATH, cls);
+const heartIcon = cls => gradeIcon(HEART_PATH, cls);
+
+function gradeChip(w, lesson) {
+  const [understand, uCls] = gradeOf(progress.words[w.id]);
+  const [spell, sCls] = gradeOf((progress.writing || {})[w.id]);
+  return h("button", { class: "grade-dots", "aria-label": `${w.sr}. Förstå: ${understand}. Stava: ${spell}. Ändra betyg.`,
+    title: `Förstå: ${understand} · Stava: ${spell}`, onclick: () => showGradeChoice(w, lesson) },
+    leafIcon(uCls), heartIcon(sCls));
+}
+
+function showGradeChoice(w, lesson) {
+  const choose = (grade, q) => e => {
+    e.currentTarget.closest("dialog").close();
+    const y = window.scrollY;
+    grade(w.id, q);
+    showLesson(lesson);
+    window.scrollTo(0, y);
+  };
+  // En kolumn per sorts betyg: rubrik med ikon och fem knappar under varandra. Det nuvarande betyget är markerat.
+  // Den grå knappen betyder inget betyg: ordet räknas då som nytt (förstå) eller inte skrivet än (stava).
+  const column = (icon, title, record, grade, clear) => {
+    const current = record && GRADE_CHIPS[record.lastGrade] ? record.lastGrade : null;
+    return h("div", { class: "grade-column" },
+      h("div", { class: "grade-column-head" }, icon, h("span", {}, title)),
+      [5, 4, 3, 1].map(q =>
+        h("button", { class: GRADE_CHIPS[q][1] + (current === q ? " picked" : ""), "aria-pressed": String(current === q),
+          onclick: choose(grade, q) }, GRADE_CHIPS[q][0])),
+      h("button", { class: "no-grade" + (current === null ? " picked" : ""), "aria-pressed": String(current === null),
+        onclick: choose(clear, null) }, "Inget betyg"));
+  };
+  const clearUnderstand = id => { delete progress.words[id]; progress.gradeDays[dateStr(new Date())] = countGrades(); saveProgress(); updateHeader(); };
+  const clearSpelling = id => { if (progress.writing) delete progress.writing[id]; progress.gradeDays[dateStr(new Date())] = countGrades(); saveProgress(); updateHeader(); };
+  showModal("Ändra betyg", [
+    h("h2", { class: "center" }, w.sr), h("p", { class: "center muted" }, w.sv),
+    h("div", { class: "grade-columns" },
+      column(h("span", { "aria-hidden": "true" }, "🍃"), "Förstå", progress.words[w.id], gradeWord, clearUnderstand),
+      column(h("span", { "aria-hidden": "true" }, "❤️"), "Stava", (progress.writing || {})[w.id], gradeWriting, clearSpelling))], [], "", { stacked: true });
+}
+
 function showLesson(lesson) {
   setNav(null);
   const status = lessonStatus(lesson);
   const words = WORDS.filter(w => w.lesson === lesson);
-  const sentences = SENTENCES.filter(s => s.lesson === lesson);
+  // Samma meningar som passet visar, ungefär hälften så många som orden
+  const sentences = lessonSentences(lesson, words);
   fillMain(
     h("button", { class: "link-btn", onclick: () => showHome(lesson) }, "← Till stigen"),
+    // Smal rad som glider fram högst upp när du scrollat ner en bit (se showLessonBarOnScroll)
+    h("div", { class: "lesson-bar", "aria-hidden": "true" },
+      h("button", { class: "link-btn", tabindex: "-1", onclick: () => showHome(lesson) }, "← Till stigen"),
+      h("span", { class: "muted" }, `Lektion ${lesson} · ${lessonTheme(lesson)}`)),
     h("div", { class: "card" },
       h("p", { class: "step-label" }, `Nivå ${lessonLevel(lesson)} · ${STATUS_TEXT[status]}`),
       h("div", { class: "big" }, `Lektion ${lesson}`),
@@ -1424,7 +1572,9 @@ function showLesson(lesson) {
     status === "done" || status === "skipped" ? h("p", { class: "muted center" }, "Din plats på stigen ändras inte.") : null,
     h("p", { class: "step-label" }, "Ord"),
     h("div", { class: "lesson-list" }, words.map(w => h("div", { class: "lesson-item" },
-      h("div", { class: "lesson-sr" }, w.sr, h("span", { class: "muted lesson-cyr" }, " " + toCyrillic(w.sr)), speakButton(w.id, w.sr)),
+      h("div", { class: "lesson-word-head" },
+        h("div", { class: "lesson-sr" }, w.sr, h("span", { class: "muted lesson-cyr" }, " " + toCyrillic(w.sr)), speakButton(w.id, w.sr)),
+        gradeChip(w, lesson)),
       h("div", {}, w.sv),
       noteLine(w, "lesson-note")))),
     h("p", { class: "step-label" }, "Meningar"),
@@ -1634,23 +1784,84 @@ function sentenceTokens(s) {
 
 // Meningen med ord att trycka på. Ord som hör ihop (som "je prošao") blir en knapp.
 // Var ordet står i meningen: samma stavning, eller en böjd form vars grundform är ordet (kafu → kafa)
+// Personliga pronomen i grundform. En böjd form (mi = mig, je = henne) hör till sitt eget ord,
+// t.ex. "meni / mi", och inte till ett annat ord som stavas likadant (mi = vi, je = är).
+const PRONOUNS = new Set(["ja", "ti", "on", "ona", "ono", "mi", "vi", "oni", "one", "sebe"]);
+// Formerna av varje pronomen. En form hör bara till ord som är former av samma pronomen.
+const PRONOUN_FORMS = { ja: ["mene", "me", "meni", "mi", "mnom"], ti: ["tebe", "te", "tebi", "ti", "tobom"],
+  on: ["njega", "ga", "njemu", "mu", "njim"], ona: ["nju", "je", "njoj", "joj", "njom"], ono: ["njega", "ga", "njemu", "mu"],
+  mi: ["nas", "nama", "nam"], vi: ["vas", "vama", "vam"], oni: ["njih", "ih", "njima", "im"], one: ["njih", "ih", "njima", "im"],
+  sebe: ["sebe", "se", "sebi"] };
+const tokenCache = new Map();
+function cachedTokens(s) {
+  if (!tokenCache.has(s.id)) tokenCache.set(s.id, sentenceTokens(s));
+  return tokenCache.get(s.id);
+}
+
+// Grundform → ord, inlärt från meningarna: står "ostajem" (ett ord i appen) med grundformen "ostati"
+// någonstans, så hör också "ostani" med samma grundform till ordet "ostajem".
+let baseToWord = null;
+function learnedBase(base) {
+  if (!baseToWord) {
+    baseToWord = new Map();
+    const bySr = new Map(WORDS.map(w => [bareWord(w.sr), w]));
+    [...SENTENCES, ...TUTOR_SENTENCES].forEach(s => (s.parts || []).forEach(p => {
+      if (!p.base || p.base.includes(" ") || bySr.has(bareWord(p.base)) || PRONOUNS.has(p.base)) return;
+      const w = bySr.get(bareWord(p.sr));
+      if (w && !PRONOUNS.has(w.sr) && !baseToWord.has(p.base)) baseToWord.set(p.base, w.id);
+    }));
+  }
+  return baseToWord.get(base);
+}
+
 function wordPositions(s, w) {
+  const tokens = cachedTokens(s);
+  const hits = new Set();
+  const nominative = t => !t.part || !t.part.form || t.part.form.startsWith("nominativ");
+  const variants = w.sr.split(" / ").map(bareWord);
+  // Pronomen med flera former, t.ex. "meni / mi": en böjd form av ett personligt pronomen
+  if (variants.length > 1) {
+    tokens.forEach((t, i) => {
+      const base = t.part && t.part.base;
+      const fromPronoun = base ? PRONOUNS.has(base) && PRONOUN_FORMS[base].includes(bareWord(t.word)) : bareWord(t.word) === "se";
+      if (variants.includes(bareWord(t.word)) && fromPronoun && !nominative(t)) hits.add(i);
+    });
+    return hits;
+  }
   const target = w.sr.split(" ").map(bareWord).filter(Boolean);
   const joined = target.join(" ");
-  const tokens = sentenceTokens(s);
-  const hits = new Set();
   tokens.forEach((t, i) => {
-    const base = t.part && t.part.base ? t.part.base.split(" ").map(bareWord).join(" ") : null;
-    if (base === joined) hits.add(i);
+    const base = t.part && t.part.base;
+    // En form av ett pronomen (mi = mig, je = henne) räknas bara som ord som är former av samma pronomen (nas av mi)
+    if (base && PRONOUNS.has(base) && base !== w.sr && !PRONOUN_FORMS[base].includes(joined)) return;
+    if (PRONOUNS.has(w.sr) && !nominative(t)) return;
+    if (base && (base.split(" ").map(bareWord).join(" ") === joined || learnedBase(base) === w.id)) hits.add(i);
     if (target.every((x, k) => tokens[i + k] && bareWord(tokens[i + k].word) === x)) target.forEach((_, k) => hits.add(i + k));
   });
   return hits;
 }
 
-// En mening att repetera ordet i, bland lektioner du kommit till. Meningar som redan används i passet undviks.
+// Meningar du redan sett: de som visats i ett pass (progress.seenSentences, nytt fält), och meningarna som
+// passet tar i lektioner före din lektion (för pass gjorda innan appen började spara vilka meningar som visats).
+const passSentenceCache = new Map();
+function passSentenceIds(lesson) {
+  if (!passSentenceCache.has(lesson)) {
+    passSentenceCache.set(lesson, new Set(lessonSentences(lesson, WORDS.filter(w => w.lesson === lesson)).map(s => s.id)));
+  }
+  return passSentenceCache.get(lesson);
+}
+function sentenceSeen(s) {
+  const lesson = currentLesson();
+  return (progress.seenSentences || {})[s.id] || (!lesson || s.lesson < lesson) && passSentenceIds(s.lesson).has(s.id);
+}
+function markSentenceSeen(s) {
+  progress.seenSentences = progress.seenSentences || {};
+  if (!progress.seenSentences[s.id]) { progress.seenSentences[s.id] = true; saveProgress(); }
+}
+
+// En mening att repetera ordet i, bland meningar du redan sett. Meningar som redan används i passet undviks.
 function sentenceForWord(w, used) {
-  const reached = Math.max(currentLesson() || Infinity, w.lesson);
-  const candidates = SENTENCES.filter(s => s.lesson <= reached && wordPositions(s, w).size > 0);
+  const candidates = SENTENCES.filter(s => sentenceSeen(s) && wordPositions(s, w).size > 0);
   const fresh = candidates.filter(s => !used.has(s.id));
   const pool = fresh.length ? fresh : candidates;
   return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
@@ -1813,24 +2024,26 @@ function showLevelOverview(level) {
   const items = lessons.map(lesson => {
     const status = lessonStatus(lesson);
     const words = WORDS.filter(w => w.lesson === lesson).map(w => w.sr).join(", ");
-    return h("button", { class: "level-lesson", "aria-label": `Lektion ${lesson}, ${lessonTheme(lesson)}, ${STATUS_TEXT[status]}. Visa på stigen.`,
-      onclick: e => { e.currentTarget.closest("dialog").close(); showHome(lesson); } },
+    return h("button", { class: "level-lesson", "aria-label": `Lektion ${lesson}, ${lessonTheme(lesson)}, ${STATUS_TEXT[status]}. Visa översikten.`,
+      onclick: e => { e.currentTarget.closest("dialog").close(); showLesson(lesson); } },
       h("span", { class: "level-lesson-head" },
         h("span", {}, `Lektion ${lesson} · ${lessonTheme(lesson)}`),
         h("span", { class: "level-lesson-mark", "aria-hidden": "true" }, LESSON_MARK[status])),
       h("span", { class: "muted level-lesson-words" }, h("em", {}, words)));
   });
+  // Repetera föregående nivå står överst (inte på nivå 1)
+  const repeat = level > 1 ? h("button", { class: "primary level-repeat",
+    onclick: e => { e.currentTarget.closest("dialog").close(); startLevelReview(level - 1); } }, "Repetera föregående nivå") : null;
   showModal(`Nivå ${level}`, [
     h("h2", {}, `Nivå ${level}`),
-    h("p", { class: "muted" }, "Tryck på en lektion för att se den på stigen."),
+    repeat,
+    h("p", { class: "muted" }, "Tryck på en lektion för att se dess översikt."),
     h("div", { class: "level-lessons" }, items)]);
 }
 
-// Tryck på nivårubriken på stigen: repetera förra nivån eller se nivåns lektioner
+// Tryck på nivårubriken på stigen öppnar nivåns översikt direkt
 function showLevelChoice(level) {
-  const actions = [["Visa översikt för nivån", "primary", () => showLevelOverview(level)]];
-  if (level > 1) actions.push(["Repetera föregående nivå", "", () => startLevelReview(level - 1)]);
-  showModal(`Nivå ${level}`, h("h2", { class: "center" }, `Nivå ${level}`), actions, "", { stacked: true });
+  showLevelOverview(level);
 }
 
 // Repetition av en hel nivå: ord du tycker är svåra, meningar att bygga och ord att skriva.
@@ -1841,7 +2054,8 @@ const LEVEL_WRITE = 5;
 
 function startLevelReview(level) {
   const words = WORDS.filter(w => lessonLevel(w.lesson) === level);
-  const sentences = SENTENCES.filter(s => lessonLevel(s.lesson) === level);
+  // Bara meningar du redan sett i nivåns lektioner
+  const sentences = SENTENCES.filter(s => lessonLevel(s.lesson) === level && ((progress.seenSentences || {})[s.id] || passSentenceIds(s.lesson).has(s.id)));
   const grade = w => progress.words[w.id] && progress.words[w.id].lastGrade;
   const hard = shuffle(words.filter(w => [1, 3].includes(grade(w)))).slice(0, LEVEL_HARD_MAX);
   // Ord att skriva tas helst bland ord du sett, men inte bland de svåra som just visats med svaret
@@ -2312,6 +2526,23 @@ function showThemeChoice() {
     "", { stacked: true });
 }
 applyTheme(currentTheme());
+
+// Höjden på appens översta rad, så att raden i lektionsöversikten kan ligga precis under den
+function setHeaderHeight() {
+  document.documentElement.style.setProperty("--header-h", `${document.querySelector("header").offsetHeight}px`);
+}
+setHeaderHeight();
+window.addEventListener("resize", setHeaderHeight);
+
+// Raden i lektionsöversikten syns först när du scrollat ner förbi rubriken
+function showLessonBarOnScroll() {
+  const bar = main.querySelector(".lesson-bar");
+  if (!bar) return;
+  const show = window.scrollY > 120;
+  bar.classList.toggle("show", show);
+  bar.setAttribute("aria-hidden", String(!show));
+}
+window.addEventListener("scroll", showLessonBarOnScroll, { passive: true });
 
 // Läs in ord och meningar, visa sedan startsidan
 Promise.all([

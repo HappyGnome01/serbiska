@@ -124,7 +124,7 @@ Intervall: 1 dag → 6 dagar → föregående × "lätthet" (startar på 2,5, mi
   - En statisk sida (GitHub Pages) kan inte skriva till JSON-filerna. Därför sparas framsteg lokalt.
   - På iPhone har appen på hemskärmen en egen lagring, skild från Safari.
   - Om framsteg inte kan sparas eller läsas visas en röd varning överst.
-- Nu: 166 lektioner, 1000 ord, 596 meningar. Lektion 1–40 har en mening till varje ord, och 24 lektioner längre fram saknar meningar än (första: L52).
+- Nu: 166 lektioner, 1000 ord, 614 meningar. Lektion 1–40 har en mening till varje ord, och 26 lektioner längre fram saknar meningar än (första: L46).
 - **Källor:** lektion 11–60 bygger på frekvenslistan och Wiktionary (CC BY-SA 4.0) och på meningar från Tatoeba (CC BY 2.0 FR). Lektion 61–100 är Claudes egna ordval och meningar, märkta `check` tills de är granskade. Materialet hämtas när lektioner skapas och sparas i `data/`, appen anropar inga externa tjänster. Källorna anges under Framsteg.
 
 ## Teknik
@@ -152,3 +152,14 @@ GitHub Pages från ett publikt repo. `raw/` publiceras aldrig (`.gitignore`). Se
 - [ ] Meningar till lektion 21 och framåt, i omgångar om 10
 - [ ] Pojkvännen granskar de 500 nya orden (`raw/Granskning-serbiska (1).xlsx`, fliken Nya ord)
 - [x] Lägg in de nya orden i kategorierna under Träna (2026-11-27)
+
+## Meningar och ord (2026-11-29)
+- Ett ord i en mening räknas efter vad det betyder: *mi* i *Pomozi mi!* (mig) hör till ordet *meni / mi*, inte till *mi* (vi) eller *ja*. Former av pronomen hör bara till ord som är former av samma pronomen (*nas* av *mi*, *nju / je* av *ona*).
+- Verbformer hör till sitt ord via grundformen, som appen lär sig från meningarna (*ostani* hör till *ostajem*).
+- Varje mening ligger i den första lektionen där alla dess ord finns. En mening med ord som inte finns i ordlistan hamnar inte tidigare än lektionen den ursprungligen skrevs för.
+- **Lektionsöversikten** visar samma meningar som passet (ungefär hälften så många som orden). Överst står *← Till stigen*. När du scrollat ner en bit glider en smal rad fram högst upp med *← Till stigen* och lektionens nummer och tema. Varje ord har ett litet löv (förstå) och ett litet hjärta (stava) i betygets färg: blå Lätt, grön Bra, gul Svår, röd Kan inte, grå inget betyg än. Ett tryck på dem öppnar ett fönster med ordet och två smala kolumner, 🍃 Förstå och ❤️ Stava, med fem knappar var: Lätt, Bra, Svår, Kan inte och en grå Inget betyg. Det nuvarande betyget syns genom att dess knapp är markerad. Inget betyg gör att ordet räknas som nytt (förstå) eller inte skrivet än (stava). Du kan välja ett annat betyg för vart och ett, och ordet schemaläggs om som om du gett betyget i ett pass.
+- **Repetitionen** (ord i mening, Repetera lektionen, Repetera nivå) använder bara meningar du redan sett. Appen sparar vilka meningar som visats i ett pass (`progress.seenSentences`). För tidigare pass räknas meningarna som passet tar i lektionerna före din lektion.
+- **Nivåer:** ett tryck på en nivå (på stigen eller under Navigering) öppnar nivåns översikt direkt, med *Repetera föregående nivå* överst (inte på nivå 1). Ett tryck på en lektion öppnar lektionens översikt.
+- **Skrivövningen:** pronomenet först kan utelämnas eller skrivas med: *sam* och *ja sam* är båda rätt för "jag är". Bara pronomenet som passar den svenska översättningen godkänns (*ti sam* är fel).
+- **Bygg meningen:** först visas bara den svenska meningen och valet *Brickor* eller *Skriv själv* under den. Brickorna eller skrivfältet visas när du valt. Valet sparas inte, du väljer varje gång. Skriver du själv räknas inte stor bokstav och skiljetecken, och saknade *č ć š ž đ* godkänns med en kommentar.
+- **Din lektion** är alltid den första lektionen som inte är gjord (inget pass och inte markerad). Platsen räknas fram ur passen i stället för att sparas för sig, så igelkotten kan inte hamna längre fram än lektioner som inte är gjorda.
