@@ -634,3 +634,8 @@ Nästa steg: pojkvännen granskar listan, sedan nivåtestet.
 ## [2026-11-30] publish | Ringar i Navigering
 - Pushat: tre ringar per nivå med igelkott, löv och hjärta, upphöjd ljusare mitt och grå ofylld ring.
 
+
+
+## [2026-11-29] feature | Passets namn överst
+- En liten rad överst i varje pass visar vilken lektion eller övning du gör.
+- Fråga: nya ord i lektion 17 visades inte först. Orden har betyg sedan tidigare (fyra från gamla lektion 15, de andra finns i kategorierna Samtal och Små ord före ord), och ord du redan har betyg på presenteras inte igen, de testas direkt.

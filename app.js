@@ -440,6 +440,7 @@ function quizOrder(newWords, last = newWords[newWords.length - 1]) {
 
 function startSession() {
   session = buildSession();
+  session.title = `Lektion ${session.lesson} · ${lessonTheme(session.lesson)}`;
   queue = [];
   // Steg 1: repetera. Ord du gett Kan inte, Svår eller Bra repeteras i en mening där de finns med.
   const used = new Set(session.sentences.map(s => s.id));
@@ -467,7 +468,8 @@ function startPractice(lesson) {
   const words = WORDS.filter(w => w.lesson === lesson);
   // Samma meningar som lektionens pass, alltså de du redan sett
   const sentences = lessonSentences(lesson, words);
-  session = { review: words, newWords: [], sentences, lesson, practice: true };
+  session = { review: words, newWords: [], sentences, lesson, practice: true,
+    title: `Repetition · Lektion ${lesson} · ${lessonTheme(lesson)}` };
   queue = shuffle(words).map(w => ({ type: "quiz", word: w }));
   sentences.forEach(s => queue.push({ type: "read", sentence: s }));
   sentences.filter(s => sentenceParts(s).length >= 2).forEach(s => queue.push({ type: "build", sentence: s }));
@@ -552,6 +554,7 @@ function screen(label, ...content) {
   setNav(session.trained ? "train" : "home");
   onExercise = true;
   fillMain(
+    session.title ? h("p", { class: "session-title" }, session.title) : null,  // Vilket pass du gör
     h("div", { class: "progress" }, h("div", { class: "bar", style: `width:${(pos / queue.length) * 100}%` })),
     h("p", { class: "step-label center" }, label),
     ...content
@@ -2124,7 +2127,7 @@ function startLevelReview(level) {
   const write = (seen.length >= LEVEL_WRITE ? seen : rest).slice(0, LEVEL_WRITE);
   const built = shuffle(sentences).filter(s => sentenceParts(s).length >= 2).slice(0, LEVEL_BUILD);
 
-  session = { review: hard, write, newWords: [], sentences: built, lesson: null, practice: true, level };
+  session = { review: hard, write, newWords: [], sentences: built, lesson: null, practice: true, level, title: `Repetition · Nivå ${level}` };
   queue = hard.map(w => ({ type: "review", word: w }));           // 1. Ord du gett Svår eller Kan inte
   built.forEach(s => queue.push({ type: "build", sentence: s })); // 2. Bygg meningar
   write.forEach(w => queue.push({ type: "write", word: w }));     // 3. Skriv ord
@@ -2173,11 +2176,11 @@ function categoryProgress(category) {
 }
 
 // Ord du inte kan än kommer först. Ord du aldrig sett presenteras innan frågan.
-function startTraining(words, sentences) {
+function startTraining(words, sentences, title = "Träna") {
   if (!progress.currentLesson && currentLesson()) progress.currentLesson = currentLesson();  // Nya ord får inte flytta din plats
   const picked = shuffle(words).sort((a, b) => knownWords([a]).length - knownWords([b]).length).slice(0, TRAIN_WORDS);
   const built = shuffle(sentences).filter(s => sentenceParts(s).length >= 2).slice(0, picked.length ? TRAIN_SENTENCES : TRAIN_WORDS);
-  session = { review: picked, newWords: [], sentences: built, lesson: null, practice: true, trained: true };
+  session = { review: picked, newWords: [], sentences: built, lesson: null, practice: true, trained: true, title };
   queue = picked.filter(w => !progress.words[w.id]).map(w => ({ type: "intro", word: w }));
   shuffle(picked).forEach(w => queue.push({ type: "quiz", word: w }));
   built.forEach(s => queue.push({ type: "build", sentence: s }));
@@ -2202,9 +2205,9 @@ function writingPracticeWords() {
 }
 
 // Ett pass med bara skrivuppgifter. Betygen sparas i skrivschemat och räknas i aktivt ordförråd.
-function startWritingTraining(words) {
+function startWritingTraining(words, title = "Skriv ord") {
   const picked = words.slice(0, TRAIN_WORDS);
-  session = { review: [], write: picked, newWords: [], sentences: [], lesson: null, practice: true, trained: true };
+  session = { review: [], write: picked, newWords: [], sentences: [], lesson: null, practice: true, trained: true, title };
   queue = picked.map(w => ({ type: "write", word: w }));
   pos = 0;
   showTask();
@@ -2223,11 +2226,11 @@ function showTraining() {
     h("div", { class: "section-title" }, "Extralektioner"),
     h("div", { class: "train-grid" },
       trainButton("Svåra ord", "🌵", graded ? 1 - hard.length / graded : 0,
-        `${hard.length} ord`, hard.length ? () => startTraining(hard, []) : null),
+        `${hard.length} ord`, hard.length ? () => startTraining(hard, [], "Svåra ord") : null),
       trainButton("Lektioner", "🎓", TUTOR_WORDS.length ? tutorKnown / TUTOR_WORDS.length : 0,
         TUTOR_WORDS.length ? `${tutorKnown} av ${TUTOR_WORDS.length} ord`
           : TUTOR_SENTENCES.length ? `${TUTOR_SENTENCES.length} meningar` : "Inga ord än",
-        tutorTotal ? () => startTraining(TUTOR_WORDS, TUTOR_SENTENCES) : null),
+        tutorTotal ? () => startTraining(TUTOR_WORDS, TUTOR_SENTENCES, "Lektioner") : null),
       trainButton("Skriv ord", "✏️", known.length ? spelledWords(known).length / known.length : 0,
         `${toWrite.length} ord`, toWrite.length ? () => startWritingTraining(toWrite) : null)),
     ...groups.map(group => [
@@ -2235,7 +2238,7 @@ function showTraining() {
       h("div", { class: "train-grid" }, CATEGORIES.filter(c => c.group === group).map(c => {
         const { done, total, unit } = categoryProgress(c);
         return trainButton(c.title, c.icon, total ? done / total : 0, `${done} av ${total} ${unit}`,
-          total ? () => startTraining(categoryWords(c), categorySentences(c)) : null);
+          total ? () => startTraining(categoryWords(c), categorySentences(c), c.title) : null);
       }))]).flat());
 }
 
