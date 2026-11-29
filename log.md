@@ -595,3 +595,20 @@ Nästa steg: pojkvännen granskar listan, sedan nivåtestet.
 ## [2026-11-29] publish | Raden på iPhone och stavade ord i Skriv själv
 - Pushat: raden i lektionsöversikten mäts när den visas, och helt rätt skrivna meningar ger orden stavningsbetyg.
 
+
+## [2026-11-29] fix | Meningar med ord du inte haft
+- *Bili smo siromašni, ali sretni.* kom i lektion 16 fast *siromašan* aldrig funnits i ordlistan. 75 meningar med ord utanför ordlistan har fått fältet `unknown` och används inte i lektioner, repetition eller Träna.
+- Bättre matchning: *sa* i *sa tobom* räknas som *sa*, ord i delar med flera ord får sin egen grundform, och verbformer kopplas till jag-formen (*spava* → *spavam*).
+- 7 nya meningar så att varje ord i lektion 1–40 har en användbar mening.
+
+## [2026-11-29] feature | Barer per nivå och Kan inte
+- Navigering: varje nivå har tre barer med ikon: 🦔 lektioner klara, 🍃 ord du förstår, ❤️ ord du kan stava.
+- Framsteg: Fel senast heter Kan inte i Aktivt ordförråd och i fönstret vid ❤️.
+
+
+## [2026-11-29] feature | Bara förfallna ord i repetitionen
+- Repetitionen i början av passet tar bara ord som är dags att repetera. Svåra ord kommer inte längre i varje pass, och passet fylls inte ut med ord som inte är dags än.
+
+## [2026-11-29] publish | Okända ord, barer per nivå och förfallna ord
+- Pushat: meningar med ord utanför ordlistan används inte, tre barer per nivå i Navigering, Kan inte i aktivt ordförråd och repetition av bara förfallna ord.
+

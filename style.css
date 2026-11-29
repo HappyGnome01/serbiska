@@ -228,7 +228,10 @@ button.option.wrong { border-color: var(--again-edge); background: var(--again);
 .quiz-feedback { margin-top: 4px; }
 .level-title { font-weight: 600; }
 .level-themes { font-size: 0.85rem; margin-top: 2px; }
-.level-option .progress { margin-top: 10px; }
+.level-option .progress { margin-top: 0; flex: 1; }
+/* En rad per bar: ikonen först (igelkott, löv, hjärta) */
+.level-bar-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.level-bar-icon { width: 20px; text-align: center; font-size: 0.95rem; line-height: 1; }
 /* Klar nivå är lila, nivån du är på ljusare lila */
 button.level-done, button.level-here { border-color: var(--lav-edge); color: var(--on-lav); --edge: var(--lav-edge); }
 button.level-done { background: var(--lav); }

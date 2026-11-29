@@ -370,8 +370,11 @@ function writingWords(newWords, lesson = currentLesson()) {
 
 // Meningarna i en lektion: först de som tillsammans täcker flest av lektionens ord, sedan resten.
 // Ungefär hälften så många meningar som nya ord, minst 3 och högst SENTENCES_PER_SESSION.
+// En mening med ord som inte finns i ordlistan (fältet unknown) används inte, så att du aldrig får ett ord du inte haft
+const usable = s => !s.unknown;
+
 function lessonSentences(lesson, newWords) {
-  const pool = SENTENCES.filter(s => s.lesson === lesson);
+  const pool = SENTENCES.filter(s => s.lesson === lesson && usable(s));
   const count = Math.min(SENTENCES_PER_SESSION, Math.max(3, Math.ceil(newWords.length / 2)));
   const left = new Set(newWords);
   const picked = [];
@@ -396,8 +399,12 @@ function buildSession() {
   // Ett ord som ska skrivas visas inte också från serbiska till svenska, då skulle svaret avslöjas.
   // Ord du senast gav Lätt repeteras inte här, bara i skrivövningen.
   // Bara ord från lektioner före din lektion på stigen repeteras, inte ord du övat på längre fram under Träna.
+  // Bara ord som är dags att repetera (förfallna). Svåra ord kommer alltså när de är dags, inte i varje pass,
+  // och passet fylls inte ut med ord som inte är dags än. Kan inte gör ordet förfallet direkt.
   const passed = w => !lesson || w.lesson < lesson;
-  const review = WORDS.filter(w => passed(w) && progress.words[w.id] && progress.words[w.id].lastGrade !== 5 && !newWords.includes(w) && !write.includes(w))
+  const now = Date.now();
+  const review = WORDS.filter(w => passed(w) && progress.words[w.id] && progress.words[w.id].lastGrade !== 5 &&
+      progress.words[w.id].due <= now && !newWords.includes(w) && !write.includes(w))
     .sort((a, b) => {
       const [p, q] = [progress.words[a.id], progress.words[b.id]];
       return reviewRank(p) - reviewRank(q) || p.due - q.due;
@@ -405,7 +412,7 @@ function buildSession() {
     .slice(0, Math.max(MIN_REVIEWS, Math.min(reviewCount(), MAX_REVIEWS - write.length) - fewer));
 
   if (!lesson) {
-    return { review, write, newWords: [], sentences: shuffle(SENTENCES).slice(0, SENTENCES_PER_SESSION), lesson: null };
+    return { review, write, newWords: [], sentences: shuffle(SENTENCES.filter(usable)).slice(0, SENTENCES_PER_SESSION), lesson: null };
   }
   const sentences = lessonSentences(lesson, newWords);
   return { review, write, newWords, sentences, lesson, theme: newWords[0].theme };
@@ -1703,7 +1710,7 @@ function showSpelledInfo() {
     h("h2", {}, `❤️ ${spelled.length} av ${ALL_WORDS.length} ord`),
     h("p", {}, "Du kan stava ett ord när du senast skrev det rätt och gav det Lätt eller Bra i skrivövningen."),
     h("div", { class: "modal-list" },
-      [["Lätt", byGrade(5)], ["Bra", byGrade(4)], ["Svårt", byGrade(3)], ["Fel senast", byGrade(1)]].map(([label, count]) =>
+      [["Lätt", byGrade(5)], ["Bra", byGrade(4)], ["Svårt", byGrade(3)], ["Kan inte", byGrade(1)]].map(([label, count]) =>
         h("div", { class: "word-row" }, h("span", {}, label), h("span", { class: "muted" }, String(count))))),
     spelled.length ? h("h2", {}, "Orden") : null,
     spelled.length ? h("div", { class: "modal-list" }, alphabetical(spelled).map(w =>
@@ -1829,6 +1836,29 @@ function learnedBase(base) {
   return baseToWord.get(base);
 }
 
+// Grundformen för just det här ordet i meningen. Står flera ord i samma del med lika många ord i grundformen
+// ("našu kuću" med grundformen "naša kuća") får varje ord sin egen grundform.
+function tokenBase(tokens, i) {
+  const t = tokens[i];
+  if (!t.part || !t.part.base) return null;
+  const baseWords = t.part.base.split(" "), partWords = t.part.sr.split(" ");
+  if (partWords.length === 1) return t.part.base;
+  if (baseWords.length !== partWords.length) return null;
+  let start = i;
+  while (start > 0 && tokens[start - 1].part === t.part) start--;
+  return baseWords[i - start];
+}
+
+// Jag-formen av ett verb i grundform, som orden i ordlistan står i: spavati → spavam, voljeti → volim
+function iForms(base) {
+  const b = base.replace(/ se$/, "");
+  const forms = [];
+  if (b.endsWith("ovati")) forms.push(b.slice(0, -5) + "ujem");
+  if (b.endsWith("ati")) forms.push(b.slice(0, -3) + "am");
+  if (b.endsWith("iti") || b.endsWith("jeti") || b.endsWith("eti")) forms.push(b.replace(/(j?e|i)ti$/, "im"));
+  return forms;
+}
+
 function wordPositions(s, w) {
   const tokens = cachedTokens(s);
   const hits = new Set();
@@ -1847,10 +1877,15 @@ function wordPositions(s, w) {
   const joined = target.join(" ");
   tokens.forEach((t, i) => {
     const base = t.part && t.part.base;
-    // En form av ett pronomen (mi = mig, je = henne) räknas bara som ord som är former av samma pronomen (nas av mi)
-    if (base && PRONOUNS.has(base) && base !== w.sr && !PRONOUN_FORMS[base].includes(joined)) return;
+    // En form av ett pronomen (mi = mig, je = henne) räknas bara som ord som är former av samma pronomen (nas av mi).
+    // Gäller bara själva pronomenet, inte andra ord i samma del (sa i "sa tobom" är fortfarande ordet sa).
+    const tokenIsPronoun = base && PRONOUNS.has(base) && (bareWord(t.word) === base || PRONOUN_FORMS[base].includes(bareWord(t.word)));
+    if (tokenIsPronoun && base !== w.sr && !PRONOUN_FORMS[base].includes(joined)) return;
     if (PRONOUNS.has(w.sr) && !nominative(t)) return;
     if (base && (base.split(" ").map(bareWord).join(" ") === joined || learnedBase(base) === w.id)) hits.add(i);
+    // Ett ord ur en del med flera ord (kuću i "našu kuću"), eller en verbform vars jag-form är ordet (spava → spavam)
+    const own = tokenBase(tokens, i);
+    if (own && target.length === 1 && !tokenIsPronoun && (bareWord(own) === joined || iForms(own).map(bareWord).includes(joined))) hits.add(i);
     if (target.every((x, k) => tokens[i + k] && bareWord(tokens[i + k].word) === x)) target.forEach((_, k) => hits.add(i + k));
   });
   return hits;
@@ -1866,6 +1901,7 @@ function passSentenceIds(lesson) {
   return passSentenceCache.get(lesson);
 }
 function sentenceSeen(s) {
+  if (!usable(s)) return false;
   const lesson = currentLesson();
   return (progress.seenSentences || {})[s.id] || (!lesson || s.lesson < lesson) && passSentenceIds(s.lesson).has(s.id);
 }
@@ -2008,12 +2044,20 @@ function showLevelPicker() {
     const lessons = allLessons().filter(l => lessonLevel(l) === level);
     const done = doneLessons().filter(l => lessonLevel(l) === level).length;
     const finished = done === lessons.length;
+    // Tre barer: gjorda lektioner (igelkott), ord du förstår (löv) och ord du kan stava (hjärta)
+    const levelWords = WORDS.filter(w => lessonLevel(w.lesson) === level);
+    const known = knownWords(levelWords).length, spelled = spelledWords(levelWords).length;
+    const barRow = (icon, value, total, label) => h("div", { class: "level-bar-row" },
+      h("span", { class: "level-bar-icon", "aria-hidden": "true" }, icon),
+      h("div", { class: "progress", role: "img", "aria-label": `${label}: ${value} av ${total}` },
+        h("div", { class: "bar", style: `width:${total ? value / total * 100 : 0}%` })));
     return h("button", { class: "option level-option" + (finished ? " level-done" : "") + (here ? " level-here" : ""),
       onclick: () => showLevelOverview(level), "aria-label": `Nivå ${level}${finished ? ", klar" : ""}${here ? ", du är här" : ""}. Visa lektionerna.` },
       h("div", { class: "level-title" }, `Nivå ${level}` + (here ? " · du är här" : "")),
       h("div", { class: "muted level-themes" }, themes.slice(0, 4).join(", ")),
-      h("div", { class: "progress", role: "img", "aria-label": `${done} av ${lessons.length} lektioner klara` },
-        h("div", { class: "bar", style: `width:${done / lessons.length * 100}%` })));
+      barRow("🦔", done, lessons.length, "Lektioner klara"),
+      barRow("🍃", known, levelWords.length, "Ord du förstår"),
+      barRow("❤️", spelled, levelWords.length, "Ord du kan stava"));
   });
   setNav("levels");
   const allDone = doneLessons().length, total = allLessons().length;
@@ -2070,7 +2114,7 @@ const LEVEL_WRITE = 5;
 function startLevelReview(level) {
   const words = WORDS.filter(w => lessonLevel(w.lesson) === level);
   // Bara meningar du redan sett i nivåns lektioner
-  const sentences = SENTENCES.filter(s => lessonLevel(s.lesson) === level && ((progress.seenSentences || {})[s.id] || passSentenceIds(s.lesson).has(s.id)));
+  const sentences = SENTENCES.filter(s => usable(s) && lessonLevel(s.lesson) === level && ((progress.seenSentences || {})[s.id] || passSentenceIds(s.lesson).has(s.id)));
   const grade = w => progress.words[w.id] && progress.words[w.id].lastGrade;
   const hard = shuffle(words.filter(w => [1, 3].includes(grade(w)))).slice(0, LEVEL_HARD_MAX);
   // Ord att skriva tas helst bland ord du sett, men inte bland de svåra som just visats med svaret
@@ -2104,7 +2148,7 @@ function categoryWords(category) {
 }
 
 function categorySentences(category) {
-  return SENTENCES.filter(s => (category.sentences || []).includes(s.id));
+  return SENTENCES.filter(s => usable(s) && (category.sentences || []).includes(s.id));
 }
 
 // Ord du senast tyckte var svåra eller inte kunde. Bara ord du betygsatt räknas.
@@ -2364,7 +2408,7 @@ function showDashboard() {
     vocabSection("Passivt ordförråd", "🍃", "ord du förstår",
       [["Lätt", "easy", byGrade(5)], ["Bra", "good", byGrade(4)], ["Svårt", "hard", byGrade(3)], ["Kan inte", "again", byGrade(1)]]),
     vocabSection("Aktivt ordförråd", "❤️", "ord du kan stava",
-      [["Lätt", "easy", byWriting(5)], ["Bra", "good", byWriting(4)], ["Svårt", "hard", byWriting(3)], ["Fel senast", "again", byWriting(1)]]),
+      [["Lätt", "easy", byWriting(5)], ["Bra", "good", byWriting(4)], ["Svårt", "hard", byWriting(3)], ["Kan inte", "again", byWriting(1)]]),  // Kan inte = skrivit helt fel eller markerat
     progressSection(),
     Object.values(progress.words).some(p => p.placed) ? h("div", { class: "buttons" },
       h("button", { class: "link-btn", onclick: undoPlacement }, "Ångra hoppet")) : null,
