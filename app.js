@@ -2047,17 +2047,18 @@ function showLevelPicker() {
     // Tre barer: gjorda lektioner (igelkott), ord du förstår (löv) och ord du kan stava (hjärta)
     const levelWords = WORDS.filter(w => lessonLevel(w.lesson) === level);
     const known = knownWords(levelWords).length, spelled = spelledWords(levelWords).length;
-    const barRow = (icon, value, total, label) => h("div", { class: "level-bar-row" },
-      h("span", { class: "level-bar-icon", "aria-hidden": "true" }, icon),
-      h("div", { class: "progress", role: "img", "aria-label": `${label}: ${value} av ${total}` },
-        h("div", { class: "bar", style: `width:${total ? value / total * 100 : 0}%` })));
+    // En liten cirkel som fylls, med ikonen i mitten (samma ringar som under Träna)
+    const ringItem = (icon, value, total, label) => h("span", { class: "level-ring", role: "img", "aria-label": `${label}: ${value} av ${total}` },
+      h("span", { class: "train-ring" }, ringSvg(total ? value / total : 0),
+        h("span", { class: "train-icon" + (icon === "🦔" ? " icon-hog" : ""), "aria-hidden": "true" }, icon)));
     return h("button", { class: "option level-option" + (finished ? " level-done" : "") + (here ? " level-here" : ""),
       onclick: () => showLevelOverview(level), "aria-label": `Nivå ${level}${finished ? ", klar" : ""}${here ? ", du är här" : ""}. Visa lektionerna.` },
       h("div", { class: "level-title" }, `Nivå ${level}` + (here ? " · du är här" : "")),
       h("div", { class: "muted level-themes" }, themes.slice(0, 4).join(", ")),
-      barRow("🦔", done, lessons.length, "Lektioner klara"),
-      barRow("🍃", known, levelWords.length, "Ord du förstår"),
-      barRow("❤️", spelled, levelWords.length, "Ord du kan stava"));
+      h("span", { class: "level-rings" },
+        ringItem("🦔", done, lessons.length, "Lektioner klara"),
+        ringItem("🍃", known, levelWords.length, "Ord du förstår"),
+        ringItem("❤️", spelled, levelWords.length, "Ord du kan stava")));
   });
   setNav("levels");
   const allDone = doneLessons().length, total = allLessons().length;

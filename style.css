@@ -228,10 +228,22 @@ button.option.wrong { border-color: var(--again-edge); background: var(--again);
 .quiz-feedback { margin-top: 4px; }
 .level-title { font-weight: 600; }
 .level-themes { font-size: 0.85rem; margin-top: 2px; }
-.level-option .progress { margin-top: 0; flex: 1; }
-/* En rad per bar: ikonen först (igelkott, löv, hjärta) */
-.level-bar-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-.level-bar-icon { width: 20px; text-align: center; font-size: 0.95rem; line-height: 1; }
+/* Tre små cirklar per nivå: lektioner (igelkott), förstå (löv) och stava (hjärta) */
+.level-rings { display: flex; justify-content: center; gap: 18px; margin-top: 10px; }
+.level-ring .train-ring { width: 56px; margin: 0; }
+.level-ring .train-icon { font-size: 1.15rem; }
+/* Igelkotten ritas lågt i sin ruta, så den flyttas upp för att stå mitt i ringen */
+.level-ring .train-icon.icon-hog { transform: translateY(-3px); }
+/* Insidan av ringen är snäppet mörkare (ljusare i mörkt läge) än kortet, oavsett kortets färg */
+/* Mitten är upphöjd som stegen på stigen: ljus upptill, mörkare kant nedtill och en skugga under */
+.level-ring .train-ring::before { background: var(--ring-tint);
+  box-shadow: inset 0 3px 4px -2px var(--shine), inset 0 -4px 5px -2px rgba(0, 0, 0, 0.22), 0 2px 3px var(--shadow); }
+/* Den ofyllda ringen är grå och matt på nivåkorten, så att den inte lyser vitt mot lila */
+.level-ring .ring-track { stroke: var(--ring-empty); }
+.level-ring { --tube: var(--ring-tube); --tube-soft: var(--ring-tube-soft); }
+:root { --ring-tint: rgba(255, 255, 255, 0.35); --ring-empty: rgba(60, 50, 70, 0.22); --ring-tube: 0.25; --ring-tube-soft: 0.08; }
+:root[data-theme="dark"] { --ring-tint: rgba(255, 255, 255, 0.08); --ring-empty: var(--border); --ring-tube: 0.2; --ring-tube-soft: 0.06; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ring-tint: rgba(255, 255, 255, 0.08); --ring-empty: var(--border); --ring-tube: 0.2; --ring-tube-soft: 0.06; } }
 /* Klar nivå är lila, nivån du är på ljusare lila */
 button.level-done, button.level-here { border-color: var(--lav-edge); color: var(--on-lav); --edge: var(--lav-edge); }
 button.level-done { background: var(--lav); }

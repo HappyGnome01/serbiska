@@ -612,3 +612,25 @@ Nästa steg: pojkvännen granskar listan, sedan nivåtestet.
 ## [2026-11-29] publish | Okända ord, barer per nivå och förfallna ord
 - Pushat: meningar med ord utanför ordlistan används inte, tre barer per nivå i Navigering, Kan inte i aktivt ordförråd och repetition av bara förfallna ord.
 
+
+## [2026-11-30] feature | Cirklar i stället för barer i Navigering
+- Varje nivå visar tre små cirklar som fylls, med 🦔, 🍃 och ❤️ i mitten, i stället för tre barer.
+
+
+## [2026-11-30] fix | Igelkotten mitt i ringen, tonad insida
+- Igelkotten i nivåernas ringar flyttad upp så att den står i mitten.
+- Insidan av ringarna är snäppet mörkare än kortet (ljusare i mörkt läge), oavsett kortets färg.
+
+
+## [2026-11-30] fix | Upphöjd mitt och grå ofylld ring i Navigering
+- Mitten av nivåernas ringar har ljus upptill och skugga nedtill, så att den ser upphöjd ut som stegen på stigen.
+- Den ofyllda delen av ringen är grå och matt i ljust läge, i stället för vit och lysande på de lila korten.
+
+
+## [2026-11-30] fix | Ljusare mitt i ringarna i ljust läge
+- Mitten av nivåernas ringar är ljusare än kortet även i ljust läge, som i mörkt läge.
+
+
+## [2026-11-30] publish | Ringar i Navigering
+- Pushat: tre ringar per nivå med igelkott, löv och hjärta, upphöjd ljusare mitt och grå ofylld ring.
+
