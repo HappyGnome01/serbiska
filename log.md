@@ -639,3 +639,14 @@ Nästa steg: pojkvännen granskar listan, sedan nivåtestet.
 ## [2026-11-29] feature | Passets namn överst
 - En liten rad överst i varje pass visar vilken lektion eller övning du gör.
 - Fråga: nya ord i lektion 17 visades inte först. Orden har betyg sedan tidigare (fyra från gamla lektion 15, de andra finns i kategorierna Samtal och Små ord före ord), och ord du redan har betyg på presenteras inte igen, de testas direkt.
+
+## [2026-12-01] feature | Frågeformer, genus, Navigering och nivåöversikten
+- Skrivövningar godkänner både *da li*-frågor och verb + *li* (*Da li imaš brata?* = *Imaš li brata?*, *da li si* = *jesi li*), för ord och för meningar i Skriv själv.
+- Kvinnliga former och neutrum i noten godkänns i skrivövningen (*ovaj* → även *ova*, *ovo*; *crven* → även *crvena*).
+- Baren i Navigering ligger kvar högst upp när du scrollar.
+- Nivåöversikten: kort med nivåns tre ringar, grön *Repetera nivån* (grå tills nivån är klar) och länken *Föregående nivå*. *Repetera föregående nivå* togs bort.
+- Lektionsöversikten har en Stäng-knapp längst ner.
+
+## [2026-12-01] feature | Lektionsöversikten i eget fönster
+- Lektionsöversikten öppnas i ett eget fönster som nivåöversikten. *← Till stigen* och den smala raden vid scroll är borttagna. Ändrat betyg ritas om direkt i fönstret.
+- Nivåöversikten: *Repetera nivån* lika stor som *Repetera lektionen*, texten om när den går att repetera borttagen, länken heter *Gå till föregående nivå* och står direkt under knappen.

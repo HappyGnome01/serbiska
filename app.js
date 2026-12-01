@@ -640,12 +640,42 @@ function withoutDiacritics(text) {
   return text.replace(/đ/g, "dj").replace(/[čć]/g, "c").replace(/š/g, "s").replace(/ž/g, "z");
 }
 
-// Rätta svar: ordet, ord med samma svenska betydelse och former i noten som "Man: *umoran*"
+// Rätta svar: ordet, ord med samma svenska betydelse och former i noten som "Man: *umoran*".
+// Kvinnliga former och neutrum godkänns också, eftersom svenskan inte visar genus: "röd" kan vara *crven* eller *crvena*.
 function acceptedAnswers(w) {
   const sameMeaning = ALL_WORDS.filter(x => x.sv === w.sv).map(x => x.sr);
-  const variants = [...(w.note || "").matchAll(/(?:Man|Kvinna|Till en kvinna|Även|Artigt(?: eller till flera)?):\s*\*([^*]+)\*/g)].map(m => m[1]);
+  const variants = [...(w.note || "").matchAll(/(?:Man|Kvinna|Till en kvinna|Även|Kvinnligt|[Nn]eutrum|Artigt(?: eller till flera)?):\s*\*([^*]+)\*/g)].map(m => m[1]);
   const ekavian = [...(w.note || "").matchAll(/Ekaviskt: \*([^*]+)\*/g)].map(m => m[1]);
-  return { exact: [...sameMeaning, ...variants].map(normalizeAnswer), ekavian: ekavian.map(normalizeAnswer) };
+  return { exact: [...sameMeaning, ...variants].map(normalizeAnswer).flatMap(questionVariants),
+    ekavian: ekavian.map(normalizeAnswer).flatMap(questionVariants) };
+}
+
+// Ja/nej-frågor kan ställas på två sätt: *Da li imaš brata?* och *Imaš li brata?*.
+// Gör båda formerna av en (normaliserad) text, så att båda godkänns när du skriver.
+// Med biti blir den korta formen lång efter verbet: *da li si* ↔ *jesi li*, *da li je* ↔ *je li*.
+const BITI_LONG = { sam: "jesam", si: "jesi", je: "je", smo: "jesmo", ste: "jeste", su: "jesu" };
+const BITI_SHORT = Object.fromEntries(Object.entries(BITI_LONG).map(([short, long]) => [long, short]));
+const CLITICS = new Set(["me", "te", "ga", "ju", "mi", "ti", "mu", "joj", "nam", "vam", "im", "nas", "vas", "ih", "se"]);
+function questionVariants(text) {
+  const t = text.split(" ");
+  const forms = [text];
+  for (let i = 0; i + 1 < t.length; i++) {
+    if (t[i] === "da" && t[i + 1] === "li" && i + 2 < t.length && t[i + 2] !== "da") {
+      // da li [småord] verb … → verb li [småord] …
+      let k = i + 2;
+      if (BITI_LONG[t[k]]) { forms.push([...t.slice(0, i), BITI_LONG[t[k]], "li", ...t.slice(k + 1)].join(" ")); continue; }
+      while (k < t.length && CLITICS.has(t[k])) k++;
+      if (k < t.length) forms.push([...t.slice(0, i), t[k], "li", ...t.slice(i + 2, k), ...t.slice(k + 1)].join(" "));
+    } else if (t[i + 1] === "li" && t[i] !== "da") {
+      // verb li [småord] … → da li [småord] verb …  (biti: da li si [småord] …)
+      let k = i + 2;
+      while (k < t.length && CLITICS.has(t[k])) k++;
+      const clitics = t.slice(i + 2, k);
+      const verb = BITI_SHORT[t[i]];
+      forms.push([...t.slice(0, i), "da", "li", ...(verb ? [verb, ...clitics] : [...clitics, t[i]]), ...t.slice(k)].join(" "));
+    }
+  }
+  return [...new Set(forms)];
 }
 
 // Pronomenet först kan utelämnas, som i serbiskan: "sam" och "ja sam" betyder båda "jag är"
@@ -916,7 +946,7 @@ function showBuildWrite(task) {
     if (stepAnswered) return;
     answered();
     const answer = normalizeAnswer(input.value);
-    const right = [s.sr, ...(s.alt || [])].map(normalizeAnswer);
+    const right = [s.sr, ...(s.alt || [])].map(normalizeAnswer).flatMap(questionVariants);  // Da li … och … li godkänns båda
     const exact = right.includes(answer);
     const almost = !exact && right.map(withoutDiacritics).includes(withoutDiacritics(answer));
     letters.classList.add("hidden");
@@ -1539,17 +1569,16 @@ function gradeChip(w, lesson) {
   const [understand, uCls] = gradeOf(progress.words[w.id]);
   const [spell, sCls] = gradeOf((progress.writing || {})[w.id]);
   return h("button", { class: "grade-dots", "aria-label": `${w.sr}. Förstå: ${understand}. Stava: ${spell}. Ändra betyg.`,
-    title: `Förstå: ${understand} · Stava: ${spell}`, onclick: () => showGradeChoice(w, lesson) },
+    title: `Förstå: ${understand} · Stava: ${spell}`, onclick: e => showGradeChoice(w, lesson, e.currentTarget) },
     leafIcon(uCls), heartIcon(sCls));
 }
 
-function showGradeChoice(w, lesson) {
+// chip = knappen i lektionsöversikten, som ritas om med det nya betyget
+function showGradeChoice(w, lesson, chip) {
   const choose = (grade, q) => e => {
     e.currentTarget.closest("dialog").close();
-    const y = window.scrollY;
     grade(w.id, q);
-    showLesson(lesson);
-    window.scrollTo(0, y);
+    chip.replaceWith(gradeChip(w, lesson));
   };
   // En kolumn per sorts betyg: rubrik med ikon och fem knappar under varandra. Det nuvarande betyget är markerat.
   // Den grå knappen betyder inget betyg: ordet räknas då som nytt (förstå) eller inte skrivet än (stava).
@@ -1573,26 +1602,22 @@ function showGradeChoice(w, lesson) {
 }
 
 function showLesson(lesson) {
-  setNav(null);
   const status = lessonStatus(lesson);
   const words = WORDS.filter(w => w.lesson === lesson);
   // Samma meningar som passet visar, ungefär hälften så många som orden
   const sentences = lessonSentences(lesson, words);
-  fillMain(
-    h("button", { class: "link-btn", onclick: () => showHome(lesson) }, "← Till stigen"),
-    // Smal rad som glider fram högst upp när du scrollat ner en bit (se showLessonBarOnScroll)
-    h("div", { class: "lesson-bar", "aria-hidden": "true" },
-      h("button", { class: "link-btn", tabindex: "-1", onclick: () => showHome(lesson) }, "← Till stigen"),
-      h("span", { class: "muted" }, `Lektion ${lesson} · ${lessonTheme(lesson)}`)),
-    h("div", { class: "card" },
+  // Knapparna stänger fönstret först
+  const act = action => e => { e.currentTarget.closest("dialog").close(); action(); };
+  showModal(`Lektion ${lesson}`, [
+    h("div", { class: "card lesson-card" },
       h("p", { class: "step-label" }, `Nivå ${lessonLevel(lesson)} · ${STATUS_TEXT[status]}`),
       h("div", { class: "big" }, `Lektion ${lesson}`),
       h("p", { class: "muted" }, lessonTheme(lesson))),
     h("div", { class: "buttons" },
-      status === "current" ? h("button", { class: "primary", onclick: startSession }, "Starta pass") : null,
+      status === "current" ? h("button", { class: "primary", onclick: act(startSession) }, "Starta pass") : null,
       status === "done" || status === "skipped"
-        ? h("button", { class: "good", onclick: () => startPractice(lesson) }, "Repetera lektionen") : null,
-      status === "done" ? null : h("button", { onclick: () => showMarkDone(lesson) }, "Markera som gjord")),
+        ? h("button", { class: "good", onclick: act(() => startPractice(lesson)) }, "Repetera lektionen") : null,
+      status === "done" ? null : h("button", { onclick: act(() => showMarkDone(lesson)) }, "Markera som gjord")),
     status === "next" ? h("p", { class: "muted center" }, "Du kommer hit senare. Du kan titta redan nu.") : null,
     status === "done" || status === "skipped" ? h("p", { class: "muted center" }, "Din plats på stigen ändras inte.") : null,
     h("p", { class: "step-label" }, "Ord"),
@@ -1606,7 +1631,7 @@ function showLesson(lesson) {
     h("div", { class: "lesson-list" }, sentences.map(s => h("div", { class: "lesson-item" },
       h("div", { class: "lesson-sr" }, wordLinks(s, "lesson-sentence"), speakButton(s.id, s.sr)),
       h("div", {}, s.sv),
-      noteLine(s, "lesson-note")))));
+      noteLine(s, "lesson-note"))))]);
 }
 
 // Markera en lektion som gjord: ange bara hur väl du kan varje ord
@@ -1643,7 +1668,7 @@ function showMarkDone(lesson) {
   }
 
   fillMain(
-    h("button", { class: "link-btn", onclick: () => showLesson(lesson) }, "← Tillbaka"),
+    h("button", { class: "link-btn", onclick: () => { showHome(lesson); showLesson(lesson); } }, "← Tillbaka"),
     h("div", { class: "card" },
       h("div", { class: "big" }, `Lektion ${lesson}`),
       h("p", { class: "muted" }, "Hur väl kan du orden? Orden kommer sedan med i repetitionerna.")),
@@ -2048,27 +2073,19 @@ function showLevelPicker() {
     const done = doneLessons().filter(l => lessonLevel(l) === level).length;
     const finished = done === lessons.length;
     // Tre barer: gjorda lektioner (igelkott), ord du förstår (löv) och ord du kan stava (hjärta)
-    const levelWords = WORDS.filter(w => lessonLevel(w.lesson) === level);
-    const known = knownWords(levelWords).length, spelled = spelledWords(levelWords).length;
-    // En liten cirkel som fylls, med ikonen i mitten (samma ringar som under Träna)
-    const ringItem = (icon, value, total, label) => h("span", { class: "level-ring", role: "img", "aria-label": `${label}: ${value} av ${total}` },
-      h("span", { class: "train-ring" }, ringSvg(total ? value / total : 0),
-        h("span", { class: "train-icon" + (icon === "🦔" ? " icon-hog" : ""), "aria-hidden": "true" }, icon)));
     return h("button", { class: "option level-option" + (finished ? " level-done" : "") + (here ? " level-here" : ""),
       onclick: () => showLevelOverview(level), "aria-label": `Nivå ${level}${finished ? ", klar" : ""}${here ? ", du är här" : ""}. Visa lektionerna.` },
       h("div", { class: "level-title" }, `Nivå ${level}` + (here ? " · du är här" : "")),
       h("div", { class: "muted level-themes" }, themes.slice(0, 4).join(", ")),
-      h("span", { class: "level-rings" },
-        ringItem("🦔", done, lessons.length, "Lektioner klara"),
-        ringItem("🍃", known, levelWords.length, "Ord du förstår"),
-        ringItem("❤️", spelled, levelWords.length, "Ord du kan stava")));
+      levelRings(level));
   });
   setNav("levels");
   const allDone = doneLessons().length, total = allLessons().length;
   main.replaceChildren(
-    // Hur många lektioner du gjort av alla, utan text
-    h("div", { class: "progress total-progress", role: "img", "aria-label": `${allDone} av ${total} lektioner klara` },
-      h("div", { class: "bar", style: `width:${allDone / total * 100}%` })),
+    // Hur många lektioner du gjort av alla, utan text. Ligger kvar högst upp när du scrollar.
+    h("div", { class: "nav-sticky" },
+      h("div", { class: "progress total-progress", role: "img", "aria-label": `${allDone} av ${total} lektioner klara` },
+        h("div", { class: "bar", style: `width:${allDone / total * 100}%` }))),
     h("p", { class: "step-label center" }, "Navigering"),
     h("div", { class: "options" }, rows));
 }
@@ -2081,7 +2098,23 @@ function showLevel(level) {
 
 const LESSON_MARK = { done: "✓", current: "🦔", skipped: "↷", next: "" };
 
-// Fönster med nivåns lektioner och orden i varje. Ett tryck visar lektionen på stigen.
+// Tre ringar för en nivå: gjorda lektioner (igelkott), ord du förstår (löv) och ord du kan stava (hjärta)
+function levelRings(level) {
+  const lessons = allLessons().filter(l => lessonLevel(l) === level);
+  const done = doneLessons().filter(l => lessonLevel(l) === level).length;
+  const levelWords = WORDS.filter(w => lessonLevel(w.lesson) === level);
+  const known = knownWords(levelWords).length, spelled = spelledWords(levelWords).length;
+  // En liten cirkel som fylls, med ikonen i mitten (samma ringar som under Träna)
+  const ringItem = (icon, value, total, label) => h("span", { class: "level-ring", role: "img", "aria-label": `${label}: ${value} av ${total}` },
+    h("span", { class: "train-ring" }, ringSvg(total ? value / total : 0),
+      h("span", { class: "train-icon" + (icon === "🦔" ? " icon-hog" : ""), "aria-hidden": "true" }, icon)));
+  return h("span", { class: "level-rings" },
+    ringItem("🦔", done, lessons.length, "Lektioner klara"),
+    ringItem("🍃", known, levelWords.length, "Ord du förstår"),
+    ringItem("❤️", spelled, levelWords.length, "Ord du kan stava"));
+}
+
+// Fönster med nivåns ringar, Repetera nivån och lektionerna med orden i varje. Ett tryck visar lektionens översikt.
 function showLevelOverview(level) {
   const lessons = allLessons().filter(l => lessonLevel(l) === level);
   const items = lessons.map(lesson => {
@@ -2094,13 +2127,22 @@ function showLevelOverview(level) {
         h("span", { class: "level-lesson-mark", "aria-hidden": "true" }, LESSON_MARK[status])),
       h("span", { class: "muted level-lesson-words" }, h("em", {}, words)));
   });
-  // Repetera föregående nivå står överst (inte på nivå 1)
-  const repeat = level > 1 ? h("button", { class: "primary level-repeat",
-    onclick: e => { e.currentTarget.closest("dialog").close(); startLevelReview(level - 1); } }, "Repetera föregående nivå") : null;
+  // Repetera nivån går att trycka på först när alla lektioner på nivån är gjorda
+  const doneCount = doneLessons().filter(l => lessonLevel(l) === level).length;
+  const finished = doneCount === lessons.length;
+  const repeat = h("div", { class: "buttons" }, h("button", { class: "good level-repeat", ...(finished ? {} : { disabled: "disabled" }),
+    onclick: e => { e.currentTarget.closest("dialog").close(); startLevelReview(level); } }, "Repetera nivån"));
+  // Liten länk till föregående nivås översikt (inte på nivå 1)
+  const previous = level > 1 ? h("button", { class: "link-btn level-previous",
+    onclick: e => { e.currentTarget.closest("dialog").close(); showLevelOverview(level - 1); } }, "Gå till föregående nivå") : null;
   showModal(`Nivå ${level}`, [
-    h("h2", {}, `Nivå ${level}`),
+    h("div", { class: "card level-card" },
+      h("p", { class: "step-label" }, `${doneCount} av ${lessons.length} lektioner gjorda`),
+      h("div", { class: "big" }, `Nivå ${level}`),
+      levelRings(level)),
     repeat,
-    h("p", { class: "muted" }, "Tryck på en lektion för att se dess översikt."),
+    previous ? h("div", { class: "center" }, previous) : null,
+    h("p", { class: "step-label" }, "Lektioner"),
     h("div", { class: "level-lessons" }, items)]);
 }
 
@@ -2597,18 +2639,13 @@ function setHeaderHeight() {
 setHeaderHeight();
 window.addEventListener("resize", setHeaderHeight);
 
-// Raden i lektionsöversikten syns först när du scrollat ner förbi rubriken
-function showLessonBarOnScroll() {
-  const bar = main.querySelector(".lesson-bar");
-  if (!bar) return;
-  const show = window.scrollY > 120;
-  // Raden placeras precis under appens översta rad, mätt nu. På iPhone kan den översta raden bli högre
-  // efter start (utrymmet för klockan), och då skulle en tidigare mätning gömma raden bakom den.
-  bar.style.top = `${document.querySelector("header").getBoundingClientRect().bottom}px`;
-  bar.classList.toggle("show", show);
-  bar.setAttribute("aria-hidden", String(!show));
+// Baren i Navigering ligger kvar precis under appens översta rad. Höjden mäts vid varje scroll:
+// på iPhone kan den översta raden bli högre efter start (utrymmet för klockan).
+function placeNavBar() {
+  const sticky = main.querySelector(".nav-sticky");
+  if (sticky) sticky.style.top = `${document.querySelector("header").offsetHeight}px`;
 }
-window.addEventListener("scroll", showLessonBarOnScroll, { passive: true });
+window.addEventListener("scroll", placeNavBar, { passive: true });
 
 // Läs in ord och meningar, visa sedan startsidan
 Promise.all([

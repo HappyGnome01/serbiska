@@ -379,9 +379,15 @@ button.range-btn.active { background: var(--lav); color: var(--on-lav); --edge: 
 .road-level:active { transform: translateY(2px); }
 /* Navigering: hur många lektioner du gjort av alla, direkt på bakgrunden */
 .total-progress { margin: 4px 0 4px; }
+/* Navigering: baren ligger kvar högst upp när du scrollar (top sätts i app.js) */
+.nav-sticky { position: sticky; top: var(--header-h, 52px); z-index: 8; background: var(--bg); padding: 2px 0 8px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+/* Nivåöversikten: kort med ringar, Repetera nivån och länk till föregående nivå */
+.level-card { text-align: center; margin-top: 0; }
+.level-card .level-rings { margin-top: 12px; }
+button.level-previous { font-size: 0.9rem; margin: 0 0 8px; }
 /* Nivåns lektioner i översiktsfönstret */
 .level-lessons { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
-button.level-repeat { display: block; width: 100%; margin: 4px 0 14px; }
+button.level-repeat:disabled { background: var(--border); color: var(--muted); box-shadow: none; cursor: default; }
 button.level-lesson { display: block; width: 100%; text-align: left; background: var(--bg); color: var(--text); border-radius: 14px; padding: 10px 12px; font: inherit; box-shadow: none; transform: none; }
 .level-lesson-head { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
 .level-lesson-mark { color: var(--good-line); }
@@ -441,10 +447,6 @@ button.road-start-btn { position: absolute; z-index: 3; min-width: 0; padding: 1
 .lesson-item { background: var(--card); border-radius: 16px; padding: 10px 14px; box-shadow: inset 0 2px 3px -1px var(--shine), 0 2px 4px var(--shadow), 0 6px 14px var(--shadow); }
 .lesson-sr { font-weight: 700; }
 /* Lektionsöversikten: raden med Till stigen och lektionen ligger kvar under appens översta rad */
-.lesson-bar { position: fixed; top: var(--header-h, 52px); left: 50%; width: min(520px, 100%); z-index: 10; display: flex; align-items: center; gap: 4px; padding: 2px 16px; background: var(--bg); font-size: 0.9rem; box-shadow: 0 4px 6px -4px var(--shadow);
-  transform: translate(-50%, -110%); opacity: 0; pointer-events: none; transition: transform 0.2s, opacity 0.2s; }
-.lesson-bar.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
-.lesson-bar .link-btn { padding: 6px 4px; }
 /* Ordets betyg i översikten, som går att trycka på för att ändra */
 .lesson-word-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 /* Två prickar: förstå och stava. Färgen följer betyget, grå = inget betyg än. */
