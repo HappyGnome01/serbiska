@@ -384,6 +384,10 @@ button.range-btn.active { background: var(--lav); color: var(--on-lav); --edge: 
 /* Nivåöversikten: kort med ringar, Repetera nivån och länk till föregående nivå */
 .level-card { text-align: center; margin-top: 0; }
 .level-card .level-rings { margin-top: 12px; }
+/* Lektionsöversikten: förra och nästa lektion */
+.lesson-stepper { display: flex; justify-content: space-between; margin: 0 0 4px; }
+.lesson-stepper .link-btn { font-size: 0.9rem; }
+.write-comment { margin: -4px 0 8px; font-size: 0.9rem; }
 button.level-previous { font-size: 0.9rem; margin: 0 0 8px; }
 /* Nivåns lektioner i översiktsfönstret */
 .level-lessons { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }

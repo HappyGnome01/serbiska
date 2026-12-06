@@ -43,7 +43,7 @@
   {
     "id": "genus",
     "title": "Ordens kön",
-    "lessons": [4, 21, 44, 103, 107],
+    "lessons": [4, 18, 44, 103, 107],
     "text": [
       "Varje substantiv är maskulint, feminint eller neutrum. Slutet på ordet avslöjar oftast vilket.",
       "Slutar ordet på konsonant är det oftast maskulint. På -*a* är det oftast feminint. På -*o* eller -*e* är det oftast neutrum."
@@ -53,7 +53,7 @@
   {
     "id": "possessiv",
     "title": "Min och din",
-    "lessons": [4, 5, 12, 16, 18],
+    "lessons": [4, 5, 12, 16, 17],
     "text": [
       "Ord som *moj* (min) ändras efter ordet de hör till, inte efter personen som äger.",
       "Du som kvinna säger alltså *moj brat* om din bror och *moja sestra* om din syster."
@@ -73,7 +73,7 @@
   {
     "id": "genitiv",
     "title": "Genitiv: av, utan, från",
-    "lessons": [5, 6, 11, 18, 21],
+    "lessons": [5, 6, 11, 17, 18],
     "text": [
       "Genitiv används för mängder, för en obestämd del av något (partitiv genitiv) och efter småord som *bez* (utan), *od* (från), *do* (till) och *iz* (ur, från).",
       "Ord på -*a* får -*e*. Maskulina ord och neutrum får -*a*."
@@ -83,7 +83,7 @@
   {
     "id": "lokativ",
     "title": "Lokativ: var något är",
-    "lessons": [11, 16, 18, 21, 23],
+    "lessons": [11, 16, 17, 18, 20],
     "text": [
       "Efter *u* (i) och *na* (på) ändras ordet när du talar om var något finns.",
       "Ord på -*a* får -*i*. Maskulina ord och neutrum får -*u*. Länder på -*ska* får -*skoj*."
@@ -93,7 +93,7 @@
   {
     "id": "instrumental",
     "title": "Instrumental: med",
-    "lessons": [4, 6, 13, 14, 17],
+    "lessons": [4, 6, 13, 14, 61],
     "text": [
       "Efter *sa* (med) får ordet ett nytt slut. Samma form används för hur du tar dig någonstans, då utan *sa*.",
       "De flesta ord får -*om*. Ord som slutar på mjuka ljud, som *prijatelj*, får -*em*."
@@ -123,7 +123,7 @@
   {
     "id": "da-verb",
     "title": "Vill, kan, måste + *da*",
-    "lessons": [10, 13, 14, 16, 17],
+    "lessons": [10, 13, 14, 16, 61],
     "text": [
       "Efter verb som *moram, mogu* och *želim* kommer ofta *da* och ett böjt verb, inte en grundform som på svenska.",
       "Du kan också höra grundformen, till exempel *moram ići*. Båda är rätt."
@@ -133,7 +133,7 @@
   {
     "id": "siffror",
     "title": "Siffror ändrar ordet efter",
-    "lessons": [22, 32, 33, 50, 53],
+    "lessons": [19, 29, 30, 50, 53],
     "text": [
       "Efter 1 står ordet i grundform. Efter 2, 3 och 4 får det genitiv singular. Efter 5 och uppåt får det genitiv plural.",
       "Två heter *dva*, men *dvije* före feminina ord."
@@ -143,7 +143,7 @@
   {
     "id": "imperativ",
     "title": "Uppmaningar",
-    "lessons": [2, 7, 13, 20, 23],
+    "lessons": [2, 7, 13, 20, 63],
     "text": [
       "Till en person du säger *ti* till slutar uppmaningen ofta på -*i* eller -*j*. Till flera, eller artigt, läggs -*te* till."
     ],
@@ -152,7 +152,7 @@
   {
     "id": "datid",
     "title": "Dåtid: det som hände",
-    "lessons": [16, 27, 28, 30, 44],
+    "lessons": [16, 24, 40, 41, 42],
     "text": [
       "Dåtid byggs av *sam, si, je* och en form av verbet som slutar på -*la* för kvinnor och -*o* för män.",
       "Du som kvinna säger alltså *bila sam* och *kupila sam*."
@@ -181,7 +181,7 @@
   {
     "id": "kuci",
     "title": "Hem och hemma: *kući, kod kuće*",
-    "lessons": [18, 56, 62, 67, 127],
+    "lessons": [17, 40, 56, 67, 127],
     "text": [
       "*Kuća* betyder hus. När du går eller åker hem säger du *kući*. När du är hemma säger du *kod kuće*.",
       "Det är fasta uttryck, så lär dig dem som de är."
@@ -192,7 +192,7 @@
   {
     "id": "vart-var",
     "title": "Vart eller var: *u Srbiju, u Srbiji*",
-    "lessons": [11, 14, 16, 18, 21],
+    "lessons": [11, 14, 16, 17, 18],
     "text": [
       "Efter *u* (i, till) och *na* (på, till) beror slutet på ordet på om du är på väg dit eller redan är där.",
       "På väg dit står ordet i ackusativ: *Idem u Srbiju*. Redan där står det i lokativ: *U Srbiji je lijepo*."
@@ -203,7 +203,7 @@
   {
     "id": "plural",
     "title": "Flera: plural",
-    "lessons": [4, 5, 11, 13, 18],
+    "lessons": [4, 5, 11, 13, 17],
     "text": [
       "Maskulina ord får oftast -*i*: *ćevap* blir *ćevapi*. Feminina ord på -*a* får -*e*: *cipela* blir *cipele*. Neutrum får -*a*: *selo* blir *sela*.",
       "Några vanliga ord är oregelbundna: *čovjek* blir *ljudi* och *dijete* blir *djeca*."

@@ -179,7 +179,7 @@
   },
   {
     "id": "l4-s1",
-    "lesson": 21,
+    "lesson": 18,
     "sr": "Ovo je mama.",
     "sv": "Det här är mamma.",
     "note": "*ovo je* = det här är",
@@ -243,7 +243,7 @@
   },
   {
     "id": "l5-s1",
-    "lesson": 21,
+    "lesson": 18,
     "sr": "Ovo je baka.",
     "sv": "Det här är farmor.",
     "grammar": ["biti"],
@@ -296,7 +296,7 @@
   },
   {
     "id": "l5-s5",
-    "lesson": 21,
+    "lesson": 18,
     "sr": "Ovo je moj prijatelj.",
     "sv": "Det här är min vän.",
     "grammar": ["biti", "possessiv"],
@@ -322,7 +322,7 @@
   },
   {
     "id": "l6-s2",
-    "lesson": 35,
+    "lesson": 32,
     "sr": "Čašu vode, molim.",
     "sv": "Ett glas vatten, tack.",
     "note": "*voda* → *vode*: 'ett glas av vatten' (genitiv).",
@@ -335,7 +335,7 @@
   },
   {
     "id": "l6-s3",
-    "lesson": 26,
+    "lesson": 23,
     "sr": "Kafa sa mlijekom.",
     "sv": "Kaffe med mjölk.",
     "note": "*mlijeko* → *mlijekom* efter *sa* = med (instrumental).",
@@ -347,7 +347,7 @@
   },
   {
     "id": "l6-s4",
-    "lesson": 21,
+    "lesson": 18,
     "unknown": ["domaći"],
     "sr": "Ovo je domaći hljeb.",
     "sv": "Det här är hembakat bröd.",
@@ -362,7 +362,7 @@
   },
   {
     "id": "l6-s5",
-    "lesson": 33,
+    "lesson": 30,
     "sr": "Ne pijem kafu, može čaj?",
     "sv": "Jag dricker inte kaffe, går det bra med te?",
     "grammar": ["negation", "ackusativ", "presens", "oregelbundna"],
@@ -495,7 +495,7 @@
   },
   {
     "id": "l9-s1",
-    "lesson": 21,
+    "lesson": 18,
     "sr": "Šta je ovo?",
     "sv": "Vad är det här?",
     "grammar": ["biti", "fragor"],
@@ -507,7 +507,7 @@
   },
   {
     "id": "l9-s2",
-    "lesson": 21,
+    "lesson": 18,
     "sr": "Ko je to?",
     "sv": "Vem är det?",
     "grammar": ["biti", "fragor"],
@@ -542,7 +542,7 @@
   },
   {
     "id": "l9-s5",
-    "lesson": 32,
+    "lesson": 29,
     "sr": "Koliko imaš godina?",
     "sv": "Hur gammal är du?",
     "note": "Ordagrant: hur många år har du?",
@@ -568,7 +568,7 @@
   },
   {
     "id": "l10-s2",
-    "lesson": 20,
+    "lesson": 63,
     "sr": "Volim te.",
     "sv": "Jag älskar dig.",
     "grammar": ["korta-ord", "presens"],
@@ -621,7 +621,7 @@
   },
   {
     "id": "l11-s1",
-    "lesson": 21,
+    "lesson": 18,
     "sr": "Ne znam šta je to.",
     "sv": "Jag vet inte vad det är.",
     "source": "tatoeba:3253759",
@@ -636,7 +636,7 @@
   },
   {
     "id": "l11-s2",
-    "lesson": 35,
+    "lesson": 32,
     "unknown": ["dobiti"],
     "sr": "Mogu li dobiti čašu vina?",
     "sv": "Kan jag få ett glas vin?",
@@ -666,7 +666,7 @@
   },
   {
     "id": "l11-s4",
-    "lesson": 35,
+    "lesson": 62,
     "sr": "Moraš da mi vjeruješ.",
     "sv": "Du måste lita på mig.",
     "note": "*vjerovati* = lita på. Ekaviskt: *veruješ*.",
@@ -769,7 +769,7 @@
   },
   {
     "id": "l13-s1",
-    "lesson": 18,
+    "lesson": 17,
     "sr": "Idem kući.",
     "sv": "Jag går hem.",
     "source": "tatoeba:1478648",
@@ -794,7 +794,7 @@
   },
   {
     "id": "l13-s3",
-    "lesson": 18,
+    "lesson": 17,
     "sr": "Gdje je žena?",
     "sv": "Var är kvinnan?",
     "source": "tatoeba:2342031",
@@ -807,7 +807,7 @@
   },
   {
     "id": "l13-s4",
-    "lesson": 21,
+    "lesson": 18,
     "unknown": ["čak"],
     "sr": "Čak i dijete to zna.",
     "sv": "Det vet till och med ett barn.",
@@ -823,7 +823,7 @@
   },
   {
     "id": "l13-s5",
-    "lesson": 21,
+    "lesson": 18,
     "sr": "Ko su ovi ljudi?",
     "sv": "Vilka är de här människorna?",
     "note": "*ovi* = de här",
@@ -853,7 +853,7 @@
   },
   {
     "id": "l14-s2",
-    "lesson": 18,
+    "lesson": 17,
     "sr": "Ne mogu, jer idem kući.",
     "sv": "Jag kan inte eftersom jag ska hem.",
     "grammar": ["negation", "kuci", "presens", "oregelbundna"],
@@ -911,7 +911,7 @@
   },
   {
     "id": "l15-s1",
-    "lesson": 17,
+    "lesson": 61,
     "unknown": ["tobom"],
     "sr": "Želim da budem sa tobom.",
     "sv": "Jag vill vara med dig.",
@@ -968,7 +968,7 @@
   },
   {
     "id": "l15-s5",
-    "lesson": 17,
+    "lesson": 61,
     "sr": "Šta da kažem?",
     "sv": "Vad ska jag säga?",
     "grammar": ["fragor", "presens", "oregelbundna"],
@@ -980,7 +980,7 @@
   },
   {
     "id": "l16-s1",
-    "lesson": 22,
+    "lesson": 125,
     "sr": "Ti si jedan od nas.",
     "sv": "Du är en av oss.",
     "note": "*od* = av",
@@ -1009,7 +1009,7 @@
   },
   {
     "id": "l16-s3",
-    "lesson": 22,
+    "lesson": 19,
     "unknown": ["sladoleda"],
     "sr": "Tri sladoleda, molim.",
     "sv": "Tre glassar, tack.",
@@ -1024,7 +1024,7 @@
   },
   {
     "id": "l16-s4",
-    "lesson": 32,
+    "lesson": 29,
     "sr": "Imam četiri brata.",
     "sv": "Jag har fyra bröder.",
     "note": "Efter 2–4 får ordet genitiv singular: *brata*.",
@@ -1037,7 +1037,7 @@
   },
   {
     "id": "l16-s5",
-    "lesson": 32,
+    "lesson": 29,
     "sr": "Pet kafa, molim.",
     "sv": "Fem kaffe, tack.",
     "note": "Efter 5 och uppåt får ordet genitiv plural.",
@@ -1050,7 +1050,7 @@
   },
   {
     "id": "l17-s1",
-    "lesson": 32,
+    "lesson": 29,
     "sr": "Imam šest godina.",
     "sv": "Jag är sex år.",
     "note": "Ordagrant: jag har sex år.",
@@ -1156,7 +1156,7 @@
   },
   {
     "id": "l18-s4",
-    "lesson": 61,
+    "lesson": 57,
     "sr": "Juče je bio četvrtak.",
     "sv": "Igår var det torsdag.",
     "source": "tatoeba:3248376",
@@ -1196,7 +1196,7 @@
   },
   {
     "id": "l19-s2",
-    "lesson": 61,
+    "lesson": 57,
     "sr": "Juče je bila nedjelja, a ne subota.",
     "sv": "Igår var det söndag, inte lördag.",
     "note": "Ekaviskt: *nedelja*.",
@@ -1253,7 +1253,7 @@
   },
   {
     "id": "l20-s1",
-    "lesson": 42,
+    "lesson": 39,
     "unknown": ["ustao"],
     "sr": "Kada si ustao jutros?",
     "sv": "När gick du upp i morse?",
@@ -1283,7 +1283,7 @@
   },
   {
     "id": "l20-s3",
-    "lesson": 42,
+    "lesson": 39,
     "sr": "Veče je lijepo.",
     "sv": "Kvällen är fin.",
     "grammar": ["biti", "adjektiv"],
@@ -1308,7 +1308,7 @@
   },
   {
     "id": "l20-s5",
-    "lesson": 22,
+    "lesson": 19,
     "sr": "Koliko je sati?",
     "sv": "Vad är klockan?",
     "source": "tatoeba:3243720",
@@ -1479,7 +1479,7 @@
   },
   {
     "id": "l23-s3",
-    "lesson": 21,
+    "lesson": 18,
     "sr": "To je naše.",
     "sv": "Det är vårt.",
     "note": "*Naše je.* går också, men låter avhugget utan sammanhang.",
@@ -1492,7 +1492,7 @@
   },
   {
     "id": "l23-s4",
-    "lesson": 21,
+    "lesson": 18,
     "unknown": ["torbe"],
     "sr": "Da li su ovo vaše torbe?",
     "sv": "Är det här era väskor?",
@@ -1509,7 +1509,7 @@
   },
   {
     "id": "l23-s5",
-    "lesson": 21,
+    "lesson": 18,
     "sr": "To je njihova kuća.",
     "sv": "Det är deras hus.",
     "grammar": ["biti", "possessiv"],
@@ -1658,7 +1658,7 @@
   },
   {
     "id": "l26-s1",
-    "lesson": 30,
+    "lesson": 27,
     "unknown": ["mračna"],
     "sr": "Soba je bila mračna.",
     "sv": "Rummet var mörkt.",
@@ -1686,7 +1686,7 @@
   },
   {
     "id": "l26-s3",
-    "lesson": 29,
+    "lesson": 26,
     "sr": "Gdje je kupatilo?",
     "sv": "Var är badrummet?",
     "grammar": ["biti", "fragor"],
@@ -1698,7 +1698,7 @@
   },
   {
     "id": "l26-s4",
-    "lesson": 30,
+    "lesson": 27,
     "unknown": ["zatvori"],
     "sr": "Zatvori vrata.",
     "sv": "Stäng dörren.",
@@ -1712,7 +1712,7 @@
   },
   {
     "id": "l26-s5",
-    "lesson": 30,
+    "lesson": 27,
     "unknown": ["otvoren"],
     "sr": "Prozor je otvoren.",
     "sv": "Fönstret är öppet.",
@@ -1741,7 +1741,7 @@
   },
   {
     "id": "l27-s2",
-    "lesson": 31,
+    "lesson": 28,
     "unknown": ["ružna"],
     "sr": "Ova stolica je ružna.",
     "sv": "Den här stolen är ful.",
@@ -1757,7 +1757,7 @@
   },
   {
     "id": "l27-s3",
-    "lesson": 31,
+    "lesson": 28,
     "sr": "Idem u krevet.",
     "sv": "Jag går och lägger mig.",
     "grammar": ["ackusativ", "vart-var", "presens", "oregelbundna"],
@@ -1768,7 +1768,7 @@
   },
   {
     "id": "l27-s4",
-    "lesson": 31,
+    "lesson": 28,
     "sr": "Gdje je ključ?",
     "sv": "Var är nyckeln?",
     "grammar": ["biti", "fragor"],
@@ -1780,7 +1780,7 @@
   },
   {
     "id": "l27-s5",
-    "lesson": 31,
+    "lesson": 28,
     "unknown": ["ugasi"],
     "sr": "Ugasi svjetlo.",
     "sv": "Släck ljuset.",
@@ -1809,7 +1809,7 @@
   },
   {
     "id": "l28-s2",
-    "lesson": 38,
+    "lesson": 35,
     "sr": "Ribu, molim.",
     "sv": "Fisk, tack.",
     "note": "*riba* → *ribu* (ackusativ).",
@@ -1821,7 +1821,7 @@
   },
   {
     "id": "l28-s3",
-    "lesson": 38,
+    "lesson": 35,
     "sr": "Volim sir.",
     "sv": "Jag tycker om ost.",
     "grammar": ["presens"],
@@ -1832,7 +1832,7 @@
   },
   {
     "id": "l28-s4",
-    "lesson": 38,
+    "lesson": 35,
     "sr": "Hoćeš li jaje?",
     "sv": "Vill du ha ett ägg?",
     "grammar": ["fragor", "presens", "oregelbundna"],
@@ -1860,7 +1860,7 @@
   },
   {
     "id": "l29-s1",
-    "lesson": 41,
+    "lesson": 38,
     "sr": "Volim voće.",
     "sv": "Jag tycker om frukt.",
     "grammar": ["presens"],
@@ -1871,7 +1871,7 @@
   },
   {
     "id": "l29-s2",
-    "lesson": 41,
+    "lesson": 38,
     "unknown": ["supermarketu"],
     "sr": "Oni kupuju povrće u supermarketu.",
     "sv": "De köper grönsaker på stormarknaden.",
@@ -1886,7 +1886,7 @@
   },
   {
     "id": "l29-s3",
-    "lesson": 41,
+    "lesson": 38,
     "sr": "Koliko jabuka?",
     "sv": "Hur många äpplen?",
     "source": "tatoeba:664830",
@@ -1898,7 +1898,7 @@
   },
   {
     "id": "l29-s4",
-    "lesson": 41,
+    "lesson": 38,
     "sr": "Hoćeš li krompir?",
     "sv": "Vill du ha potatis?",
     "grammar": ["fragor", "presens", "oregelbundna"],
@@ -1910,7 +1910,7 @@
   },
   {
     "id": "l29-s5",
-    "lesson": 41,
+    "lesson": 38,
     "sr": "Salata je ukusna.",
     "sv": "Salladen är god.",
     "grammar": ["biti", "adjektiv"],
@@ -1922,7 +1922,7 @@
   },
   {
     "id": "l30-s1",
-    "lesson": 40,
+    "lesson": 37,
     "unknown": ["dodaj"],
     "sr": "Dodaj mi so, molim te.",
     "sv": "Kan du skicka saltet, tack.",
@@ -1937,7 +1937,7 @@
   },
   {
     "id": "l30-s2",
-    "lesson": 40,
+    "lesson": 37,
     "sr": "Kafa bez šećera, molim te.",
     "sv": "Kaffe utan socker, tack.",
     "note": "*šećer* → *bez šećera* (genitiv).",
@@ -1950,7 +1950,7 @@
   },
   {
     "id": "l30-s3",
-    "lesson": 40,
+    "lesson": 37,
     "sr": "Imaš li ulje?",
     "sv": "Har du olja?",
     "grammar": ["fragor", "presens"],
@@ -1962,7 +1962,7 @@
   },
   {
     "id": "l30-s4",
-    "lesson": 26,
+    "lesson": 23,
     "sr": "Pivo je dobro.",
     "sv": "Ölen är god.",
     "source": "tatoeba:4996034",
@@ -1975,7 +1975,7 @@
   },
   {
     "id": "l30-s5",
-    "lesson": 40,
+    "lesson": 37,
     "unknown": ["donesi"],
     "sr": "Donesi vino, molim te.",
     "sv": "Hämta vin, snälla.",
@@ -2002,7 +2002,7 @@
   },
   {
     "id": "l31-s2",
-    "lesson": 33,
+    "lesson": 30,
     "unknown": ["pozvana"],
     "sr": "Pozvana sam na ručak.",
     "sv": "Jag är bjuden på lunch.",
@@ -2030,7 +2030,7 @@
   },
   {
     "id": "l31-s4",
-    "lesson": 33,
+    "lesson": 30,
     "sr": "Mama kuva ručak.",
     "sv": "Mamma lagar lunch.",
     "grammar": ["presens"],
@@ -2056,7 +2056,7 @@
   },
   {
     "id": "l32-s1",
-    "lesson": 33,
+    "lesson": 30,
     "sr": "Pijem mlijeko.",
     "sv": "Jag dricker mjölk.",
     "source": "tatoeba:3140518",
@@ -2092,7 +2092,7 @@
   },
   {
     "id": "l32-s4",
-    "lesson": 36,
+    "lesson": 33,
     "sr": "Kako slatko!",
     "sv": "Så sött!",
     "source": "tatoeba:5003568",
@@ -2103,7 +2103,7 @@
   },
   {
     "id": "l32-s5",
-    "lesson": 38,
+    "lesson": 35,
     "sr": "Supa je slana.",
     "sv": "Soppan är salt.",
     "grammar": ["biti", "adjektiv"],
@@ -2711,7 +2711,7 @@
   },
   {
     "id": "l42-s1",
-    "lesson": 17,
+    "lesson": 61,
     "sr": "Ne pričam dobro srpski.",
     "sv": "Jag pratar inte så bra serbiska.",
     "note": "*pričam* är vanligare än *govorim* i vardagen. Säg hellre så här än *govorim malo srpski*.",
@@ -3310,7 +3310,7 @@
   },
   {
     "id": "l51-s1",
-    "lesson": 21,
+    "lesson": 18,
     "sr": "Kako to?",
     "sv": "Hur så?",
     "source": "tatoeba:6880656",
@@ -3349,7 +3349,7 @@
   },
   {
     "id": "l51-s4",
-    "lesson": 21,
+    "lesson": 18,
     "sr": "Čije je ovo?",
     "sv": "Vems är det här?",
     "source": "tatoeba:3281750",
@@ -3374,7 +3374,7 @@
   },
   {
     "id": "l52-s1",
-    "lesson": 26,
+    "lesson": 23,
     "unknown": ["tobom"],
     "sr": "Idem sa tobom.",
     "sv": "Jag följer med dig.",
@@ -3387,7 +3387,7 @@
   },
   {
     "id": "l52-s2",
-    "lesson": 26,
+    "lesson": 23,
     "sr": "Ne mogu da živim bez kafe.",
     "sv": "Jag kan inte leva utan kaffe.",
     "note": "*kafa* → *bez kafe* (av-form efter *bez*).",
@@ -3402,7 +3402,7 @@
   },
   {
     "id": "l52-s3",
-    "lesson": 26,
+    "lesson": 63,
     "sr": "Ovo je za tebe.",
     "sv": "Det här är till dig.",
     "grammar": ["biti"],
@@ -3495,7 +3495,7 @@
   },
   {
     "id": "l53-s5",
-    "lesson": 62,
+    "lesson": 47,
     "sr": "Vidjela sam ga prije tri godine.",
     "sv": "Jag såg honom för tre år sedan.",
     "note": "Kvinna: *vidjela*. Man: *vidio*.",
@@ -3694,7 +3694,7 @@
   },
   {
     "id": "l56-s5",
-    "lesson": 20,
+    "lesson": 63,
     "sr": "Gdje je moj telefon?",
     "sv": "Var är min telefon?",
     "grammar": ["biti", "possessiv", "fragor"],
@@ -3904,7 +3904,7 @@
   },
   {
     "id": "l60-s1",
-    "lesson": 28,
+    "lesson": 25,
     "sr": "Dobro jutro!",
     "sv": "God morgon!",
     "source": "tatoeba:3384118",
@@ -3914,7 +3914,7 @@
   },
   {
     "id": "l60-s2",
-    "lesson": 42,
+    "lesson": 39,
     "sr": "Dobro veče!",
     "sv": "God kväll!",
     "source": "tatoeba:5003682",
@@ -3924,7 +3924,7 @@
   },
   {
     "id": "l60-s3",
-    "lesson": 42,
+    "lesson": 39,
     "sr": "Laku noć!",
     "sv": "God natt!",
     "source": "tatoeba:7788382",
@@ -4020,7 +4020,7 @@
   },
   {
     "id": "l62-s1",
-    "lesson": 62,
+    "lesson": 40,
     "sr": "Bila sam kod kuće.",
     "sv": "Jag var hemma.",
     "note": "*kuća → kod kuće*",
@@ -4033,7 +4033,7 @@
   },
   {
     "id": "l62-s2",
-    "lesson": 62,
+    "lesson": 40,
     "sr": "Imala sam dobar dan.",
     "sv": "Jag hade en bra dag.",
     "check": true,
@@ -4046,7 +4046,7 @@
   },
   {
     "id": "l62-s3",
-    "lesson": 62,
+    "lesson": 40,
     "sr": "Išla sam kod bake.",
     "sv": "Jag åkte till mormor.",
     "note": "*baka → kod bake*",
@@ -4059,7 +4059,7 @@
   },
   {
     "id": "l62-s4",
-    "lesson": 62,
+    "lesson": 40,
     "sr": "Vidjela sam tvog brata.",
     "sv": "Jag såg din bror.",
     "note": "*brat → brata*, *tvoj → tvog*",
@@ -4073,7 +4073,7 @@
   },
   {
     "id": "l62-s5",
-    "lesson": 62,
+    "lesson": 40,
     "sr": "Rekla sam da ne mogu.",
     "sv": "Jag sa att jag inte kan.",
     "check": true,
@@ -4098,7 +4098,7 @@
   },
   {
     "id": "l63-s2",
-    "lesson": 63,
+    "lesson": 41,
     "sr": "Jela sam ribu.",
     "sv": "Jag åt fisk.",
     "note": "*riba → ribu*",
@@ -4111,14 +4111,15 @@
   },
   {
     "id": "l63-s3",
-    "lesson": 63,
-    "sr": "Došla sam kasno.",
-    "sv": "Jag kom sent.",
+    "lesson": 41,
+    "sr": "Došla sam kod bake.",
+    "sv": "Jag kom till mormor.",
     "check": true,
-    "grammar": ["datid"],
+    "grammar": ["datid", "genitiv"],
     "parts": [
       { "sr": "Došla sam", "sv": "jag kom", "form": "dåtid, jag-form (kvinnlig)", "base": "doći", "gender": "f", "note": "Om en man: *došao sam*.", "grammar": ["datid"] },
-      { "sr": "kasno", "sv": "sent", "form": "oböjligt" }
+      { "sr": "kod", "sv": "till, hos", "form": "oböjligt", "grammar": ["genitiv"] },
+      { "sr": "bake", "sv": "mormor, farmor", "form": "genitiv singular", "base": "baka", "gender": "f", "grammar": ["genitiv"] }
     ]
   },
   {
@@ -4135,7 +4136,7 @@
   },
   {
     "id": "l63-s5",
-    "lesson": 63,
+    "lesson": 41,
     "sr": "Zaboravila sam ključ.",
     "sv": "Jag glömde nyckeln.",
     "check": true,
@@ -4287,7 +4288,7 @@
   },
   {
     "id": "l66-s2",
-    "lesson": 23,
+    "lesson": 20,
     "sr": "Uđi, molim te.",
     "sv": "Kom in, är du snäll.",
     "check": true,
@@ -4299,7 +4300,7 @@
   },
   {
     "id": "l66-s3",
-    "lesson": 23,
+    "lesson": 20,
     "sr": "Sjedi ovdje!",
     "sv": "Sätt dig här!",
     "check": true,
@@ -4323,7 +4324,7 @@
   },
   {
     "id": "l66-s5",
-    "lesson": 23,
+    "lesson": 20,
     "sr": "Hvala na pozivu!",
     "sv": "Tack för inbjudan!",
     "check": true,
@@ -4335,7 +4336,7 @@
   },
   {
     "id": "l67-s1",
-    "lesson": 27,
+    "lesson": 24,
     "sr": "Posluži se, ima još.",
     "sv": "Ta för dig, det finns mer.",
     "check": true,
@@ -4348,7 +4349,7 @@
   },
   {
     "id": "l67-s2",
-    "lesson": 38,
+    "lesson": 35,
     "sr": "Uzmi još supe.",
     "sv": "Ta mer soppa.",
     "note": "*supa → supe*: en del av något står i genitiv.",
@@ -4362,7 +4363,7 @@
   },
   {
     "id": "l67-s3",
-    "lesson": 27,
+    "lesson": 24,
     "sr": "Dosta je, hvala.",
     "sv": "Det räcker, tack.",
     "check": true,
@@ -4375,7 +4376,7 @@
   },
   {
     "id": "l67-s4",
-    "lesson": 27,
+    "lesson": 24,
     "sr": "Ne mogu više, sita sam.",
     "sv": "Jag orkar inte mer, jag är mätt.",
     "check": true,
@@ -4389,7 +4390,7 @@
   },
   {
     "id": "l67-s5",
-    "lesson": 27,
+    "lesson": 24,
     "sr": "Bilo je odlično, hvala!",
     "sv": "Det var jättegott, tack!",
     "check": true,
@@ -4402,7 +4403,7 @@
   },
   {
     "id": "l68-s1",
-    "lesson": 36,
+    "lesson": 33,
     "sr": "Volim sarmu.",
     "sv": "Jag tycker om *sarma*.",
     "note": "*sarma → sarmu*",
@@ -4429,7 +4430,7 @@
   },
   {
     "id": "l68-s3",
-    "lesson": 36,
+    "lesson": 33,
     "sr": "Hoćeš li pitu?",
     "sv": "Vill du ha paj?",
     "note": "*pita → pitu*",
@@ -4443,7 +4444,7 @@
   },
   {
     "id": "l68-s4",
-    "lesson": 36,
+    "lesson": 33,
     "sr": "Ajvar je ukusan.",
     "sv": "*Ajvar* är gott.",
     "check": true,
@@ -4456,7 +4457,7 @@
   },
   {
     "id": "l68-s5",
-    "lesson": 38,
+    "lesson": 35,
     "sr": "Sir i kajmak su na stolu.",
     "sv": "Osten och *kajmak* står på bordet.",
     "note": "*sto → na stolu*",
@@ -4472,7 +4473,7 @@
   },
   {
     "id": "l69-s1",
-    "lesson": 35,
+    "lesson": 32,
     "sr": "Gdje je moj tanjir?",
     "sv": "Var är min tallrik?",
     "check": true,
@@ -4486,7 +4487,7 @@
   },
   {
     "id": "l69-s2",
-    "lesson": 35,
+    "lesson": 32,
     "sr": "Molim te, čašu vode.",
     "sv": "Ett glas vatten, snälla.",
     "note": "*čaša → čašu*, *voda → vode*",
@@ -4513,7 +4514,7 @@
   },
   {
     "id": "l69-s4",
-    "lesson": 34,
+    "lesson": 31,
     "sr": "Nož je na stolu.",
     "sv": "Kniven ligger på bordet.",
     "note": "*sto → na stolu*",
@@ -4527,7 +4528,7 @@
   },
   {
     "id": "l69-s5",
-    "lesson": 38,
+    "lesson": 35,
     "unknown": ["jede"],
     "sr": "Supa se jede kašikom.",
     "sv": "Soppa äter man med sked.",
@@ -4542,7 +4543,7 @@
   },
   {
     "id": "l70-s1",
-    "lesson": 25,
+    "lesson": 22,
     "sr": "Hoćeš li šolju kafe?",
     "sv": "Vill du ha en kopp kaffe?",
     "note": "*šolja → šolju*, *kafa → kafe*",
@@ -4571,7 +4572,7 @@
   },
   {
     "id": "l70-s3",
-    "lesson": 37,
+    "lesson": 34,
     "sr": "Kolač je sladak.",
     "sv": "Kakan är söt.",
     "check": true,
@@ -4597,7 +4598,7 @@
   },
   {
     "id": "l70-s5",
-    "lesson": 36,
+    "lesson": 33,
     "sr": "Izvoli slatko i vodu.",
     "sv": "Varsågod, här är *slatko* och vatten.",
     "note": "*voda → vodu*",
@@ -4673,7 +4674,7 @@
   },
   {
     "id": "l72-s1",
-    "lesson": 19,
+    "lesson": 62,
     "sr": "Da, slažem se.",
     "sv": "Ja, jag håller med.",
     "check": true,
@@ -4685,7 +4686,7 @@
   },
   {
     "id": "l72-s2",
-    "lesson": 19,
+    "lesson": 62,
     "sr": "Nisam sigurna, možda sutra.",
     "sv": "Jag är inte säker, kanske i morgon.",
     "check": true,
@@ -5487,7 +5488,7 @@
   },
   {
     "id": "l84-s1",
-    "lesson": 20,
+    "lesson": 63,
     "sr": "Pozovi me sutra.",
     "sv": "Ring mig i morgon.",
     "alt": ["Sutra me pozovi."],
@@ -5501,7 +5502,7 @@
   },
   {
     "id": "l84-s2",
-    "lesson": 20,
+    "lesson": 63,
     "sr": "Javi se večeras.",
     "sv": "Hör av dig i kväll.",
     "check": true,
@@ -5632,7 +5633,7 @@
   },
   {
     "id": "l86-s2",
-    "lesson": 21,
+    "lesson": 18,
     "sr": "Ovo je moja kuća.",
     "sv": "Det här är mitt hus.",
     "check": true,
@@ -5646,7 +5647,7 @@
   },
   {
     "id": "l86-s3",
-    "lesson": 21,
+    "lesson": 18,
     "sr": "To je moj brat.",
     "sv": "Det är min bror.",
     "check": true,
@@ -6294,7 +6295,7 @@
   },
   {
     "id": "l95-s5",
-    "lesson": 32,
+    "lesson": 29,
     "sr": "Izvini, koliko imaš godina?",
     "sv": "Förlåt, hur gammal är du?",
     "check": true,
@@ -6807,7 +6808,7 @@
   },
   {
     "id": "n12-s3",
-    "lesson": 18,
+    "lesson": 17,
     "sr": "Tata je u kući.",
     "sv": "Pappa är inne i huset.",
     "note": "*u* + var-form: *kuća → u kući*. *kod kuće* betyder hemma.",
@@ -6994,7 +6995,7 @@
   },
   {
     "id": "n18-s1",
-    "lesson": 17,
+    "lesson": 61,
     "sr": "Po meni, kafa je ukusna.",
     "sv": "Enligt mig är kaffet gott.",
     "check": true,
@@ -7008,7 +7009,7 @@
   },
   {
     "id": "n18-s2",
-    "lesson": 17,
+    "lesson": 61,
     "sr": "Mislim da je dobro.",
     "sv": "Jag tror att det är bra.",
     "check": true,
@@ -7022,7 +7023,7 @@
   },
   {
     "id": "n18-s3",
-    "lesson": 17,
+    "lesson": 61,
     "sr": "Vidim mamu i tatu.",
     "sv": "Jag ser mamma och pappa.",
     "note": "Objektform: *mama → mamu*, *tata → tatu*.",
@@ -7037,7 +7038,7 @@
   },
   {
     "id": "n18-s4",
-    "lesson": 17,
+    "lesson": 61,
     "sr": "Idem po hljeb.",
     "sv": "Jag går och köper bröd.",
     "note": "*po* = efter, för att hämta. Ordagrant: jag går efter bröd. Ekaviskt: *hleb*.",
@@ -7051,7 +7052,7 @@
   },
   {
     "id": "n19-s1",
-    "lesson": 18,
+    "lesson": 17,
     "sr": "Dijete je umorno, a ljudi su sretni.",
     "sv": "Barnet är trött, men folket är glada.",
     "note": "*ljudi* är plural, därför *su* och *sretni*. Ekaviskt: *dete*, *srećni*.",
@@ -7069,7 +7070,7 @@
   },
   {
     "id": "n19-s2",
-    "lesson": 21,
+    "lesson": 18,
     "sr": "Taj muškarac je na poslu.",
     "sv": "Den mannen är på jobbet.",
     "note": "*posao → na poslu*: *a* försvinner i böjningen.",
@@ -7084,7 +7085,7 @@
   },
   {
     "id": "n20-s1",
-    "lesson": 19,
+    "lesson": 62,
     "sr": "Tačno, slažem se.",
     "sv": "Precis, jag håller med.",
     "check": true,
@@ -7096,7 +7097,7 @@
   },
   {
     "id": "n20-s2",
-    "lesson": 19,
+    "lesson": 62,
     "sr": "Možda, zavisi.",
     "sv": "Kanske, det beror på.",
     "check": true,
@@ -7107,7 +7108,7 @@
   },
   {
     "id": "n20-s3",
-    "lesson": 19,
+    "lesson": 62,
     "sr": "Ja mislim isto.",
     "sv": "Jag tycker likadant.",
     "check": true,
@@ -7332,7 +7333,7 @@
   },
   {
     "id": "n18-s5",
-    "lesson": 18,
+    "lesson": 17,
     "sr": "Muškarac i žena su tu.",
     "sv": "Mannen och kvinnan är här.",
     "check": true,
@@ -7347,7 +7348,7 @@
   },
   {
     "id": "n18-s6",
-    "lesson": 18,
+    "lesson": 17,
     "sr": "Gdje je tvoj posao?",
     "sv": "Var ligger ditt jobb?",
     "check": true,
@@ -7361,7 +7362,7 @@
   },
   {
     "id": "n20-s4",
-    "lesson": 20,
+    "lesson": 63,
     "sr": "Zovem te sutra.",
     "sv": "Jag ringer dig i morgon.",
     "check": true,
@@ -7374,7 +7375,7 @@
   },
   {
     "id": "n20-s5",
-    "lesson": 20,
+    "lesson": 63,
     "unknown": ["pozovi"],
     "sr": "Pozovi nas večeras!",
     "sv": "Ring oss i kväll!",
@@ -7388,7 +7389,7 @@
   },
   {
     "id": "n21-s1",
-    "lesson": 21,
+    "lesson": 18,
     "sr": "Ko je onaj muškarac?",
     "sv": "Vem är den där mannen?",
     "note": "*onaj* = den där borta, längre bort än *taj*.",
@@ -7403,7 +7404,7 @@
   },
   {
     "id": "n22-s1",
-    "lesson": 22,
+    "lesson": 19,
     "sr": "Sada je pola tri.",
     "sv": "Klockan är halv tre nu.",
     "note": "Som på svenska: *pola tri* = halv tre.",
@@ -7418,7 +7419,7 @@
   },
   {
     "id": "n22-s2",
-    "lesson": 22,
+    "lesson": 19,
     "sr": "Imam dva brata.",
     "sv": "Jag har två bröder.",
     "note": "Efter *dva* står ordet i av-form: *brat → dva brata*.",
@@ -7432,7 +7433,7 @@
   },
   {
     "id": "n22-s3",
-    "lesson": 22,
+    "lesson": 19,
     "sr": "Jedan minut, molim te.",
     "sv": "Ett ögonblick, snälla.",
     "check": true,
@@ -7445,7 +7446,7 @@
   },
   {
     "id": "n23-s1",
-    "lesson": 23,
+    "lesson": 20,
     "sr": "Evo kafe, izvolite!",
     "sv": "Här är kaffet, varsågod!",
     "note": "*evo* + av-form: *kafa → evo kafe*. *Izvolite* är artigt eller till flera.",
@@ -7459,7 +7460,7 @@
   },
   {
     "id": "n23-s2",
-    "lesson": 23,
+    "lesson": 20,
     "sr": "Samo malo, idem!",
     "sv": "Vänta lite, jag kommer!",
     "check": true,
@@ -7471,7 +7472,7 @@
   },
   {
     "id": "n23-s3",
-    "lesson": 23,
+    "lesson": 20,
     "sr": "Hvala na posjeti!",
     "sv": "Tack för besöket!",
     "note": "*posjeta → na posjeti*. Ekaviskt: *poseti*.",
@@ -7484,7 +7485,7 @@
   },
   {
     "id": "n24-s1",
-    "lesson": 24,
+    "lesson": 21,
     "sr": "Molim vas, uđite.",
     "sv": "Varsågoda, kom in.",
     "note": "*uđi!* till en, *uđite!* till flera eller artigt.",
@@ -7497,7 +7498,7 @@
   },
   {
     "id": "n24-s2",
-    "lesson": 24,
+    "lesson": 61,
     "sr": "Drago mi je da vas vidim.",
     "sv": "Vad roligt att se er.",
     "check": true,
@@ -7511,7 +7512,7 @@
   },
   {
     "id": "n24-s3",
-    "lesson": 24,
+    "lesson": 21,
     "sr": "Hvala vam! Gdje je domaćica?",
     "sv": "Tack ska ni ha! Var är värdinnan?",
     "check": true,
@@ -7526,7 +7527,7 @@
   },
   {
     "id": "n25-s1",
-    "lesson": 25,
+    "lesson": 22,
     "sr": "Hoćeš li piće? Sok ili kiselu vodu?",
     "sv": "Vill du ha något att dricka? Saft eller kolsyrat vatten?",
     "note": "*kisela voda → kiselu vodu* som objekt.",
@@ -7542,7 +7543,7 @@
   },
   {
     "id": "n25-s2",
-    "lesson": 25,
+    "lesson": 22,
     "sr": "Jedno parče kolača, molim.",
     "sv": "En bit kaka, tack.",
     "note": "*parče* + av-form: *kolač → kolača*.",
@@ -7557,7 +7558,7 @@
   },
   {
     "id": "n26-s1",
-    "lesson": 26,
+    "lesson": 23,
     "sr": "Kafu sa mlijekom ili bez?",
     "sv": "Kaffe med mjölk eller utan?",
     "note": "*sa* + med-form: *mlijeko → sa mlijekom*. Ekaviskt: *mlekom*.",
@@ -7573,7 +7574,7 @@
   },
   {
     "id": "n26-s2",
-    "lesson": 26,
+    "lesson": 63,
     "sr": "Jedna flaša vina za nas.",
     "sv": "En flaska vin till oss.",
     "note": "*flaša* + av-form: *vino → flaša vina*.",
@@ -7589,7 +7590,7 @@
   },
   {
     "id": "n26-s3",
-    "lesson": 26,
+    "lesson": 23,
     "sr": "Koji čaj voliš?",
     "sv": "Vilket te tycker du om?",
     "check": true,
@@ -7602,7 +7603,7 @@
   },
   {
     "id": "n27-s1",
-    "lesson": 27,
+    "lesson": 24,
     "sr": "Uzmi još, ima dosta!",
     "sv": "Ta mer, det finns gott om!",
     "check": true,
@@ -7615,7 +7616,7 @@
   },
   {
     "id": "n27-s2",
-    "lesson": 27,
+    "lesson": 24,
     "sr": "Malo više kafe, molim.",
     "sv": "Lite mer kaffe, tack.",
     "note": "*malo više* + av-form: *kafa → kafe*.",
@@ -7629,7 +7630,7 @@
   },
   {
     "id": "n28-s1",
-    "lesson": 28,
+    "lesson": 25,
     "sr": "Budim se i odmah ustajem.",
     "sv": "Jag vaknar och går upp direkt.",
     "check": true,
@@ -7643,7 +7644,7 @@
   },
   {
     "id": "n28-s2",
-    "lesson": 28,
+    "lesson": 25,
     "sr": "Jutro je lijepo, a doručak je tu!",
     "sv": "Morgonen är fin, och frukosten är här!",
     "note": "Ekaviskt: *lepo*.",
@@ -7661,7 +7662,7 @@
   },
   {
     "id": "n29-s1",
-    "lesson": 29,
+    "lesson": 26,
     "sr": "Tuširam se i perem zube.",
     "sv": "Jag duschar och borstar tänderna.",
     "check": true,
@@ -7674,7 +7675,7 @@
   },
   {
     "id": "n29-s2",
-    "lesson": 29,
+    "lesson": 26,
     "sr": "Gdje je peškir? I sapun?",
     "sv": "Var är handduken? Och tvålen?",
     "check": true,
@@ -7689,7 +7690,7 @@
   },
   {
     "id": "n30-s1",
-    "lesson": 30,
+    "lesson": 27,
     "sr": "Kafa je u kuhinji, na stolu.",
     "sv": "Kaffet står i köket, på bordet.",
     "note": "*kuhinja → u kuhinji*, *sto → na stolu*.",
@@ -7704,7 +7705,7 @@
   },
   {
     "id": "n31-s1",
-    "lesson": 31,
+    "lesson": 28,
     "sr": "Ključ je na polici, kod ogledala.",
     "sv": "Nyckeln ligger på hyllan, vid spegeln.",
     "note": "*polica → na polici*, *ogledalo → kod ogledala*.",
@@ -7719,7 +7720,7 @@
   },
   {
     "id": "n31-s2",
-    "lesson": 31,
+    "lesson": 28,
     "sr": "Volim ovaj tepih.",
     "sv": "Jag tycker om den här mattan.",
     "check": true,
@@ -7732,7 +7733,7 @@
   },
   {
     "id": "n33-s1",
-    "lesson": 33,
+    "lesson": 30,
     "sr": "Večeras kuvam večeru.",
     "sv": "I kväll lagar jag middag.",
     "note": "*večera → večeru* som objekt.",
@@ -7746,7 +7747,7 @@
   },
   {
     "id": "n33-s2",
-    "lesson": 33,
+    "lesson": 30,
     "sr": "Jedem kod mame, jelo je ukusno.",
     "sv": "Jag äter hos mamma, maten är god.",
     "check": true,
@@ -7761,7 +7762,7 @@
   },
   {
     "id": "n34-s1",
-    "lesson": 34,
+    "lesson": 31,
     "sr": "Sječem hljeb nožem.",
     "sv": "Jag skär brödet med kniv.",
     "note": "*nož → nožem* (med-form). Ekaviskt: *sečem hleb*.",
@@ -7775,7 +7776,7 @@
   },
   {
     "id": "n34-s2",
-    "lesson": 34,
+    "lesson": 31,
     "sr": "Grijem mlijeko u šerpi.",
     "sv": "Jag värmer mjölken i kastrullen.",
     "note": "*šerpa → u šerpi*. Ekaviskt: *grejem mleko*.",
@@ -7789,7 +7790,7 @@
   },
   {
     "id": "n34-s3",
-    "lesson": 34,
+    "lesson": 31,
     "sr": "Gdje je tava? Moram da miješam.",
     "sv": "Var är stekpannan? Jag måste röra om.",
     "check": true,
@@ -7805,7 +7806,7 @@
   },
   {
     "id": "n35-s1",
-    "lesson": 35,
+    "lesson": 32,
     "sr": "Stavljam tanjir na sto.",
     "sv": "Jag ställer tallriken på bordet.",
     "note": "*na* + objektform = vart: *na sto*. Var: *na stolu*.",
@@ -7819,7 +7820,7 @@
   },
   {
     "id": "n35-s2",
-    "lesson": 35,
+    "lesson": 32,
     "sr": "Donosim ti viljušku.",
     "sv": "Jag hämtar en gaffel åt dig.",
     "note": "*ti* = åt dig (kort form av *tebi*).",
@@ -7833,7 +7834,7 @@
   },
   {
     "id": "n35-s3",
-    "lesson": 35,
+    "lesson": 32,
     "sr": "Meni čaj, a tebi kafu?",
     "sv": "Te åt mig, och kaffe åt dig?",
     "check": true,
@@ -7848,7 +7849,7 @@
   },
   {
     "id": "n35-s4",
-    "lesson": 35,
+    "lesson": 32,
     "sr": "Nama dvije kafe, molim.",
     "sv": "Två kaffe åt oss, tack.",
     "note": "*dvije* används med kvinnliga ord: *dvije kafe*. Ekaviskt: *dve*.",
@@ -7863,7 +7864,7 @@
   },
   {
     "id": "n36-s1",
-    "lesson": 36,
+    "lesson": 33,
     "sr": "Hljeb je svjež, a kajmak je ukusan.",
     "sv": "Brödet är färskt, och *kajmaken* är god.",
     "note": "Ekaviskt: *hleb*, *svež*.",
@@ -7881,7 +7882,7 @@
   },
   {
     "id": "n37-s1",
-    "lesson": 37,
+    "lesson": 34,
     "sr": "Probam ajvar, ljut je!",
     "sv": "Jag smakar på *ajvaren*, den är stark!",
     "check": true,
@@ -7895,7 +7896,7 @@
   },
   {
     "id": "n37-s2",
-    "lesson": 37,
+    "lesson": 34,
     "sr": "Kafa je gorka, a sok je kiseo.",
     "sv": "Kaffet är bittert, och saften är sur.",
     "check": true,
@@ -7912,7 +7913,7 @@
   },
   {
     "id": "n37-s3",
-    "lesson": 37,
+    "lesson": 34,
     "sr": "Pita je slana.",
     "sv": "Pajen är salt.",
     "check": true,
@@ -7925,7 +7926,7 @@
   },
   {
     "id": "n38-s1",
-    "lesson": 38,
+    "lesson": 35,
     "sr": "Meso ili piletina?",
     "sv": "Kött eller kyckling?",
     "check": true,
@@ -7938,7 +7939,7 @@
   },
   {
     "id": "n39-s1",
-    "lesson": 39,
+    "lesson": 36,
     "sr": "Pečem meso u rerni.",
     "sv": "Jag steker köttet i ugnen.",
     "note": "*rerna → u rerni*.",
@@ -7952,7 +7953,7 @@
   },
   {
     "id": "n39-s2",
-    "lesson": 39,
+    "lesson": 36,
     "sr": "Pržim luk i papriku.",
     "sv": "Jag steker lök och paprika.",
     "note": "*paprika → papriku* som objekt.",
@@ -7967,7 +7968,7 @@
   },
   {
     "id": "n39-s3",
-    "lesson": 39,
+    "lesson": 36,
     "sr": "Bez bijelog luka, molim.",
     "sv": "Utan vitlök, tack.",
     "note": "*bez* + av-form: *bijeli luk → bez bijelog luka*. Ekaviskt: *belog*.",
@@ -7981,7 +7982,7 @@
   },
   {
     "id": "n39-s4",
-    "lesson": 39,
+    "lesson": 36,
     "sr": "Pečeno meso je ukusno.",
     "sv": "Ugnsstekt kött är gott.",
     "check": true,
@@ -7995,7 +7996,7 @@
   },
   {
     "id": "n40-s1",
-    "lesson": 40,
+    "lesson": 37,
     "sr": "Imaš li brašno?",
     "sv": "Har du mjöl?",
     "check": true,
@@ -8007,7 +8008,7 @@
   },
   {
     "id": "n40-s2",
-    "lesson": 40,
+    "lesson": 37,
     "sr": "Pirinač ili tjestenina?",
     "sv": "Ris eller pasta?",
     "note": "Ekaviskt: *testenina*.",
@@ -8151,7 +8152,7 @@
   },
   {
     "id": "n18-s7",
-    "lesson": 18,
+    "lesson": 17,
     "sr": "Živim ovdje.",
     "sv": "Jag bor här.",
     "note": "Ekaviskt: *ovde*.",
@@ -8164,7 +8165,7 @@
   },
   {
     "id": "n19-s3",
-    "lesson": 19,
+    "lesson": 62,
     "sr": "Ne vjerujem, ali možda.",
     "sv": "Jag tror inte det, men kanske.",
     "note": "Ekaviskt: *verujem*.",
@@ -8178,7 +8179,7 @@
   },
   {
     "id": "n20-s6",
-    "lesson": 20,
+    "lesson": 63,
     "sr": "Da li me zoveš?",
     "sv": "Ringer du mig?",
     "note": "*me* = mig (kort form av *mene*).",
@@ -8192,7 +8193,7 @@
   },
   {
     "id": "n23-s4",
-    "lesson": 23,
+    "lesson": 20,
     "sr": "Gost je tu!",
     "sv": "Gästen är här!",
     "check": true,
@@ -8205,7 +8206,7 @@
   },
   {
     "id": "n24-s4",
-    "lesson": 24,
+    "lesson": 21,
     "sr": "Dobro došli, izvolite!",
     "sv": "Välkomna, varsågoda!",
     "check": true,
@@ -8217,20 +8218,22 @@
   },
   {
     "id": "n28-s3",
-    "lesson": 28,
-    "sr": "Jutros sam umorna.",
-    "sv": "I morse är jag trött.",
+    "lesson": 40,
+    "sr": "Jutros sam bila umorna.",
+    "sv": "I morse var jag trött.",
+    "note": "*sam* står på andra plats i meningen, så *bila sam* blir *sam bila* efter *jutros*.",
     "check": true,
-    "grammar": ["biti", "adjektiv"],
+    "grammar": ["datid", "adjektiv"],
     "parts": [
       { "sr": "Jutros", "sv": "i morse", "form": "oböjligt" },
-      { "sr": "sam", "sv": "jag är", "form": "presens, jag-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "sam", "sv": "jag (är)", "form": "presens, jag-form", "base": "biti", "note": "Hjälpverb i dåtid: *sam* + *bila*.", "grammar": ["biti", "datid"] },
+      { "sr": "bila", "sv": "var", "form": "dåtid, jag-form (kvinnlig)", "base": "biti", "gender": "f", "note": "Om en man: *bio*.", "grammar": ["datid"] },
       { "sr": "umorna", "sv": "trött", "form": "nominativ singular", "base": "umoran", "gender": "f", "grammar": ["adjektiv"] }
     ]
   },
   {
     "id": "n30-s2",
-    "lesson": 30,
+    "lesson": 27,
     "sr": "Sjedi na stolicu.",
     "sv": "Sätt dig på stolen.",
     "note": "*na* + objektform = vart: *stolica → na stolicu*.",
@@ -8244,7 +8247,7 @@
   },
   {
     "id": "n34-s4",
-    "lesson": 34,
+    "lesson": 31,
     "sr": "Gdje je kašika?",
     "sv": "Var är skeden?",
     "check": true,
@@ -8257,7 +8260,7 @@
   },
   {
     "id": "n36-s2",
-    "lesson": 36,
+    "lesson": 33,
     "sr": "Volim ćevape!",
     "sv": "Jag älskar *ćevapi*!",
     "note": "*ćevapi → ćevape* som objekt.",
@@ -8298,7 +8301,7 @@
   },
   {
     "id": "n17-s5",
-    "lesson": 17,
+    "lesson": 61,
     "sr": "Želim kafu i hljeb.",
     "sv": "Jag vill ha kaffe och bröd.",
     "note": "*kafa → kafu* som objekt. Ekaviskt: *hleb*.",
@@ -8313,7 +8316,7 @@
   },
   {
     "id": "n20-s7",
-    "lesson": 20,
+    "lesson": 63,
     "sr": "Zovi nas sutra!",
     "sv": "Ring oss i morgon!",
     "check": true,
@@ -8326,7 +8329,7 @@
   },
   {
     "id": "n30-s3",
-    "lesson": 30,
+    "lesson": 27,
     "sr": "Soba ima vrata i prozor.",
     "sv": "Rummet har en dörr och ett fönster.",
     "note": "*vrata* finns bara i plural.",
@@ -8342,7 +8345,7 @@
   },
   {
     "id": "n31-s3",
-    "lesson": 31,
+    "lesson": 28,
     "sr": "Svjetlo je u sobi.",
     "sv": "Lampan är i rummet.",
     "note": "*soba → u sobi*. Ekaviskt: *svetlo*.",
@@ -8357,7 +8360,7 @@
   },
   {
     "id": "n40-s3",
-    "lesson": 40,
+    "lesson": 37,
     "sr": "Gdje je so?",
     "sv": "Var är saltet?",
     "check": true,
@@ -8366,6 +8369,1313 @@
       { "sr": "Gdje", "sv": "var", "form": "oböjligt", "note": "Ekaviskt: *gde*.", "grammar": ["fragor"] },
       { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
       { "sr": "so", "sv": "saltet", "form": "nominativ singular", "base": "so", "gender": "f" }
+    ]
+  },
+  {
+    "id": "n46-s1",
+    "lesson": 46,
+    "sr": "On je poznanik, nije drug.",
+    "sv": "Han är en bekant, inte en kompis.",
+    "check": true,
+    "grammar": ["biti", "negation"],
+    "parts": [
+      { "sr": "On", "sv": "han", "form": "nominativ", "base": "on" },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "poznanik", "sv": "en bekant", "form": "nominativ singular", "base": "poznanik", "gender": "m" },
+      { "sr": "nije", "sv": "är inte", "form": "presens, han/hon/det-form, nekad", "base": "biti", "grammar": ["negation"] },
+      { "sr": "drug", "sv": "en kompis", "form": "nominativ singular", "base": "drug", "gender": "m" }
+    ]
+  },
+  {
+    "id": "n46-s2",
+    "lesson": 46,
+    "sr": "Ovo je moja drugarica.",
+    "sv": "Det här är min kompis.",
+    "note": "*drugarica* är en kvinnlig kompis, *drug* en manlig.",
+    "check": true,
+    "grammar": ["biti", "possessiv"],
+    "parts": [
+      { "sr": "Ovo", "sv": "det här", "form": "nominativ", "base": "ovo" },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "moja", "sv": "min", "form": "nominativ singular", "base": "moj", "gender": "f", "grammar": ["possessiv"] },
+      { "sr": "drugarica", "sv": "kompis (kvinna)", "form": "nominativ singular", "base": "drugarica", "gender": "f" }
+    ]
+  },
+  {
+    "id": "n46-s3",
+    "lesson": 46,
+    "sr": "Dočekujem prijateljicu kod kuće.",
+    "sv": "Jag tar emot min väninna hemma.",
+    "note": "*prijateljica → prijateljicu* som objekt.",
+    "check": true,
+    "grammar": ["presens", "ackusativ", "kuci"],
+    "parts": [
+      { "sr": "Dočekujem", "sv": "jag tar emot", "form": "presens, jag-form", "base": "dočekivati", "grammar": ["presens"] },
+      { "sr": "prijateljicu", "sv": "väninnan", "form": "ackusativ singular", "base": "prijateljica", "gender": "f", "grammar": ["ackusativ"] },
+      { "sr": "kod kuće", "sv": "hemma", "form": "genitiv singular", "base": "kuća", "gender": "f", "grammar": ["kuci"] }
+    ]
+  },
+  {
+    "id": "n46-s4",
+    "lesson": 46,
+    "sr": "Danas upoznajem tvoju mamu.",
+    "sv": "I dag träffar jag din mamma för första gången.",
+    "note": "*upoznajem* = jag lär känna, träffar för första gången.",
+    "check": true,
+    "grammar": ["presens", "possessiv", "ackusativ"],
+    "parts": [
+      { "sr": "Danas", "sv": "i dag", "form": "oböjligt" },
+      { "sr": "upoznajem", "sv": "jag lär känna", "form": "presens, jag-form", "base": "upoznavati", "grammar": ["presens"] },
+      { "sr": "tvoju", "sv": "din", "form": "ackusativ singular", "base": "tvoj", "gender": "f", "grammar": ["possessiv"] },
+      { "sr": "mamu", "sv": "mamma", "form": "ackusativ singular", "base": "mama", "gender": "f", "grammar": ["ackusativ"] }
+    ]
+  },
+  {
+    "id": "n52-s1",
+    "lesson": 52,
+    "sr": "Kupujem kilo jagoda.",
+    "sv": "Jag köper ett kilo jordgubbar.",
+    "note": "Efter *kilo* kommer av-formen: *jagoda* (plural).",
+    "check": true,
+    "grammar": ["presens", "genitiv"],
+    "parts": [
+      { "sr": "Kupujem", "sv": "jag köper", "form": "presens, jag-form", "base": "kupovati", "grammar": ["presens"] },
+      { "sr": "kilo", "sv": "ett kilo", "form": "ackusativ singular", "base": "kilo", "gender": "n" },
+      { "sr": "jagoda", "sv": "jordgubbar", "form": "genitiv plural", "base": "jagoda", "gender": "f", "grammar": ["genitiv"] }
+    ]
+  },
+  {
+    "id": "n52-s2",
+    "lesson": 52,
+    "sr": "Dajem ti jedan komad.",
+    "sv": "Jag ger dig en bit.",
+    "check": true,
+    "grammar": ["presens", "korta-ord"],
+    "parts": [
+      { "sr": "Dajem", "sv": "jag ger", "form": "presens, jag-form", "base": "davati", "grammar": ["presens"] },
+      { "sr": "ti", "sv": "dig", "form": "dativ", "base": "ti", "grammar": ["korta-ord"] },
+      { "sr": "jedan", "sv": "en", "form": "ackusativ singular", "base": "jedan", "gender": "m" },
+      { "sr": "komad", "sv": "bit", "form": "ackusativ singular", "base": "komad", "gender": "m" }
+    ]
+  },
+  {
+    "id": "n52-s3",
+    "lesson": 52,
+    "sr": "Uzimam dva kila.",
+    "sv": "Jag tar två kilo.",
+    "note": "Efter *dva* kommer av-formen: *kilo → dva kila*.",
+    "check": true,
+    "grammar": ["presens", "siffror"],
+    "parts": [
+      { "sr": "Uzimam", "sv": "jag tar", "form": "presens, jag-form", "base": "uzimati", "grammar": ["presens"] },
+      { "sr": "dva", "sv": "två", "form": "oböjligt", "grammar": ["siffror"] },
+      { "sr": "kila", "sv": "kilo", "form": "genitiv singular", "base": "kilo", "gender": "n", "grammar": ["siffror"] }
+    ]
+  },
+  {
+    "id": "n71-s1",
+    "lesson": 71,
+    "sr": "Već sam ovdje.",
+    "sv": "Jag är redan här.",
+    "note": "Ekaviskt: *ovde*.",
+    "check": true,
+    "grammar": ["biti"],
+    "parts": [
+      { "sr": "Već", "sv": "redan", "form": "oböjligt" },
+      { "sr": "sam", "sv": "jag är", "form": "presens, jag-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "ovdje", "sv": "här", "form": "oböjligt", "note": "Ekaviskt: *ovde*." }
+    ]
+  },
+  {
+    "id": "n71-s2",
+    "lesson": 71,
+    "sr": "Imam samo jednu sestru.",
+    "sv": "Jag har bara en syster.",
+    "note": "*jedna → jednu* och *sestra → sestru* som objekt.",
+    "check": true,
+    "grammar": ["presens", "ackusativ"],
+    "parts": [
+      { "sr": "Imam", "sv": "jag har", "form": "presens, jag-form", "base": "imati", "grammar": ["presens"] },
+      { "sr": "samo", "sv": "bara", "form": "oböjligt" },
+      { "sr": "jednu", "sv": "en", "form": "ackusativ singular", "base": "jedan", "gender": "f", "grammar": ["ackusativ"] },
+      { "sr": "sestru", "sv": "syster", "form": "ackusativ singular", "base": "sestra", "gender": "f", "grammar": ["ackusativ"] }
+    ]
+  },
+  {
+    "id": "n71-s3",
+    "lesson": 71,
+    "sr": "Skoro je ponoć.",
+    "sv": "Klockan är nästan midnatt.",
+    "check": true,
+    "grammar": ["biti"],
+    "parts": [
+      { "sr": "Skoro", "sv": "nästan", "form": "oböjligt" },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "ponoć", "sv": "midnatt", "form": "nominativ singular", "base": "ponoć", "gender": "f" }
+    ]
+  },
+  {
+    "id": "n71-s4",
+    "lesson": 71,
+    "sr": "Idem tek sutra.",
+    "sv": "Jag åker först i morgon.",
+    "note": "*tek* = först, inte förrän.",
+    "check": true,
+    "grammar": ["oregelbundna"],
+    "parts": [
+      { "sr": "Idem", "sv": "jag åker, går", "form": "presens, jag-form", "base": "ići", "grammar": ["oregelbundna"] },
+      { "sr": "tek", "sv": "först, inte förrän", "form": "oböjligt" },
+      { "sr": "sutra", "sv": "i morgon", "form": "oböjligt" }
+    ]
+  },
+  {
+    "id": "n73-s1",
+    "lesson": 73,
+    "sr": "Tvoja mama je jako draga.",
+    "sv": "Din mamma är väldigt rar.",
+    "check": true,
+    "grammar": ["possessiv", "biti", "adjektiv"],
+    "parts": [
+      { "sr": "Tvoja", "sv": "din", "form": "nominativ singular", "base": "tvoj", "gender": "f", "grammar": ["possessiv"] },
+      { "sr": "mama", "sv": "mamma", "form": "nominativ singular", "base": "mama", "gender": "f" },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "jako", "sv": "väldigt", "form": "oböjligt" },
+      { "sr": "draga", "sv": "rar", "form": "nominativ singular", "base": "drag", "gender": "f", "grammar": ["adjektiv"] }
+    ]
+  },
+  {
+    "id": "n73-s2",
+    "lesson": 73,
+    "sr": "On je stidljiv, ali drag.",
+    "sv": "Han är blyg, men rar.",
+    "check": true,
+    "grammar": ["biti", "adjektiv"],
+    "parts": [
+      { "sr": "On", "sv": "han", "form": "nominativ", "base": "on" },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "stidljiv", "sv": "blyg", "form": "nominativ singular", "base": "stidljiv", "gender": "m", "grammar": ["adjektiv"] },
+      { "sr": "ali", "sv": "men", "form": "oböjligt" },
+      { "sr": "drag", "sv": "rar", "form": "nominativ singular", "base": "drag", "gender": "m", "grammar": ["adjektiv"] }
+    ]
+  },
+  {
+    "id": "n73-s3",
+    "lesson": 73,
+    "sr": "Ona je lijepa i strpljiva.",
+    "sv": "Hon är vacker och tålmodig.",
+    "note": "Ekaviskt: *lepa*.",
+    "check": true,
+    "grammar": ["biti", "adjektiv"],
+    "parts": [
+      { "sr": "Ona", "sv": "hon", "form": "nominativ", "base": "ona" },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "lijepa", "sv": "vacker", "form": "nominativ singular", "base": "lijep", "gender": "f", "note": "Ekaviskt: *lepa*.", "grammar": ["adjektiv"] },
+      { "sr": "i", "sv": "och", "form": "oböjligt" },
+      { "sr": "strpljiva", "sv": "tålmodig", "form": "nominativ singular", "base": "strpljiv", "gender": "f", "grammar": ["adjektiv"] }
+    ]
+  },
+  {
+    "id": "n73-s4",
+    "lesson": 73,
+    "sr": "Tvoj brat je ozbiljan.",
+    "sv": "Din bror är allvarlig.",
+    "check": true,
+    "grammar": ["possessiv", "biti", "adjektiv"],
+    "parts": [
+      { "sr": "Tvoj", "sv": "din", "form": "nominativ singular", "base": "tvoj", "gender": "m", "grammar": ["possessiv"] },
+      { "sr": "brat", "sv": "bror", "form": "nominativ singular", "base": "brat", "gender": "m" },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "ozbiljan", "sv": "allvarlig", "form": "nominativ singular", "base": "ozbiljan", "gender": "m", "grammar": ["adjektiv"] }
+    ]
+  },
+  {
+    "id": "n76-s1",
+    "lesson": 76,
+    "sr": "Oblačim se i idem.",
+    "sv": "Jag klär på mig och går.",
+    "check": true,
+    "grammar": ["presens", "korta-ord", "oregelbundna"],
+    "parts": [
+      { "sr": "Oblačim se", "sv": "jag klär på mig", "form": "presens, jag-form", "base": "oblačiti se", "grammar": ["presens", "korta-ord"] },
+      { "sr": "i", "sv": "och", "form": "oböjligt" },
+      { "sr": "idem", "sv": "jag går", "form": "presens, jag-form", "base": "ići", "grammar": ["oregelbundna"] }
+    ]
+  },
+  {
+    "id": "n76-s2",
+    "lesson": 76,
+    "sr": "Imam plave farmerke.",
+    "sv": "Jag har blå jeans.",
+    "note": "*farmerke* står alltid i plural.",
+    "check": true,
+    "grammar": ["presens", "adjektiv", "plural"],
+    "parts": [
+      { "sr": "Imam", "sv": "jag har", "form": "presens, jag-form", "base": "imati", "grammar": ["presens"] },
+      { "sr": "plave", "sv": "blå", "form": "ackusativ plural", "base": "plav", "gender": "f", "grammar": ["adjektiv"] },
+      { "sr": "farmerke", "sv": "jeans", "form": "ackusativ plural", "base": "farmerke", "gender": "f", "grammar": ["plural"] }
+    ]
+  },
+  {
+    "id": "n76-s3",
+    "lesson": 76,
+    "sr": "Gdje su moje bijele čarape?",
+    "sv": "Var är mina vita strumpor?",
+    "note": "Ekaviskt: *gde*, *bele*.",
+    "check": true,
+    "grammar": ["fragor", "biti", "plural"],
+    "parts": [
+      { "sr": "Gdje", "sv": "var", "form": "oböjligt", "note": "Ekaviskt: *gde*.", "grammar": ["fragor"] },
+      { "sr": "su", "sv": "är", "form": "presens, de-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "moje", "sv": "mina", "form": "nominativ plural", "base": "moj", "gender": "f", "grammar": ["possessiv"] },
+      { "sr": "bijele", "sv": "vita", "form": "nominativ plural", "base": "bijel", "gender": "f", "note": "Ekaviskt: *bele*.", "grammar": ["adjektiv"] },
+      { "sr": "čarape", "sv": "strumpor", "form": "nominativ plural", "base": "čarape", "gender": "f", "grammar": ["plural"] }
+    ]
+  },
+  {
+    "id": "n76-s4",
+    "lesson": 76,
+    "sr": "Ova siva majica je lijepa.",
+    "sv": "Den här grå t-shirten är fin.",
+    "check": true,
+    "grammar": ["adjektiv", "biti"],
+    "parts": [
+      { "sr": "Ova", "sv": "den här", "form": "nominativ singular", "base": "ovaj", "gender": "f" },
+      { "sr": "siva", "sv": "grå", "form": "nominativ singular", "base": "siv", "gender": "f", "grammar": ["adjektiv"] },
+      { "sr": "majica", "sv": "t-shirt", "form": "nominativ singular", "base": "majica", "gender": "f" },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "lijepa", "sv": "fin, vacker", "form": "nominativ singular", "base": "lijep", "gender": "f", "note": "Ekaviskt: *lepa*.", "grammar": ["adjektiv"] }
+    ]
+  },
+  {
+    "id": "n80-s1",
+    "lesson": 80,
+    "sr": "Kakvo je vrijeme danas?",
+    "sv": "Hur är vädret i dag?",
+    "note": "*vrijeme* betyder både väder och tid. Ekaviskt: *vreme*.",
+    "check": true,
+    "grammar": ["fragor", "biti"],
+    "parts": [
+      { "sr": "Kakvo", "sv": "hurdant", "form": "nominativ singular", "base": "kakav", "gender": "n", "grammar": ["fragor"] },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "vrijeme", "sv": "vädret", "form": "nominativ singular", "base": "vrijeme", "gender": "n", "note": "Ekaviskt: *vreme*." },
+      { "sr": "danas", "sv": "i dag", "form": "oböjligt" }
+    ]
+  },
+  {
+    "id": "n80-s2",
+    "lesson": 80,
+    "sr": "Kakva je prognoza za sutra?",
+    "sv": "Hur är prognosen för i morgon?",
+    "check": true,
+    "grammar": ["fragor", "biti"],
+    "parts": [
+      { "sr": "Kakva", "sv": "hurdan", "form": "nominativ singular", "base": "kakav", "gender": "f", "grammar": ["fragor"] },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "prognoza", "sv": "prognosen", "form": "nominativ singular", "base": "prognoza", "gender": "f" },
+      { "sr": "za", "sv": "för", "form": "oböjligt" },
+      { "sr": "sutra", "sv": "i morgon", "form": "oböjligt" }
+    ]
+  },
+  {
+    "id": "n80-s3",
+    "lesson": 80,
+    "sr": "Danas je jako oblačno.",
+    "sv": "I dag är det väldigt molnigt.",
+    "check": true,
+    "grammar": ["biti"],
+    "parts": [
+      { "sr": "Danas", "sv": "i dag", "form": "oböjligt" },
+      { "sr": "je", "sv": "är det", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "jako", "sv": "väldigt", "form": "oböjligt" },
+      { "sr": "oblačno", "sv": "molnigt", "form": "oböjligt" }
+    ]
+  },
+  {
+    "id": "n80-s6",
+    "lesson": 80,
+    "sr": "Ne volim kišu.",
+    "sv": "Jag gillar inte regn.",
+    "note": "*kiša → kišu* som objekt.",
+    "check": true,
+    "grammar": ["negation", "ackusativ"],
+    "parts": [
+      { "sr": "Ne", "sv": "inte", "form": "oböjligt", "grammar": ["negation"] },
+      { "sr": "volim", "sv": "jag gillar", "form": "presens, jag-form", "base": "voljeti", "grammar": ["presens"] },
+      { "sr": "kišu", "sv": "regn", "form": "ackusativ singular", "base": "kiša", "gender": "f", "grammar": ["ackusativ"] }
+    ]
+  },
+  {
+    "id": "n80-s4",
+    "lesson": 80,
+    "sr": "Vedro je, ali ima vjetra.",
+    "sv": "Det är klart, men det blåser.",
+    "note": "*ima vjetra* = det finns vind, det blåser. Ekaviskt: *vetra*.",
+    "check": true,
+    "grammar": ["biti", "genitiv"],
+    "parts": [
+      { "sr": "Vedro", "sv": "klart", "form": "oböjligt" },
+      { "sr": "je", "sv": "det är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "ali", "sv": "men", "form": "oböjligt" },
+      { "sr": "ima", "sv": "det finns", "form": "presens, han/hon/det-form", "base": "imati", "grammar": ["presens"] },
+      { "sr": "vjetra", "sv": "vind", "form": "genitiv singular", "base": "vjetar", "gender": "m", "note": "Ekaviskt: *vetra*.", "grammar": ["genitiv"] }
+    ]
+  },
+  {
+    "id": "n80-s5",
+    "lesson": 80,
+    "sr": "Gdje je moj kišobran?",
+    "sv": "Var är mitt paraply?",
+    "check": true,
+    "grammar": ["fragor", "biti", "possessiv"],
+    "parts": [
+      { "sr": "Gdje", "sv": "var", "form": "oböjligt", "note": "Ekaviskt: *gde*.", "grammar": ["fragor"] },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "moj", "sv": "mitt", "form": "nominativ singular", "base": "moj", "gender": "m", "grammar": ["possessiv"] },
+      { "sr": "kišobran", "sv": "paraply", "form": "nominativ singular", "base": "kišobran", "gender": "m" }
+    ]
+  },
+  {
+    "id": "n86-s1",
+    "lesson": 86,
+    "sr": "Stalno gubim novčanik.",
+    "sv": "Jag tappar hela tiden bort plånboken.",
+    "check": true,
+    "grammar": ["presens"],
+    "parts": [
+      { "sr": "Stalno", "sv": "hela tiden", "form": "oböjligt" },
+      { "sr": "gubim", "sv": "jag tappar bort", "form": "presens, jag-form", "base": "gubiti", "grammar": ["presens"] },
+      { "sr": "novčanik", "sv": "plånboken", "form": "ackusativ singular", "base": "novčanik", "gender": "m" }
+    ]
+  },
+  {
+    "id": "n86-s2",
+    "lesson": 86,
+    "sr": "Tražim ga svugdje.",
+    "sv": "Jag letar efter den överallt.",
+    "note": "Ekaviskt: *svuda*.",
+    "check": true,
+    "grammar": ["presens", "korta-ord"],
+    "parts": [
+      { "sr": "Tražim", "sv": "jag letar efter", "form": "presens, jag-form", "base": "tražiti", "grammar": ["presens"] },
+      { "sr": "ga", "sv": "den (honom)", "form": "ackusativ", "base": "on", "grammar": ["korta-ord"] },
+      { "sr": "svugdje", "sv": "överallt", "form": "oböjligt", "note": "Ekaviskt: *svuda*." }
+    ]
+  },
+  {
+    "id": "n86-s3",
+    "lesson": 86,
+    "sr": "Opet zaboravljam šifru.",
+    "sv": "Jag glömmer lösenordet igen.",
+    "note": "*šifra → šifru* som objekt.",
+    "check": true,
+    "grammar": ["presens", "ackusativ"],
+    "parts": [
+      { "sr": "Opet", "sv": "igen", "form": "oböjligt" },
+      { "sr": "zaboravljam", "sv": "jag glömmer", "form": "presens, jag-form", "base": "zaboravljati", "grammar": ["presens"] },
+      { "sr": "šifru", "sv": "lösenordet", "form": "ackusativ singular", "base": "šifra", "gender": "f", "grammar": ["ackusativ"] }
+    ]
+  },
+  {
+    "id": "n86-s4",
+    "lesson": 86,
+    "sr": "Sjedi bilo gdje.",
+    "sv": "Sätt dig var som helst.",
+    "note": "Ekaviskt: *sedi bilo gde*.",
+    "check": true,
+    "grammar": ["imperativ"],
+    "parts": [
+      { "sr": "Sjedi", "sv": "sätt dig", "form": "imperativ, du-form", "base": "sjesti", "note": "Ekaviskt: *sedi*.", "grammar": ["imperativ"] },
+      { "sr": "bilo gdje", "sv": "var som helst", "form": "oböjligt", "note": "Ekaviskt: *bilo gde*." }
+    ]
+  },
+  {
+    "id": "n87-s1",
+    "lesson": 87,
+    "sr": "Gdje je daljinski za televizor?",
+    "sv": "Var är fjärrkontrollen till tv:n?",
+    "check": true,
+    "grammar": ["fragor", "biti"],
+    "parts": [
+      { "sr": "Gdje", "sv": "var", "form": "oböjligt", "note": "Ekaviskt: *gde*.", "grammar": ["fragor"] },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "daljinski", "sv": "fjärrkontrollen", "form": "nominativ singular", "base": "daljinski", "gender": "m" },
+      { "sr": "za", "sv": "till", "form": "oböjligt" },
+      { "sr": "televizor", "sv": "tv:n", "form": "ackusativ singular", "base": "televizor", "gender": "m" }
+    ]
+  },
+  {
+    "id": "n87-s2",
+    "lesson": 87,
+    "sr": "Imaš li punjač za mobilni?",
+    "sv": "Har du en laddare till mobilen?",
+    "alt": ["Da li imaš punjač za mobilni?"],
+    "check": true,
+    "grammar": ["fragor", "presens"],
+    "parts": [
+      { "sr": "Imaš", "sv": "har du", "form": "presens, du-form", "base": "imati", "grammar": ["presens"] },
+      { "sr": "li", "sv": "(frågeord)", "form": "oböjligt", "grammar": ["fragor"] },
+      { "sr": "punjač", "sv": "en laddare", "form": "ackusativ singular", "base": "punjač", "gender": "m" },
+      { "sr": "za", "sv": "till", "form": "oböjligt" },
+      { "sr": "mobilni", "sv": "mobilen", "form": "ackusativ singular", "base": "mobilni", "gender": "m" }
+    ]
+  },
+  {
+    "id": "n87-s3",
+    "lesson": 87,
+    "sr": "Gdje je utičnica?",
+    "sv": "Var är eluttaget?",
+    "check": true,
+    "grammar": ["fragor", "biti"],
+    "parts": [
+      { "sr": "Gdje", "sv": "var", "form": "oböjligt", "note": "Ekaviskt: *gde*.", "grammar": ["fragor"] },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "utičnica", "sv": "eluttaget", "form": "nominativ singular", "base": "utičnica", "gender": "f" }
+    ]
+  },
+  {
+    "id": "n87-s4",
+    "lesson": 87,
+    "sr": "Imaš li novu bateriju?",
+    "sv": "Har du ett nytt batteri?",
+    "note": "*nova baterija → novu bateriju* som objekt.",
+    "alt": ["Da li imaš novu bateriju?"],
+    "check": true,
+    "grammar": ["fragor", "ackusativ"],
+    "parts": [
+      { "sr": "Imaš", "sv": "har du", "form": "presens, du-form", "base": "imati", "grammar": ["presens"] },
+      { "sr": "li", "sv": "(frågeord)", "form": "oböjligt", "grammar": ["fragor"] },
+      { "sr": "novu", "sv": "nytt", "form": "ackusativ singular", "base": "nov", "gender": "f", "grammar": ["adjektiv", "ackusativ"] },
+      { "sr": "bateriju", "sv": "batteri", "form": "ackusativ singular", "base": "baterija", "gender": "f", "grammar": ["ackusativ"] }
+    ]
+  },
+  {
+    "id": "n89-s1",
+    "lesson": 89,
+    "sr": "Imamo veliko dvorište.",
+    "sv": "Vi har en stor gård.",
+    "check": true,
+    "grammar": ["presens", "adjektiv"],
+    "parts": [
+      { "sr": "Imamo", "sv": "vi har", "form": "presens, vi-form", "base": "imati", "grammar": ["presens"] },
+      { "sr": "veliko", "sv": "stor", "form": "ackusativ singular", "base": "veliki", "gender": "n", "grammar": ["adjektiv"] },
+      { "sr": "dvorište", "sv": "gård", "form": "ackusativ singular", "base": "dvorište", "gender": "n" }
+    ]
+  },
+  {
+    "id": "n89-s2",
+    "lesson": 89,
+    "sr": "Da li zgrada ima lift?",
+    "sv": "Har huset hiss?",
+    "alt": ["Ima li zgrada lift?"],
+    "check": true,
+    "grammar": ["fragor", "presens"],
+    "parts": [
+      { "sr": "Da li", "sv": "(frågeord)", "form": "oböjligt", "grammar": ["fragor"] },
+      { "sr": "zgrada", "sv": "huset", "form": "nominativ singular", "base": "zgrada", "gender": "f" },
+      { "sr": "ima", "sv": "har", "form": "presens, han/hon/det-form", "base": "imati", "grammar": ["presens"] },
+      { "sr": "lift", "sv": "hiss", "form": "ackusativ singular", "base": "lift", "gender": "m" }
+    ]
+  },
+  {
+    "id": "n89-s3",
+    "lesson": 89,
+    "sr": "Imamo balkon i podrum.",
+    "sv": "Vi har balkong och källare.",
+    "check": true,
+    "grammar": ["presens"],
+    "parts": [
+      { "sr": "Imamo", "sv": "vi har", "form": "presens, vi-form", "base": "imati", "grammar": ["presens"] },
+      { "sr": "balkon", "sv": "balkong", "form": "ackusativ singular", "base": "balkon", "gender": "m" },
+      { "sr": "i", "sv": "och", "form": "oböjligt" },
+      { "sr": "podrum", "sv": "källare", "form": "ackusativ singular", "base": "podrum", "gender": "m" }
+    ]
+  },
+  {
+    "id": "n89-s4",
+    "lesson": 89,
+    "sr": "Krov je star.",
+    "sv": "Taket är gammalt.",
+    "check": true,
+    "grammar": ["biti", "adjektiv"],
+    "parts": [
+      { "sr": "Krov", "sv": "taket", "form": "nominativ singular", "base": "krov", "gender": "m" },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "star", "sv": "gammalt", "form": "nominativ singular", "base": "star", "gender": "m", "grammar": ["adjektiv"] }
+    ]
+  },
+  {
+    "id": "n90-s1",
+    "lesson": 90,
+    "sr": "Nosim kutiju u kuću.",
+    "sv": "Jag bär in lådan i huset.",
+    "note": "*kutija → kutiju* som objekt. *u kuću* = in i huset (vart).",
+    "check": true,
+    "grammar": ["presens", "ackusativ", "vart-var"],
+    "parts": [
+      { "sr": "Nosim", "sv": "jag bär", "form": "presens, jag-form", "base": "nositi", "grammar": ["presens"] },
+      { "sr": "kutiju", "sv": "lådan", "form": "ackusativ singular", "base": "kutija", "gender": "f", "grammar": ["ackusativ"] },
+      { "sr": "u", "sv": "till, in i", "form": "oböjligt", "grammar": ["vart-var"] },
+      { "sr": "kuću", "sv": "huset", "form": "ackusativ singular", "base": "kuća", "gender": "f", "grammar": ["vart-var"] }
+    ]
+  },
+  {
+    "id": "n90-s2",
+    "lesson": 90,
+    "sr": "Ova kutija je prazna.",
+    "sv": "Den här lådan är tom.",
+    "check": true,
+    "grammar": ["biti", "adjektiv"],
+    "parts": [
+      { "sr": "Ova", "sv": "den här", "form": "nominativ singular", "base": "ovaj", "gender": "f" },
+      { "sr": "kutija", "sv": "lådan", "form": "nominativ singular", "base": "kutija", "gender": "f" },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "prazna", "sv": "tom", "form": "nominativ singular", "base": "prazan", "gender": "f", "grammar": ["adjektiv"] }
+    ]
+  },
+  {
+    "id": "n90-s3",
+    "lesson": 90,
+    "sr": "Ostavljam jastuk ovdje.",
+    "sv": "Jag lämnar kudden här.",
+    "note": "Ekaviskt: *ovde*.",
+    "check": true,
+    "grammar": ["presens"],
+    "parts": [
+      { "sr": "Ostavljam", "sv": "jag lämnar", "form": "presens, jag-form", "base": "ostavljati", "grammar": ["presens"] },
+      { "sr": "jastuk", "sv": "kudden", "form": "ackusativ singular", "base": "jastuk", "gender": "m" },
+      { "sr": "ovdje", "sv": "här", "form": "oböjligt", "note": "Ekaviskt: *ovde*." }
+    ]
+  },
+  {
+    "id": "n90-s4",
+    "lesson": 90,
+    "sr": "Ovaj krevet je širok.",
+    "sv": "Den här sängen är bred.",
+    "check": true,
+    "grammar": ["biti", "adjektiv"],
+    "parts": [
+      { "sr": "Ovaj", "sv": "den här", "form": "nominativ singular", "base": "ovaj", "gender": "m" },
+      { "sr": "krevet", "sv": "sängen", "form": "nominativ singular", "base": "krevet", "gender": "m" },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "širok", "sv": "bred", "form": "nominativ singular", "base": "širok", "gender": "m", "grammar": ["adjektiv"] }
+    ]
+  },
+  {
+    "id": "n96-s1",
+    "lesson": 96,
+    "sr": "Gdje je bankomat?",
+    "sv": "Var finns det en bankomat?",
+    "check": true,
+    "grammar": ["fragor", "biti"],
+    "parts": [
+      { "sr": "Gdje", "sv": "var", "form": "oböjligt", "note": "Ekaviskt: *gde*.", "grammar": ["fragor"] },
+      { "sr": "je", "sv": "är, finns", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "bankomat", "sv": "bankomat", "form": "nominativ singular", "base": "bankomat", "gender": "m" }
+    ]
+  },
+  {
+    "id": "n96-s2",
+    "lesson": 96,
+    "sr": "Banka je u centru grada.",
+    "sv": "Banken ligger i stadens centrum.",
+    "note": "*u centru* (plats-form) och *grada* (av-form): i stadens centrum.",
+    "check": true,
+    "grammar": ["biti", "lokativ", "genitiv"],
+    "parts": [
+      { "sr": "Banka", "sv": "banken", "form": "nominativ singular", "base": "banka", "gender": "f" },
+      { "sr": "je", "sv": "är, ligger", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "u", "sv": "i", "form": "oböjligt", "grammar": ["lokativ"] },
+      { "sr": "centru", "sv": "centrum", "form": "lokativ singular", "base": "centar", "gender": "m", "grammar": ["lokativ"] },
+      { "sr": "grada", "sv": "stadens", "form": "genitiv singular", "base": "grad", "gender": "m", "grammar": ["genitiv"] }
+    ]
+  },
+  {
+    "id": "n96-s3",
+    "lesson": 96,
+    "sr": "Idemo na trg.",
+    "sv": "Vi går till torget.",
+    "note": "*na* + objektform = vart.",
+    "check": true,
+    "grammar": ["oregelbundna", "vart-var"],
+    "parts": [
+      { "sr": "Idemo", "sv": "vi går", "form": "presens, vi-form", "base": "ići", "grammar": ["oregelbundna"] },
+      { "sr": "na", "sv": "till", "form": "oböjligt", "grammar": ["vart-var"] },
+      { "sr": "trg", "sv": "torget", "form": "ackusativ singular", "base": "trg", "gender": "m", "grammar": ["vart-var"] }
+    ]
+  },
+  {
+    "id": "n96-s4",
+    "lesson": 96,
+    "sr": "Živim u ovoj ulici.",
+    "sv": "Jag bor på den här gatan.",
+    "note": "*u ovoj ulici* = på den här gatan (plats-form). Även: *na ovoj ulici*.",
+    "check": true,
+    "grammar": ["presens", "lokativ"],
+    "parts": [
+      { "sr": "Živim", "sv": "jag bor", "form": "presens, jag-form", "base": "živjeti", "grammar": ["presens"] },
+      { "sr": "u", "sv": "på, i", "form": "oböjligt", "grammar": ["lokativ"] },
+      { "sr": "ovoj", "sv": "den här", "form": "lokativ singular", "base": "ovaj", "gender": "f", "grammar": ["lokativ"] },
+      { "sr": "ulici", "sv": "gatan", "form": "lokativ singular", "base": "ulica", "gender": "f", "grammar": ["lokativ"] }
+    ]
+  },
+  {
+    "id": "n99-s1",
+    "lesson": 99,
+    "sr": "Putujem prekosutra.",
+    "sv": "Jag reser i övermorgon.",
+    "check": true,
+    "grammar": ["presens"],
+    "parts": [
+      { "sr": "Putujem", "sv": "jag reser", "form": "presens, jag-form", "base": "putovati", "grammar": ["presens"] },
+      { "sr": "prekosutra", "sv": "i övermorgon", "form": "oböjligt" }
+    ]
+  },
+  {
+    "id": "n99-s2",
+    "lesson": 99,
+    "sr": "Gdje je moj pasoš?",
+    "sv": "Var är mitt pass?",
+    "check": true,
+    "grammar": ["fragor", "biti", "possessiv"],
+    "parts": [
+      { "sr": "Gdje", "sv": "var", "form": "oböjligt", "note": "Ekaviskt: *gde*.", "grammar": ["fragor"] },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "moj", "sv": "mitt", "form": "nominativ singular", "base": "moj", "gender": "m", "grammar": ["possessiv"] },
+      { "sr": "pasoš", "sv": "pass", "form": "nominativ singular", "base": "pasoš", "gender": "m" }
+    ]
+  },
+  {
+    "id": "n99-s3",
+    "lesson": 99,
+    "sr": "Na granici je velika gužva.",
+    "sv": "Det är långa köer vid gränsen.",
+    "note": "*granica → na granici* (plats-form). Ordagrant: på gränsen är stor trängsel.",
+    "check": true,
+    "grammar": ["lokativ", "biti", "adjektiv"],
+    "parts": [
+      { "sr": "Na", "sv": "vid, på", "form": "oböjligt", "grammar": ["lokativ"] },
+      { "sr": "granici", "sv": "gränsen", "form": "lokativ singular", "base": "granica", "gender": "f", "grammar": ["lokativ"] },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "velika", "sv": "stor", "form": "nominativ singular", "base": "veliki", "gender": "f", "grammar": ["adjektiv"] },
+      { "sr": "gužva", "sv": "trängsel, kö", "form": "nominativ singular", "base": "gužva", "gender": "f" }
+    ]
+  },
+  {
+    "id": "n99-s4",
+    "lesson": 99,
+    "sr": "Kofer je težak.",
+    "sv": "Resväskan är tung.",
+    "check": true,
+    "grammar": ["biti", "adjektiv"],
+    "parts": [
+      { "sr": "Kofer", "sv": "resväskan", "form": "nominativ singular", "base": "kofer", "gender": "m" },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "težak", "sv": "tung", "form": "nominativ singular", "base": "težak", "gender": "m", "grammar": ["adjektiv"] }
+    ]
+  },
+  {
+    "id": "n107-s1",
+    "lesson": 107,
+    "sr": "Prehlađena sam, idem u apoteku.",
+    "sv": "Jag är förkyld, jag går till apoteket.",
+    "note": "*apoteka → u apoteku* (vart). Om en man: *prehlađen sam*.",
+    "check": true,
+    "grammar": ["biti", "oregelbundna", "vart-var"],
+    "parts": [
+      { "sr": "Prehlađena sam", "sv": "jag är förkyld", "form": "nominativ singular + presens, jag-form", "base": "prehlađen", "gender": "f", "note": "Om en man: *prehlađen sam*.", "grammar": ["biti"] },
+      { "sr": "idem", "sv": "jag går", "form": "presens, jag-form", "base": "ići", "grammar": ["oregelbundna"] },
+      { "sr": "u", "sv": "till", "form": "oböjligt", "grammar": ["vart-var"] },
+      { "sr": "apoteku", "sv": "apoteket", "form": "ackusativ singular", "base": "apoteka", "gender": "f", "grammar": ["vart-var"] }
+    ]
+  },
+  {
+    "id": "n107-s2",
+    "lesson": 107,
+    "sr": "Da li imate lijek za prehladu?",
+    "sv": "Har ni medicin mot förkylning?",
+    "note": "*za* + objektform: *prehlada → za prehladu*. Ekaviskt: *lek*.",
+    "alt": ["Imate li lijek za prehladu?"],
+    "check": true,
+    "grammar": ["fragor", "ackusativ"],
+    "parts": [
+      { "sr": "Da li", "sv": "(frågeord)", "form": "oböjligt", "grammar": ["fragor"] },
+      { "sr": "imate", "sv": "har ni", "form": "presens, ni-form", "base": "imati", "grammar": ["presens"] },
+      { "sr": "lijek", "sv": "medicin", "form": "ackusativ singular", "base": "lijek", "gender": "m", "note": "Ekaviskt: *lek*." },
+      { "sr": "za", "sv": "mot, för", "form": "oböjligt", "grammar": ["ackusativ"] },
+      { "sr": "prehladu", "sv": "förkylning", "form": "ackusativ singular", "base": "prehlada", "gender": "f", "grammar": ["ackusativ"] }
+    ]
+  },
+  {
+    "id": "n107-s3",
+    "lesson": 107,
+    "sr": "Imam alergiju.",
+    "sv": "Jag har en allergi.",
+    "note": "*alergija → alergiju* som objekt.",
+    "check": true,
+    "grammar": ["presens", "ackusativ"],
+    "parts": [
+      { "sr": "Imam", "sv": "jag har", "form": "presens, jag-form", "base": "imati", "grammar": ["presens"] },
+      { "sr": "alergiju", "sv": "en allergi", "form": "ackusativ singular", "base": "alergija", "gender": "f", "grammar": ["ackusativ"] }
+    ]
+  },
+  {
+    "id": "n107-s4",
+    "lesson": 107,
+    "sr": "Imam recept za ove tablete.",
+    "sv": "Jag har recept på de här tabletterna.",
+    "check": true,
+    "grammar": ["presens", "ackusativ", "plural"],
+    "parts": [
+      { "sr": "Imam", "sv": "jag har", "form": "presens, jag-form", "base": "imati", "grammar": ["presens"] },
+      { "sr": "recept", "sv": "recept", "form": "ackusativ singular", "base": "recept", "gender": "m" },
+      { "sr": "za", "sv": "på, för", "form": "oböjligt", "grammar": ["ackusativ"] },
+      { "sr": "ove", "sv": "de här", "form": "ackusativ plural", "base": "ovaj", "gender": "f" },
+      { "sr": "tablete", "sv": "tabletterna", "form": "ackusativ plural", "base": "tableta", "gender": "f", "grammar": ["ackusativ", "plural"] }
+    ]
+  },
+  {
+    "id": "n108-s1",
+    "lesson": 108,
+    "sr": "Povrijedila sam se, boli me koljeno.",
+    "sv": "Jag har gjort mig illa, det gör ont i knät.",
+    "note": "*boli me* = det gör ont på mig. Ekaviskt: *povredila*, *koleno*.",
+    "check": true,
+    "grammar": ["datid", "korta-ord"],
+    "parts": [
+      { "sr": "Povrijedila sam se", "sv": "jag gjorde mig illa", "form": "dåtid, jag-form (kvinnlig)", "base": "povrijediti se", "gender": "f", "note": "Om en man: *povrijedio sam se*.", "grammar": ["datid", "korta-ord"] },
+      { "sr": "boli", "sv": "gör ont", "form": "presens, han/hon/det-form", "base": "boljeti" },
+      { "sr": "me", "sv": "mig", "form": "ackusativ", "base": "ja", "grammar": ["korta-ord"] },
+      { "sr": "koljeno", "sv": "knät", "form": "nominativ singular", "base": "koljeno", "gender": "n", "note": "Ekaviskt: *koleno*." }
+    ]
+  },
+  {
+    "id": "n108-s2",
+    "lesson": 108,
+    "sr": "Imam krv na prstu.",
+    "sv": "Jag har blod på fingret.",
+    "note": "*prst → na prstu* (plats-form).",
+    "check": true,
+    "grammar": ["presens", "lokativ"],
+    "parts": [
+      { "sr": "Imam", "sv": "jag har", "form": "presens, jag-form", "base": "imati", "grammar": ["presens"] },
+      { "sr": "krv", "sv": "blod", "form": "ackusativ singular", "base": "krv", "gender": "f" },
+      { "sr": "na", "sv": "på", "form": "oböjligt", "grammar": ["lokativ"] },
+      { "sr": "prstu", "sv": "fingret", "form": "lokativ singular", "base": "prst", "gender": "m", "grammar": ["lokativ"] }
+    ]
+  },
+  {
+    "id": "n108-s3",
+    "lesson": 108,
+    "sr": "Zovi hitnu pomoć!",
+    "sv": "Ring efter ambulans!",
+    "note": "*hitna pomoć → hitnu pomoć* som objekt.",
+    "check": true,
+    "grammar": ["imperativ", "ackusativ"],
+    "parts": [
+      { "sr": "Zovi", "sv": "ring", "form": "imperativ, du-form", "base": "zvati", "grammar": ["imperativ"] },
+      { "sr": "hitnu pomoć", "sv": "ambulans", "form": "ackusativ singular", "base": "hitna pomoć", "gender": "f", "grammar": ["ackusativ"] }
+    ]
+  },
+  {
+    "id": "n108-s4",
+    "lesson": 108,
+    "sr": "On je u bolnici.",
+    "sv": "Han är på sjukhuset.",
+    "note": "*bolnica → u bolnici* (plats-form).",
+    "check": true,
+    "grammar": ["biti", "lokativ"],
+    "parts": [
+      { "sr": "On", "sv": "han", "form": "nominativ", "base": "on" },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "u", "sv": "på, i", "form": "oböjligt", "grammar": ["lokativ"] },
+      { "sr": "bolnici", "sv": "sjukhuset", "form": "lokativ singular", "base": "bolnica", "gender": "f", "grammar": ["lokativ"] }
+    ]
+  },
+  {
+    "id": "n115-s1",
+    "lesson": 115,
+    "sr": "Danas imamo sastanak u devet.",
+    "sv": "I dag har vi ett möte klockan nio.",
+    "check": true,
+    "grammar": ["presens"],
+    "parts": [
+      { "sr": "Danas", "sv": "i dag", "form": "oböjligt" },
+      { "sr": "imamo", "sv": "vi har", "form": "presens, vi-form", "base": "imati", "grammar": ["presens"] },
+      { "sr": "sastanak", "sv": "ett möte", "form": "ackusativ singular", "base": "sastanak", "gender": "m" },
+      { "sr": "u", "sv": "klockan", "form": "oböjligt" },
+      { "sr": "devet", "sv": "nio", "form": "oböjligt" }
+    ]
+  },
+  {
+    "id": "n115-s5",
+    "lesson": 115,
+    "sr": "Imam novi ugovor.",
+    "sv": "Jag har ett nytt kontrakt.",
+    "check": true,
+    "grammar": ["presens", "adjektiv"],
+    "parts": [
+      { "sr": "Imam", "sv": "jag har", "form": "presens, jag-form", "base": "imati", "grammar": ["presens"] },
+      { "sr": "novi", "sv": "nytt", "form": "ackusativ singular", "base": "nov", "gender": "m", "grammar": ["adjektiv"] },
+      { "sr": "ugovor", "sv": "kontrakt", "form": "ackusativ singular", "base": "ugovor", "gender": "m" }
+    ]
+  },
+  {
+    "id": "n115-s2",
+    "lesson": 115,
+    "sr": "Počinjem u osam i završavam u četiri.",
+    "sv": "Jag börjar klockan åtta och slutar klockan fyra.",
+    "check": true,
+    "grammar": ["presens"],
+    "parts": [
+      { "sr": "Počinjem", "sv": "jag börjar", "form": "presens, jag-form", "base": "počinjati", "grammar": ["presens"] },
+      { "sr": "u", "sv": "klockan", "form": "oböjligt" },
+      { "sr": "osam", "sv": "åtta", "form": "oböjligt" },
+      { "sr": "i", "sv": "och", "form": "oböjligt" },
+      { "sr": "završavam", "sv": "jag slutar", "form": "presens, jag-form", "base": "završavati", "grammar": ["presens"] },
+      { "sr": "u", "sv": "klockan", "form": "oböjligt" },
+      { "sr": "četiri", "sv": "fyra", "form": "oböjligt" }
+    ]
+  },
+  {
+    "id": "n115-s3",
+    "lesson": 115,
+    "sr": "Kakvo je radno vrijeme?",
+    "sv": "Vilka är öppettiderna?",
+    "note": "*radno vrijeme* = arbetstid eller öppettider. Ekaviskt: *radno vreme*.",
+    "check": true,
+    "grammar": ["fragor", "biti"],
+    "parts": [
+      { "sr": "Kakvo", "sv": "hurdan", "form": "nominativ singular", "base": "kakav", "gender": "n", "grammar": ["fragor"] },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "radno vrijeme", "sv": "öppettiderna", "form": "nominativ singular", "base": "radno vrijeme", "gender": "n", "note": "Ekaviskt: *radno vreme*." }
+    ]
+  },
+  {
+    "id": "n115-s4",
+    "lesson": 115,
+    "sr": "Ona je jako vrijedna.",
+    "sv": "Hon är väldigt flitig.",
+    "note": "Ekaviskt: *vredna*.",
+    "check": true,
+    "grammar": ["biti", "adjektiv"],
+    "parts": [
+      { "sr": "Ona", "sv": "hon", "form": "nominativ", "base": "ona" },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "jako", "sv": "väldigt", "form": "oböjligt" },
+      { "sr": "vrijedna", "sv": "flitig", "form": "nominativ singular", "base": "vrijedan", "gender": "f", "note": "Ekaviskt: *vredna*.", "grammar": ["adjektiv"] }
+    ]
+  },
+  {
+    "id": "n120-s1",
+    "lesson": 120,
+    "sr": "Koliko često ideš kod bake?",
+    "sv": "Hur ofta åker du till mormor?",
+    "note": "*kod* + av-form = hos: *baka → kod bake*.",
+    "check": true,
+    "grammar": ["fragor", "oregelbundna", "genitiv"],
+    "parts": [
+      { "sr": "Koliko često", "sv": "hur ofta", "form": "oböjligt", "grammar": ["fragor"] },
+      { "sr": "ideš", "sv": "går du, åker du", "form": "presens, du-form", "base": "ići", "grammar": ["oregelbundna"] },
+      { "sr": "kod", "sv": "till, hos", "form": "oböjligt", "grammar": ["genitiv"] },
+      { "sr": "bake", "sv": "mormor, farmor", "form": "genitiv singular", "base": "baka", "gender": "f", "grammar": ["genitiv"] }
+    ]
+  },
+  {
+    "id": "n120-s2",
+    "lesson": 120,
+    "sr": "Jednom ili dvaput.",
+    "sv": "En eller två gånger.",
+    "check": true,
+    "parts": [
+      { "sr": "Jednom", "sv": "en gång", "form": "oböjligt" },
+      { "sr": "ili", "sv": "eller", "form": "oböjligt" },
+      { "sr": "dvaput", "sv": "två gånger", "form": "oböjligt" }
+    ]
+  },
+  {
+    "id": "n120-s3",
+    "lesson": 120,
+    "sr": "Uglavnom kuvam kod kuće.",
+    "sv": "För det mesta lagar jag mat hemma.",
+    "check": true,
+    "grammar": ["presens", "kuci"],
+    "parts": [
+      { "sr": "Uglavnom", "sv": "för det mesta", "form": "oböjligt" },
+      { "sr": "kuvam", "sv": "jag lagar mat", "form": "presens, jag-form", "base": "kuvati", "grammar": ["presens"] },
+      { "sr": "kod kuće", "sv": "hemma", "form": "genitiv singular", "base": "kuća", "gender": "f", "grammar": ["kuci"] }
+    ]
+  },
+  {
+    "id": "n120-s4",
+    "lesson": 120,
+    "sr": "Nekad je bilo bolje.",
+    "sv": "Förr var det bättre.",
+    "check": true,
+    "grammar": ["datid"],
+    "parts": [
+      { "sr": "Nekad", "sv": "förr", "form": "oböjligt" },
+      { "sr": "je bilo", "sv": "var det", "form": "dåtid, han/hon/det-form (neutrum)", "base": "biti", "gender": "n", "grammar": ["datid"] },
+      { "sr": "bolje", "sv": "bättre", "form": "oböjligt" }
+    ]
+  },
+  {
+    "id": "n136-s1",
+    "lesson": 136,
+    "sr": "Ovo je moja zaova.",
+    "sv": "Det här är min svägerska (min mans syster).",
+    "check": true,
+    "grammar": ["biti", "possessiv"],
+    "parts": [
+      { "sr": "Ovo", "sv": "det här", "form": "nominativ", "base": "ovo" },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "moja", "sv": "min", "form": "nominativ singular", "base": "moj", "gender": "f", "grammar": ["possessiv"] },
+      { "sr": "zaova", "sv": "svägerska (makens syster)", "form": "nominativ singular", "base": "zaova", "gender": "f" }
+    ]
+  },
+  {
+    "id": "n136-s2",
+    "lesson": 136,
+    "sr": "Strina i ujna kuvaju ručak.",
+    "sv": "Farbrors fru och morbrors fru lagar lunch.",
+    "check": true,
+    "grammar": ["presens"],
+    "parts": [
+      { "sr": "Strina", "sv": "farbrors fru", "form": "nominativ singular", "base": "strina", "gender": "f" },
+      { "sr": "i", "sv": "och", "form": "oböjligt" },
+      { "sr": "ujna", "sv": "morbrors fru", "form": "nominativ singular", "base": "ujna", "gender": "f" },
+      { "sr": "kuvaju", "sv": "lagar", "form": "presens, de-form", "base": "kuvati", "grammar": ["presens"] },
+      { "sr": "ručak", "sv": "lunch", "form": "ackusativ singular", "base": "ručak", "gender": "m" }
+    ]
+  },
+  {
+    "id": "n136-s3",
+    "lesson": 136,
+    "sr": "Tetak i jetrva su ovdje.",
+    "sv": "Moster/fasters man och svägerskan är här.",
+    "note": "*jetrva* = svägerska, gift med makens bror. Ekaviskt: *ovde*.",
+    "check": true,
+    "grammar": ["biti"],
+    "parts": [
+      { "sr": "Tetak", "sv": "fasters/mosters man", "form": "nominativ singular", "base": "tetak", "gender": "m" },
+      { "sr": "i", "sv": "och", "form": "oböjligt" },
+      { "sr": "jetrva", "sv": "svägerskan", "form": "nominativ singular", "base": "jetrva", "gender": "f" },
+      { "sr": "su", "sv": "är", "form": "presens, de-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "ovdje", "sv": "här", "form": "oböjligt", "note": "Ekaviskt: *ovde*." }
+    ]
+  },
+  {
+    "id": "n139-s1",
+    "lesson": 139,
+    "sr": "Moja braća su ovdje.",
+    "sv": "Mina bröder är här.",
+    "note": "*braća* (bröder) böjs som ett kvinnligt ord i singular men tar *su*.",
+    "check": true,
+    "grammar": ["possessiv", "biti", "plural"],
+    "parts": [
+      { "sr": "Moja", "sv": "mina", "form": "nominativ", "base": "moj", "gender": "f", "grammar": ["possessiv"] },
+      { "sr": "braća", "sv": "bröder", "form": "nominativ plural", "base": "brat", "gender": "m", "grammar": ["plural"] },
+      { "sr": "su", "sv": "är", "form": "presens, de-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "ovdje", "sv": "här", "form": "oböjligt", "note": "Ekaviskt: *ovde*." }
+    ]
+  },
+  {
+    "id": "n139-s2",
+    "lesson": 139,
+    "sr": "Rodbina dolazi sutra.",
+    "sv": "Släkten kommer i morgon.",
+    "check": true,
+    "grammar": ["presens"],
+    "parts": [
+      { "sr": "Rodbina", "sv": "släkten", "form": "nominativ singular", "base": "rodbina", "gender": "f" },
+      { "sr": "dolazi", "sv": "kommer", "form": "presens, han/hon/det-form", "base": "dolaziti", "grammar": ["presens"] },
+      { "sr": "sutra", "sv": "i morgon", "form": "oböjligt" }
+    ]
+  },
+  {
+    "id": "n139-s3",
+    "lesson": 139,
+    "sr": "Djeca su u dvorištu.",
+    "sv": "Barnen är på gården.",
+    "note": "*dvorište → u dvorištu* (plats-form). Ekaviskt: *deca*.",
+    "check": true,
+    "grammar": ["biti", "lokativ"],
+    "parts": [
+      { "sr": "Djeca", "sv": "barnen", "form": "nominativ plural", "base": "djeca", "gender": "f", "note": "Ekaviskt: *deca*." },
+      { "sr": "su", "sv": "är", "form": "presens, de-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "u", "sv": "på, i", "form": "oböjligt", "grammar": ["lokativ"] },
+      { "sr": "dvorištu", "sv": "gården", "form": "lokativ singular", "base": "dvorište", "gender": "n", "grammar": ["lokativ"] }
+    ]
+  },
+  {
+    "id": "n139-s4",
+    "lesson": 139,
+    "sr": "Dječak ima šesnaest godina.",
+    "sv": "Pojken är sexton år.",
+    "note": "Ålder med *imati*: han har sexton år. Ekaviskt: *dečak*.",
+    "check": true,
+    "grammar": ["presens", "siffror"],
+    "parts": [
+      { "sr": "Dječak", "sv": "pojken", "form": "nominativ singular", "base": "dječak", "gender": "m", "note": "Ekaviskt: *dečak*." },
+      { "sr": "ima", "sv": "har (är)", "form": "presens, han/hon/det-form", "base": "imati", "grammar": ["presens"] },
+      { "sr": "šesnaest", "sv": "sexton", "form": "oböjligt", "grammar": ["siffror"] },
+      { "sr": "godina", "sv": "år", "form": "genitiv plural", "base": "godina", "gender": "f", "grammar": ["siffror"] }
+    ]
+  },
+  {
+    "id": "n139-s5",
+    "lesson": 139,
+    "sr": "Djevojčica je jako draga.",
+    "sv": "Flickan är väldigt söt.",
+    "note": "Ekaviskt: *devojčica*.",
+    "check": true,
+    "grammar": ["biti", "adjektiv"],
+    "parts": [
+      { "sr": "Djevojčica", "sv": "flickan", "form": "nominativ singular", "base": "djevojčica", "gender": "f", "note": "Ekaviskt: *devojčica*." },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "jako", "sv": "väldigt", "form": "oböjligt" },
+      { "sr": "draga", "sv": "söt, rar", "form": "nominativ singular", "base": "drag", "gender": "f", "grammar": ["adjektiv"] }
+    ]
+  },
+  {
+    "id": "n145-s1",
+    "lesson": 145,
+    "sr": "Bojim se, ne znam zašto.",
+    "sv": "Jag är rädd, jag vet inte varför.",
+    "check": true,
+    "grammar": ["korta-ord", "negation"],
+    "parts": [
+      { "sr": "Bojim se", "sv": "jag är rädd", "form": "presens, jag-form", "base": "bojati se", "grammar": ["korta-ord"] },
+      { "sr": "ne znam", "sv": "jag vet inte", "form": "presens, jag-form, nekad", "base": "znati", "grammar": ["negation"] },
+      { "sr": "zašto", "sv": "varför", "form": "oböjligt", "grammar": ["fragor"] }
+    ]
+  },
+  {
+    "id": "n145-s2",
+    "lesson": 145,
+    "sr": "Strah me je.",
+    "sv": "Jag är rädd.",
+    "note": "Ordagrant: rädslan är mig. Vanligt i vardagligt tal.",
+    "check": true,
+    "grammar": ["korta-ord", "biti"],
+    "parts": [
+      { "sr": "Strah", "sv": "rädsla", "form": "nominativ singular", "base": "strah", "gender": "m" },
+      { "sr": "me", "sv": "mig", "form": "ackusativ", "base": "ja", "grammar": ["korta-ord"] },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] }
+    ]
+  },
+  {
+    "id": "n145-s3",
+    "lesson": 145,
+    "sr": "Ponekad sam usamljena.",
+    "sv": "Ibland är jag ensam.",
+    "check": true,
+    "grammar": ["biti", "adjektiv"],
+    "parts": [
+      { "sr": "Ponekad", "sv": "ibland", "form": "oböjligt" },
+      { "sr": "sam", "sv": "jag är", "form": "presens, jag-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "usamljena", "sv": "ensam", "form": "nominativ singular", "base": "usamljen", "gender": "f", "note": "Om en man: *usamljen*.", "grammar": ["adjektiv"] }
+    ]
+  },
+  {
+    "id": "n145-s4",
+    "lesson": 145,
+    "sr": "Zbunjena sam i uplašena.",
+    "sv": "Jag är förvirrad och rädd.",
+    "check": true,
+    "grammar": ["biti", "adjektiv"],
+    "parts": [
+      { "sr": "Zbunjena", "sv": "förvirrad", "form": "nominativ singular", "base": "zbunjen", "gender": "f", "note": "Om en man: *zbunjen*.", "grammar": ["adjektiv"] },
+      { "sr": "sam", "sv": "jag är", "form": "presens, jag-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "i", "sv": "och", "form": "oböjligt" },
+      { "sr": "uplašena", "sv": "rädd", "form": "nominativ singular", "base": "uplašen", "gender": "f", "note": "Om en man: *uplašen*.", "grammar": ["adjektiv"] }
+    ]
+  },
+  {
+    "id": "n145-s5",
+    "lesson": 145,
+    "sr": "Ne plačem, dobro sam.",
+    "sv": "Jag gråter inte, jag mår bra.",
+    "check": true,
+    "grammar": ["negation", "presens", "biti"],
+    "parts": [
+      { "sr": "Ne", "sv": "inte", "form": "oböjligt", "grammar": ["negation"] },
+      { "sr": "plačem", "sv": "jag gråter", "form": "presens, jag-form", "base": "plakati", "grammar": ["presens"] },
+      { "sr": "dobro", "sv": "bra", "form": "oböjligt" },
+      { "sr": "sam", "sv": "jag är", "form": "presens, jag-form", "base": "biti", "grammar": ["biti"] }
+    ]
+  },
+  {
+    "id": "n150-s1",
+    "lesson": 150,
+    "sr": "Ma, nema veze.",
+    "sv": "Äsch, det gör inget.",
+    "check": true,
+    "parts": [
+      { "sr": "Ma", "sv": "äsch", "form": "oböjligt" },
+      { "sr": "nema veze", "sv": "det gör inget", "form": "oböjligt", "note": "Fast uttryck: ordagrant 'det finns inget samband'." }
+    ]
+  },
+  {
+    "id": "n150-s2",
+    "lesson": 150,
+    "sr": "Hajde, bre!",
+    "sv": "Kom igen då!",
+    "note": "*bre* förstärker, ungefär som 'då' eller 'ju'.",
+    "check": true,
+    "parts": [
+      { "sr": "Hajde", "sv": "kom igen", "form": "oböjligt" },
+      { "sr": "bre", "sv": "då (förstärkning)", "form": "oböjligt" }
+    ]
+  },
+  {
+    "id": "n150-s3",
+    "lesson": 150,
+    "sr": "Valjda je kod kuće.",
+    "sv": "Han är väl hemma.",
+    "check": true,
+    "grammar": ["biti", "kuci"],
+    "parts": [
+      { "sr": "Valjda", "sv": "väl, antagligen", "form": "oböjligt" },
+      { "sr": "je", "sv": "är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "kod kuće", "sv": "hemma", "form": "genitiv singular", "base": "kuća", "gender": "f", "grammar": ["kuci"] }
+    ]
+  },
+  {
+    "id": "n150-s4",
+    "lesson": 150,
+    "sr": "Joj, kasno je!",
+    "sv": "Oj, det är sent!",
+    "check": true,
+    "grammar": ["biti"],
+    "parts": [
+      { "sr": "Joj", "sv": "oj", "form": "oböjligt" },
+      { "sr": "kasno", "sv": "sent", "form": "oböjligt" },
+      { "sr": "je", "sv": "det är", "form": "presens, han/hon/det-form", "base": "biti", "grammar": ["biti"] }
+    ]
+  },
+  {
+    "id": "n150-s5",
+    "lesson": 150,
+    "sr": "Pa dobro, ionako sam umorna.",
+    "sv": "Jaja, jag är ändå trött.",
+    "check": true,
+    "grammar": ["biti", "adjektiv"],
+    "parts": [
+      { "sr": "Pa", "sv": "jaja, så", "form": "oböjligt" },
+      { "sr": "dobro", "sv": "bra, okej", "form": "oböjligt" },
+      { "sr": "ionako", "sv": "ändå", "form": "oböjligt" },
+      { "sr": "sam", "sv": "jag är", "form": "presens, jag-form", "base": "biti", "grammar": ["biti"] },
+      { "sr": "umorna", "sv": "trött", "form": "nominativ singular", "base": "umoran", "gender": "f", "grammar": ["adjektiv"] }
+    ]
+  },
+  {
+    "id": "n40-s4",
+    "lesson": 40,
+    "sr": "Bila sam umorna i rekla sam ne.",
+    "sv": "Jag var trött och sa nej.",
+    "check": true,
+    "grammar": ["datid", "adjektiv"],
+    "parts": [
+      { "sr": "Bila sam", "sv": "jag var", "form": "dåtid, jag-form (kvinnlig)", "base": "biti", "gender": "f", "note": "Om en man: *bio sam*.", "grammar": ["datid"] },
+      { "sr": "umorna", "sv": "trött", "form": "nominativ singular", "base": "umoran", "gender": "f", "grammar": ["adjektiv"] },
+      { "sr": "i", "sv": "och", "form": "oböjligt" },
+      { "sr": "rekla sam", "sv": "jag sa", "form": "dåtid, jag-form (kvinnlig)", "base": "reći", "gender": "f", "note": "Om en man: *rekao sam*.", "grammar": ["datid"] },
+      { "sr": "ne", "sv": "nej", "form": "oböjligt" }
+    ]
+  },
+  {
+    "id": "n40-s5",
+    "lesson": 40,
+    "sr": "Išla sam kod bake i vidjela sam tvog brata.",
+    "sv": "Jag åkte till mormor och såg din bror.",
+    "note": "*brat → brata* som objekt. Ekaviskt: *videla*.",
+    "check": true,
+    "grammar": ["datid", "genitiv", "ackusativ"],
+    "parts": [
+      { "sr": "Išla sam", "sv": "jag åkte", "form": "dåtid, jag-form (kvinnlig)", "base": "ići", "gender": "f", "note": "Om en man: *išao sam*.", "grammar": ["datid"] },
+      { "sr": "kod", "sv": "till, hos", "form": "oböjligt", "grammar": ["genitiv"] },
+      { "sr": "bake", "sv": "mormor, farmor", "form": "genitiv singular", "base": "baka", "gender": "f", "grammar": ["genitiv"] },
+      { "sr": "i", "sv": "och", "form": "oböjligt" },
+      { "sr": "vidjela sam", "sv": "jag såg", "form": "dåtid, jag-form (kvinnlig)", "base": "vidjeti", "gender": "f", "note": "Om en man: *vidio sam*. Ekaviskt: *videla*.", "grammar": ["datid"] },
+      { "sr": "tvog", "sv": "din", "form": "ackusativ singular", "base": "tvoj", "gender": "m", "grammar": ["possessiv"] },
+      { "sr": "brata", "sv": "bror", "form": "ackusativ singular", "base": "brat", "gender": "m", "grammar": ["ackusativ"] }
+    ]
+  },
+  {
+    "id": "n41-s1",
+    "lesson": 41,
+    "sr": "Radila sam kod kuće i jela sam ribu.",
+    "sv": "Jag jobbade hemma och åt fisk.",
+    "note": "*riba → ribu* som objekt.",
+    "check": true,
+    "grammar": ["datid", "kuci", "ackusativ"],
+    "parts": [
+      { "sr": "Radila sam", "sv": "jag jobbade", "form": "dåtid, jag-form (kvinnlig)", "base": "raditi", "gender": "f", "note": "Om en man: *radio sam*.", "grammar": ["datid"] },
+      { "sr": "kod kuće", "sv": "hemma", "form": "genitiv singular", "base": "kuća", "gender": "f", "grammar": ["kuci"] },
+      { "sr": "i", "sv": "och", "form": "oböjligt" },
+      { "sr": "jela sam", "sv": "jag åt", "form": "dåtid, jag-form (kvinnlig)", "base": "jesti", "gender": "f", "note": "Om en man: *jeo sam*.", "grammar": ["datid"] },
+      { "sr": "ribu", "sv": "fisk", "form": "ackusativ singular", "base": "riba", "gender": "f", "grammar": ["ackusativ"] }
+    ]
+  },
+  {
+    "id": "n41-s2",
+    "lesson": 41,
+    "sr": "Došla sam danas i kupila sam hljeb.",
+    "sv": "Jag kom i dag och köpte bröd.",
+    "note": "Ekaviskt: *hleb*.",
+    "check": true,
+    "grammar": ["datid"],
+    "parts": [
+      { "sr": "Došla sam", "sv": "jag kom", "form": "dåtid, jag-form (kvinnlig)", "base": "doći", "gender": "f", "note": "Om en man: *došao sam*.", "grammar": ["datid"] },
+      { "sr": "danas", "sv": "i dag", "form": "oböjligt" },
+      { "sr": "i", "sv": "och", "form": "oböjligt" },
+      { "sr": "kupila sam", "sv": "jag köpte", "form": "dåtid, jag-form (kvinnlig)", "base": "kupiti", "gender": "f", "note": "Om en man: *kupio sam*.", "grammar": ["datid"] },
+      { "sr": "hljeb", "sv": "bröd", "form": "ackusativ singular", "base": "hljeb", "gender": "m", "note": "Ekaviskt: *hleb*." }
+    ]
+  },
+  {
+    "id": "n42-s1",
+    "lesson": 42,
+    "sr": "Ma nemoj! Šta se desilo?",
+    "sv": "Nej, vad säger du! Vad hände?",
+    "check": true,
+    "grammar": ["fragor", "datid"],
+    "parts": [
+      { "sr": "Ma nemoj", "sv": "nej, vad säger du", "form": "oböjligt", "note": "Visar förvåning: ungefär 'nej, säg inte så'." },
+      { "sr": "Šta se desilo", "sv": "vad hände", "form": "dåtid, det-form", "base": "desiti se", "grammar": ["fragor", "datid"] }
+    ]
+  },
+  {
+    "id": "n42-s2",
+    "lesson": 42,
+    "sr": "Juče i prekjuče sam bila kod kuće.",
+    "sv": "I går och i förrgår var jag hemma.",
+    "note": "*sam* står på andra plats, så *bila sam* blir *sam bila* här.",
+    "check": true,
+    "grammar": ["datid", "kuci"],
+    "parts": [
+      { "sr": "Juče", "sv": "i går", "form": "oböjligt" },
+      { "sr": "i", "sv": "och", "form": "oböjligt" },
+      { "sr": "prekjuče", "sv": "i förrgår", "form": "oböjligt" },
+      { "sr": "sam", "sv": "jag (har)", "form": "presens, jag-form", "base": "biti", "note": "Hjälpverb i dåtid: *sam* + *bila*.", "grammar": ["biti", "datid"] },
+      { "sr": "bila", "sv": "var", "form": "dåtid, jag-form (kvinnlig)", "base": "biti", "gender": "f", "note": "Om en man: *bio*.", "grammar": ["datid"] },
+      { "sr": "kod kuće", "sv": "hemma", "form": "genitiv singular", "base": "kuća", "gender": "f", "grammar": ["kuci"] }
+    ]
+  },
+  {
+    "id": "n42-s3",
+    "lesson": 42,
+    "sr": "Jao, sinoć sam zaboravila ključ!",
+    "sv": "Oj, i går kväll glömde jag nyckeln!",
+    "note": "*sam* står på andra plats, så *zaboravila sam* blir *sam zaboravila* här.",
+    "check": true,
+    "grammar": ["datid"],
+    "parts": [
+      { "sr": "Jao", "sv": "oj, aj", "form": "oböjligt" },
+      { "sr": "sinoć", "sv": "i går kväll", "form": "oböjligt" },
+      { "sr": "sam", "sv": "jag (har)", "form": "presens, jag-form", "base": "biti", "note": "Hjälpverb i dåtid: *sam* + *zaboravila*.", "grammar": ["biti", "datid"] },
+      { "sr": "zaboravila", "sv": "glömde", "form": "dåtid, jag-form (kvinnlig)", "base": "zaboraviti", "gender": "f", "note": "Om en man: *zaboravio*.", "grammar": ["datid"] },
+      { "sr": "ključ", "sv": "nyckeln", "form": "ackusativ singular", "base": "ključ", "gender": "m" }
     ]
   }
 ]

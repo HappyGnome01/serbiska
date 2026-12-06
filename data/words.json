@@ -835,7 +835,7 @@
   },
   {
     "id": "l15-zelim",
-    "lesson": 17,
+    "lesson": 61,
     "theme": "Tänka och säga",
     "sr": "želim",
     "sv": "jag vill / jag önskar",
@@ -844,7 +844,7 @@
   },
   {
     "id": "l15-mislim",
-    "lesson": 17,
+    "lesson": 61,
     "theme": "Tänka och säga",
     "sr": "mislim",
     "sv": "jag tänker / jag tror",
@@ -853,7 +853,7 @@
   },
   {
     "id": "l15-vidim",
-    "lesson": 17,
+    "lesson": 61,
     "theme": "Tänka och säga",
     "sr": "vidim",
     "sv": "jag ser",
@@ -862,7 +862,7 @@
   },
   {
     "id": "l15-kazem",
-    "lesson": 17,
+    "lesson": 61,
     "theme": "Tänka och säga",
     "sr": "kažem",
     "sv": "jag säger",
@@ -871,7 +871,7 @@
   },
   {
     "id": "l110-pricam",
-    "lesson": 17,
+    "lesson": 61,
     "theme": "Tänka och säga",
     "sr": "pričam",
     "sv": "jag pratar / berättar",
@@ -881,7 +881,7 @@
   },
   {
     "id": "l102-po-meni",
-    "lesson": 17,
+    "lesson": 61,
     "theme": "Tänka och säga",
     "sr": "po meni",
     "sv": "enligt mig",
@@ -889,7 +889,7 @@
   },
   {
     "id": "l102-po",
-    "lesson": 17,
+    "lesson": 61,
     "theme": "Tänka och säga",
     "sr": "po",
     "sv": "på / längs / enligt / efter",
@@ -899,7 +899,7 @@
   },
   {
     "id": "l13-kuca",
-    "lesson": 18,
+    "lesson": 17,
     "theme": "Människor",
     "sr": "kuća",
     "sv": "hus / hem",
@@ -908,21 +908,21 @@
   },
   {
     "id": "l13-posao",
-    "lesson": 18,
+    "lesson": 17,
     "theme": "Människor",
     "sr": "posao",
     "sv": "jobb / arbete"
   },
   {
     "id": "l13-zena",
-    "lesson": 18,
+    "lesson": 17,
     "theme": "Människor",
     "sr": "žena",
     "sv": "kvinna / fru"
   },
   {
     "id": "l13-dijete",
-    "lesson": 18,
+    "lesson": 17,
     "theme": "Människor",
     "sr": "dijete",
     "sv": "barn",
@@ -931,7 +931,7 @@
   },
   {
     "id": "l13-ljudi",
-    "lesson": 18,
+    "lesson": 17,
     "theme": "Människor",
     "sr": "ljudi",
     "sv": "människor / folk",
@@ -940,7 +940,7 @@
   },
   {
     "id": "l164-muskarac",
-    "lesson": 18,
+    "lesson": 17,
     "theme": "Människor",
     "sr": "muškarac",
     "sv": "karl / man (vuxen)",
@@ -948,7 +948,7 @@
   },
   {
     "id": "l44-zivim",
-    "lesson": 18,
+    "lesson": 17,
     "theme": "Människor",
     "sr": "živim",
     "sv": "jag bor / lever",
@@ -957,7 +957,7 @@
   },
   {
     "id": "l72-slazem-se",
-    "lesson": 19,
+    "lesson": 62,
     "theme": "Hålla med",
     "sr": "slažem se",
     "sv": "jag håller med",
@@ -965,14 +965,14 @@
   },
   {
     "id": "l72-tacno",
-    "lesson": 19,
+    "lesson": 62,
     "theme": "Hålla med",
     "sr": "tačno",
     "sv": "exakt, stämmer"
   },
   {
     "id": "l72-zavisi",
-    "lesson": 19,
+    "lesson": 62,
     "theme": "Hålla med",
     "sr": "zavisi",
     "sv": "det beror på",
@@ -980,7 +980,7 @@
   },
   {
     "id": "l72-ne-vjerujem",
-    "lesson": 19,
+    "lesson": 62,
     "theme": "Hålla med",
     "sr": "ne vjerujem",
     "sv": "jag tror inte det",
@@ -989,7 +989,7 @@
   },
   {
     "id": "l72-nisam-sigurna",
-    "lesson": 19,
+    "lesson": 62,
     "theme": "Hålla med",
     "sr": "nisam sigurna",
     "sv": "jag är inte säker",
@@ -998,7 +998,7 @@
   },
   {
     "id": "l102-isto",
-    "lesson": 19,
+    "lesson": 62,
     "theme": "Hålla med",
     "sr": "isto",
     "sv": "likadant / samma sak",
@@ -1007,7 +1007,7 @@
   },
   {
     "id": "l104-mene-me",
-    "lesson": 20,
+    "lesson": 63,
     "theme": "Ring mig!",
     "sr": "mene / me",
     "sv": "mig",
@@ -1017,7 +1017,7 @@
   },
   {
     "id": "l104-tebe-te",
-    "lesson": 20,
+    "lesson": 63,
     "theme": "Ring mig!",
     "sr": "tebe / te",
     "sv": "dig",
@@ -1027,7 +1027,7 @@
   },
   {
     "id": "l104-nas",
-    "lesson": 20,
+    "lesson": 63,
     "theme": "Ring mig!",
     "sr": "nas",
     "sv": "oss",
@@ -1037,7 +1037,7 @@
   },
   {
     "id": "l104-zovem",
-    "lesson": 20,
+    "lesson": 63,
     "theme": "Ring mig!",
     "sr": "zovem",
     "sv": "jag ringer",
@@ -1047,7 +1047,7 @@
   },
   {
     "id": "l84-pozovi-me",
-    "lesson": 20,
+    "lesson": 63,
     "theme": "Ring mig!",
     "sr": "pozovi me",
     "sv": "ring mig",
@@ -1055,7 +1055,7 @@
   },
   {
     "id": "l84-javi-se",
-    "lesson": 20,
+    "lesson": 63,
     "theme": "Ring mig!",
     "sr": "javi se",
     "sv": "hör av dig",
@@ -1063,28 +1063,28 @@
   },
   {
     "id": "l56-telefon",
-    "lesson": 20,
+    "lesson": 63,
     "theme": "Ring mig!",
     "sr": "telefon",
     "sv": "telefon"
   },
   {
     "id": "l86-ovo",
-    "lesson": 21,
+    "lesson": 18,
     "theme": "Det här och det där",
     "sr": "ovo",
     "sv": "det här"
   },
   {
     "id": "l86-to",
-    "lesson": 21,
+    "lesson": 18,
     "theme": "Det här och det där",
     "sr": "to",
     "sv": "det där, det"
   },
   {
     "id": "l107-ovaj",
-    "lesson": 21,
+    "lesson": 18,
     "theme": "Det här och det där",
     "sr": "ovaj",
     "sv": "den här",
@@ -1094,7 +1094,7 @@
   },
   {
     "id": "l107-taj",
-    "lesson": 21,
+    "lesson": 18,
     "theme": "Det här och det där",
     "sr": "taj",
     "sv": "den där (nära dig)",
@@ -1104,7 +1104,7 @@
   },
   {
     "id": "l103-onaj",
-    "lesson": 21,
+    "lesson": 18,
     "theme": "Det här och det där",
     "sr": "onaj",
     "sv": "den där borta",
@@ -1114,7 +1114,7 @@
   },
   {
     "id": "l16-jedan",
-    "lesson": 22,
+    "lesson": 19,
     "theme": "Klockan och siffror",
     "sr": "jedan",
     "sv": "en / ett",
@@ -1123,7 +1123,7 @@
   },
   {
     "id": "l16-dva",
-    "lesson": 22,
+    "lesson": 19,
     "theme": "Klockan och siffror",
     "sr": "dva",
     "sv": "två",
@@ -1132,7 +1132,7 @@
   },
   {
     "id": "l16-tri",
-    "lesson": 22,
+    "lesson": 19,
     "theme": "Klockan och siffror",
     "sr": "tri",
     "sv": "tre",
@@ -1140,7 +1140,7 @@
   },
   {
     "id": "l20-sat",
-    "lesson": 22,
+    "lesson": 19,
     "theme": "Klockan och siffror",
     "sr": "sat",
     "sv": "timme / klocka",
@@ -1148,7 +1148,7 @@
   },
   {
     "id": "l109-minut",
-    "lesson": 22,
+    "lesson": 19,
     "theme": "Klockan och siffror",
     "sr": "minut",
     "sv": "minut",
@@ -1158,7 +1158,7 @@
   },
   {
     "id": "l109-pola",
-    "lesson": 22,
+    "lesson": 19,
     "theme": "Klockan och siffror",
     "sr": "pola",
     "sv": "halv / hälften",
@@ -1168,7 +1168,7 @@
   },
   {
     "id": "l101-izvolite",
-    "lesson": 23,
+    "lesson": 20,
     "theme": "På besök",
     "sr": "izvolite",
     "sv": "varsågod (artigt)",
@@ -1178,7 +1178,7 @@
   },
   {
     "id": "l66-udji",
-    "lesson": 23,
+    "lesson": 20,
     "theme": "På besök",
     "sr": "uđi!",
     "sv": "kom in!",
@@ -1187,7 +1187,7 @@
   },
   {
     "id": "l66-sjedi",
-    "lesson": 23,
+    "lesson": 20,
     "theme": "På besök",
     "sr": "sjedi!",
     "sv": "sätt dig!",
@@ -1196,14 +1196,14 @@
   },
   {
     "id": "l66-samo-malo",
-    "lesson": 23,
+    "lesson": 20,
     "theme": "På besök",
     "sr": "samo malo",
     "sv": "vänta lite"
   },
   {
     "id": "l66-hvala-na-pozivu",
-    "lesson": 23,
+    "lesson": 20,
     "theme": "På besök",
     "sr": "hvala na pozivu",
     "sv": "tack för inbjudan",
@@ -1211,7 +1211,7 @@
   },
   {
     "id": "l57-gost",
-    "lesson": 23,
+    "lesson": 20,
     "theme": "På besök",
     "sr": "gost",
     "sv": "gäst",
@@ -1219,7 +1219,7 @@
   },
   {
     "id": "l101-posjeta",
-    "lesson": 23,
+    "lesson": 20,
     "theme": "På besök",
     "sr": "posjeta",
     "sv": "besök",
@@ -1228,7 +1228,7 @@
   },
   {
     "id": "l101-evo",
-    "lesson": 23,
+    "lesson": 20,
     "theme": "På besök",
     "sr": "evo",
     "sv": "här är / se här",
@@ -1237,7 +1237,7 @@
   },
   {
     "id": "l101-molim-vas",
-    "lesson": 24,
+    "lesson": 21,
     "theme": "Artigt",
     "sr": "molim vas",
     "sv": "snälla (artigt)",
@@ -1247,7 +1247,7 @@
   },
   {
     "id": "l101-vas",
-    "lesson": 24,
+    "lesson": 21,
     "theme": "Artigt",
     "sr": "vas",
     "sv": "er (även artigt)",
@@ -1257,7 +1257,7 @@
   },
   {
     "id": "l101-vama-vam",
-    "lesson": 24,
+    "lesson": 21,
     "theme": "Artigt",
     "sr": "vama / vam",
     "sv": "till er (även artigt)",
@@ -1267,7 +1267,7 @@
   },
   {
     "id": "l55-dobrodosli",
-    "lesson": 24,
+    "lesson": 21,
     "theme": "Artigt",
     "sr": "dobro došli",
     "sv": "välkomna",
@@ -1275,7 +1275,7 @@
   },
   {
     "id": "l101-domacica",
-    "lesson": 24,
+    "lesson": 21,
     "theme": "Artigt",
     "sr": "domaćica",
     "sv": "värdinna / hemmafru",
@@ -1283,28 +1283,28 @@
   },
   {
     "id": "l70-solja",
-    "lesson": 25,
+    "lesson": 22,
     "theme": "Vid kaffet",
     "sr": "šolja",
     "sv": "kopp"
   },
   {
     "id": "l70-sok",
-    "lesson": 25,
+    "lesson": 22,
     "theme": "Vid kaffet",
     "sr": "sok",
     "sv": "saft, juice"
   },
   {
     "id": "l70-kolac",
-    "lesson": 25,
+    "lesson": 22,
     "theme": "Vid kaffet",
     "sr": "kolač",
     "sv": "kaka, bakverk"
   },
   {
     "id": "l106-pice",
-    "lesson": 25,
+    "lesson": 22,
     "theme": "Vid kaffet",
     "sr": "piće",
     "sv": "dryck",
@@ -1313,7 +1313,7 @@
   },
   {
     "id": "l106-kisela-voda",
-    "lesson": 25,
+    "lesson": 22,
     "theme": "Vid kaffet",
     "sr": "kisela voda",
     "sv": "kolsyrat vatten",
@@ -1322,7 +1322,7 @@
   },
   {
     "id": "l106-parce",
-    "lesson": 25,
+    "lesson": 22,
     "theme": "Vid kaffet",
     "sr": "parče",
     "sv": "bit (av tårta, bröd)",
@@ -1330,7 +1330,7 @@
   },
   {
     "id": "l52-sa",
-    "lesson": 26,
+    "lesson": 23,
     "theme": "Med eller utan?",
     "sr": "sa",
     "sv": "med",
@@ -1339,7 +1339,7 @@
   },
   {
     "id": "l52-bez",
-    "lesson": 26,
+    "lesson": 23,
     "theme": "Med eller utan?",
     "sr": "bez",
     "sv": "utan",
@@ -1348,7 +1348,7 @@
   },
   {
     "id": "l52-za",
-    "lesson": 26,
+    "lesson": 23,
     "theme": "Med eller utan?",
     "sr": "za",
     "sv": "för / till",
@@ -1356,14 +1356,14 @@
   },
   {
     "id": "l30-pivo",
-    "lesson": 26,
+    "lesson": 23,
     "theme": "Med eller utan?",
     "sr": "pivo",
     "sv": "öl"
   },
   {
     "id": "l30-vino",
-    "lesson": 26,
+    "lesson": 23,
     "theme": "Med eller utan?",
     "sr": "vino",
     "sv": "vin",
@@ -1371,7 +1371,7 @@
   },
   {
     "id": "l117-flasa",
-    "lesson": 26,
+    "lesson": 23,
     "theme": "Med eller utan?",
     "sr": "flaša",
     "sv": "flaska",
@@ -1379,7 +1379,7 @@
   },
   {
     "id": "l51-koji",
-    "lesson": 26,
+    "lesson": 23,
     "theme": "Med eller utan?",
     "sr": "koji",
     "sv": "vilken",
@@ -1387,7 +1387,7 @@
   },
   {
     "id": "l67-posluzi-se",
-    "lesson": 27,
+    "lesson": 24,
     "theme": "Ta mer",
     "sr": "posluži se",
     "sv": "ta för dig",
@@ -1395,7 +1395,7 @@
   },
   {
     "id": "l67-uzmi-jos",
-    "lesson": 27,
+    "lesson": 24,
     "theme": "Ta mer",
     "sr": "uzmi još",
     "sv": "ta mer",
@@ -1403,7 +1403,7 @@
   },
   {
     "id": "l67-dosta-je",
-    "lesson": 27,
+    "lesson": 24,
     "theme": "Ta mer",
     "sr": "dosta je",
     "sv": "det räcker",
@@ -1411,7 +1411,7 @@
   },
   {
     "id": "l67-ne-mogu-vise",
-    "lesson": 27,
+    "lesson": 24,
     "theme": "Ta mer",
     "sr": "ne mogu više",
     "sv": "jag orkar inte mer",
@@ -1419,7 +1419,7 @@
   },
   {
     "id": "l67-bilo-je-odlicno",
-    "lesson": 27,
+    "lesson": 24,
     "theme": "Ta mer",
     "sr": "bilo je odlično",
     "sv": "det var jättegott",
@@ -1427,15 +1427,16 @@
   },
   {
     "id": "l106-malo-vise",
-    "lesson": 27,
+    "lesson": 24,
     "theme": "Ta mer",
     "sr": "malo više",
     "sv": "lite mer",
+    "note": "Även: *još malo*. *još malo* betonar 'lite till' av samma sak, *malo više* 'lite större mängd'.",
     "check": true
   },
   {
     "id": "l106-dosta",
-    "lesson": 27,
+    "lesson": 24,
     "theme": "Ta mer",
     "sr": "dosta",
     "sv": "ganska / tillräckligt",
@@ -1444,21 +1445,21 @@
   },
   {
     "id": "l20-jutro",
-    "lesson": 28,
+    "lesson": 25,
     "theme": "Morgonen",
     "sr": "jutro",
     "sv": "morgon"
   },
   {
     "id": "l60-dobro-jutro",
-    "lesson": 28,
+    "lesson": 25,
     "theme": "Morgonen",
     "sr": "dobro jutro",
     "sv": "god morgon"
   },
   {
     "id": "l105-budim-se",
-    "lesson": 28,
+    "lesson": 25,
     "theme": "Morgonen",
     "sr": "budim se",
     "sv": "jag vaknar",
@@ -1468,7 +1469,7 @@
   },
   {
     "id": "l105-ustajem",
-    "lesson": 28,
+    "lesson": 25,
     "theme": "Morgonen",
     "sr": "ustajem",
     "sv": "jag går upp",
@@ -1478,14 +1479,14 @@
   },
   {
     "id": "l31-dorucak",
-    "lesson": 28,
+    "lesson": 25,
     "theme": "Morgonen",
     "sr": "doručak",
     "sv": "frukost"
   },
   {
     "id": "l105-jutros",
-    "lesson": 28,
+    "lesson": 25,
     "theme": "Morgonen",
     "sr": "jutros",
     "sv": "i morse",
@@ -1493,7 +1494,7 @@
   },
   {
     "id": "l105-odmah",
-    "lesson": 28,
+    "lesson": 25,
     "theme": "Morgonen",
     "sr": "odmah",
     "sv": "genast / på en gång",
@@ -1502,7 +1503,7 @@
   },
   {
     "id": "l105-tusiram-se",
-    "lesson": 29,
+    "lesson": 26,
     "theme": "I badrummet",
     "sr": "tuširam se",
     "sv": "jag duschar",
@@ -1511,7 +1512,7 @@
   },
   {
     "id": "l105-perem-zube",
-    "lesson": 29,
+    "lesson": 26,
     "theme": "I badrummet",
     "sr": "perem zube",
     "sv": "jag borstar tänderna",
@@ -1521,7 +1522,7 @@
   },
   {
     "id": "l105-sebe-se",
-    "lesson": 29,
+    "lesson": 26,
     "theme": "I badrummet",
     "sr": "sebe / se",
     "sv": "sig själv / mig själv",
@@ -1530,7 +1531,7 @@
   },
   {
     "id": "l26-kupatilo",
-    "lesson": 29,
+    "lesson": 26,
     "theme": "I badrummet",
     "sr": "kupatilo",
     "sv": "badrum",
@@ -1538,7 +1539,7 @@
   },
   {
     "id": "l129-peskir",
-    "lesson": 29,
+    "lesson": 26,
     "theme": "I badrummet",
     "sr": "peškir",
     "sv": "handduk",
@@ -1546,7 +1547,7 @@
   },
   {
     "id": "l129-sapun",
-    "lesson": 29,
+    "lesson": 26,
     "theme": "I badrummet",
     "sr": "sapun",
     "sv": "tvål",
@@ -1554,7 +1555,7 @@
   },
   {
     "id": "l26-soba",
-    "lesson": 30,
+    "lesson": 27,
     "theme": "Hemmet",
     "sr": "soba",
     "sv": "rum",
@@ -1562,7 +1563,7 @@
   },
   {
     "id": "l26-kuhinja",
-    "lesson": 30,
+    "lesson": 27,
     "theme": "Hemmet",
     "sr": "kuhinja",
     "sv": "kök",
@@ -1570,7 +1571,7 @@
   },
   {
     "id": "l26-vrata",
-    "lesson": 30,
+    "lesson": 27,
     "theme": "Hemmet",
     "sr": "vrata",
     "sv": "dörr",
@@ -1578,14 +1579,14 @@
   },
   {
     "id": "l26-prozor",
-    "lesson": 30,
+    "lesson": 27,
     "theme": "Hemmet",
     "sr": "prozor",
     "sv": "fönster"
   },
   {
     "id": "l27-sto",
-    "lesson": 30,
+    "lesson": 27,
     "theme": "Hemmet",
     "sr": "sto",
     "sv": "bord",
@@ -1593,7 +1594,7 @@
   },
   {
     "id": "l27-stolica",
-    "lesson": 30,
+    "lesson": 27,
     "theme": "Hemmet",
     "sr": "stolica",
     "sv": "stol",
@@ -1601,7 +1602,7 @@
   },
   {
     "id": "l27-krevet",
-    "lesson": 31,
+    "lesson": 28,
     "theme": "Saker hemma",
     "sr": "krevet",
     "sv": "säng",
@@ -1609,14 +1610,14 @@
   },
   {
     "id": "l27-kljuc",
-    "lesson": 31,
+    "lesson": 28,
     "theme": "Saker hemma",
     "sr": "ključ",
     "sv": "nyckel"
   },
   {
     "id": "l27-svjetlo",
-    "lesson": 31,
+    "lesson": 28,
     "theme": "Saker hemma",
     "sr": "svjetlo",
     "sv": "ljus / lampa",
@@ -1624,7 +1625,7 @@
   },
   {
     "id": "l142-ogledalo",
-    "lesson": 31,
+    "lesson": 28,
     "theme": "Saker hemma",
     "sr": "ogledalo",
     "sv": "spegel",
@@ -1632,7 +1633,7 @@
   },
   {
     "id": "l142-tepih",
-    "lesson": 31,
+    "lesson": 28,
     "theme": "Saker hemma",
     "sr": "tepih",
     "sv": "matta",
@@ -1640,7 +1641,7 @@
   },
   {
     "id": "l139-polica",
-    "lesson": 31,
+    "lesson": 28,
     "theme": "Saker hemma",
     "sr": "polica",
     "sv": "hylla",
@@ -1648,7 +1649,7 @@
   },
   {
     "id": "l16-cetiri",
-    "lesson": 32,
+    "lesson": 29,
     "theme": "Hur gammal är du?",
     "sr": "četiri",
     "sv": "fyra",
@@ -1656,7 +1657,7 @@
   },
   {
     "id": "l16-pet",
-    "lesson": 32,
+    "lesson": 29,
     "theme": "Hur gammal är du?",
     "sr": "pet",
     "sv": "fem",
@@ -1664,7 +1665,7 @@
   },
   {
     "id": "l17-sest",
-    "lesson": 32,
+    "lesson": 29,
     "theme": "Hur gammal är du?",
     "sr": "šest",
     "sv": "sex",
@@ -1672,7 +1673,7 @@
   },
   {
     "id": "l95-koliko-imas-godina",
-    "lesson": 32,
+    "lesson": 29,
     "theme": "Hur gammal är du?",
     "sr": "koliko imaš godina?",
     "sv": "hur gammal är du?",
@@ -1681,7 +1682,7 @@
   },
   {
     "id": "l19-godina",
-    "lesson": 32,
+    "lesson": 29,
     "theme": "Hur gammal är du?",
     "sr": "godina",
     "sv": "år",
@@ -1689,7 +1690,7 @@
   },
   {
     "id": "l31-rucak",
-    "lesson": 33,
+    "lesson": 30,
     "theme": "Måltider",
     "sr": "ručak",
     "sv": "lunch / middag mitt på dagen",
@@ -1697,7 +1698,7 @@
   },
   {
     "id": "l31-vecera",
-    "lesson": 33,
+    "lesson": 30,
     "theme": "Måltider",
     "sr": "večera",
     "sv": "kvällsmat",
@@ -1705,7 +1706,7 @@
   },
   {
     "id": "l31-kuvam",
-    "lesson": 33,
+    "lesson": 30,
     "theme": "Måltider",
     "sr": "kuvam",
     "sv": "jag lagar mat",
@@ -1714,7 +1715,7 @@
   },
   {
     "id": "l31-jedem",
-    "lesson": 33,
+    "lesson": 30,
     "theme": "Måltider",
     "sr": "jedem",
     "sv": "jag äter",
@@ -1723,7 +1724,7 @@
   },
   {
     "id": "l32-pijem",
-    "lesson": 33,
+    "lesson": 30,
     "theme": "Måltider",
     "sr": "pijem",
     "sv": "jag dricker",
@@ -1732,7 +1733,7 @@
   },
   {
     "id": "l108-jelo",
-    "lesson": 33,
+    "lesson": 30,
     "theme": "Måltider",
     "sr": "jelo",
     "sv": "maträtt",
@@ -1740,7 +1741,7 @@
   },
   {
     "id": "l107-serpa",
-    "lesson": 34,
+    "lesson": 31,
     "theme": "Hjälpa till i köket",
     "sr": "šerpa",
     "sv": "kastrull",
@@ -1748,7 +1749,7 @@
   },
   {
     "id": "l107-tava",
-    "lesson": 34,
+    "lesson": 31,
     "theme": "Hjälpa till i köket",
     "sr": "tava",
     "sv": "stekpanna",
@@ -1756,7 +1757,7 @@
   },
   {
     "id": "l107-mijesam",
-    "lesson": 34,
+    "lesson": 31,
     "theme": "Hjälpa till i köket",
     "sr": "miješam",
     "sv": "jag rör om / blandar",
@@ -1766,7 +1767,7 @@
   },
   {
     "id": "l107-sjecem",
-    "lesson": 34,
+    "lesson": 31,
     "theme": "Hjälpa till i köket",
     "sr": "sječem",
     "sv": "jag skär",
@@ -1776,7 +1777,7 @@
   },
   {
     "id": "l107-grijem",
-    "lesson": 34,
+    "lesson": 31,
     "theme": "Hjälpa till i köket",
     "sr": "grijem",
     "sv": "jag värmer",
@@ -1786,42 +1787,42 @@
   },
   {
     "id": "l69-noz",
-    "lesson": 34,
+    "lesson": 31,
     "theme": "Hjälpa till i köket",
     "sr": "nož",
     "sv": "kniv"
   },
   {
     "id": "l69-kasika",
-    "lesson": 34,
+    "lesson": 31,
     "theme": "Hjälpa till i köket",
     "sr": "kašika",
     "sv": "sked"
   },
   {
     "id": "l69-tanjir",
-    "lesson": 35,
+    "lesson": 32,
     "theme": "Duka bordet",
     "sr": "tanjir",
     "sv": "tallrik"
   },
   {
     "id": "l69-casa",
-    "lesson": 35,
+    "lesson": 32,
     "theme": "Duka bordet",
     "sr": "čaša",
     "sv": "glas"
   },
   {
     "id": "l69-viljuska",
-    "lesson": 35,
+    "lesson": 32,
     "theme": "Duka bordet",
     "sr": "viljuška",
     "sv": "gaffel"
   },
   {
     "id": "l108-meni-mi",
-    "lesson": 35,
+    "lesson": 32,
     "theme": "Duka bordet",
     "sr": "meni / mi",
     "sv": "till mig / åt mig",
@@ -1830,7 +1831,7 @@
   },
   {
     "id": "l108-tebi-ti",
-    "lesson": 35,
+    "lesson": 32,
     "theme": "Duka bordet",
     "sr": "tebi / ti",
     "sv": "till dig / åt dig",
@@ -1839,7 +1840,7 @@
   },
   {
     "id": "l108-donosim",
-    "lesson": 35,
+    "lesson": 32,
     "theme": "Duka bordet",
     "sr": "donosim",
     "sv": "jag tar med / hämtar",
@@ -1849,7 +1850,7 @@
   },
   {
     "id": "l108-stavljam",
-    "lesson": 35,
+    "lesson": 32,
     "theme": "Duka bordet",
     "sr": "stavljam",
     "sv": "jag ställer / lägger",
@@ -1859,7 +1860,7 @@
   },
   {
     "id": "l106-nama-nam",
-    "lesson": 35,
+    "lesson": 32,
     "theme": "Duka bordet",
     "sr": "nama / nam",
     "sv": "till oss",
@@ -1868,14 +1869,14 @@
   },
   {
     "id": "l68-sarma",
-    "lesson": 36,
+    "lesson": 33,
     "theme": "Maten på bordet",
     "sr": "sarma",
     "sv": "kåldolmar"
   },
   {
     "id": "l68-cevapi",
-    "lesson": 36,
+    "lesson": 33,
     "theme": "Maten på bordet",
     "sr": "ćevapi",
     "sv": "grillade köttrullar",
@@ -1883,7 +1884,7 @@
   },
   {
     "id": "l68-pita",
-    "lesson": 36,
+    "lesson": 33,
     "theme": "Maten på bordet",
     "sr": "pita",
     "sv": "paj",
@@ -1891,21 +1892,21 @@
   },
   {
     "id": "l68-ajvar",
-    "lesson": 36,
+    "lesson": 33,
     "theme": "Maten på bordet",
     "sr": "ajvar",
     "sv": "paprikaröra"
   },
   {
     "id": "l68-kajmak",
-    "lesson": 36,
+    "lesson": 33,
     "theme": "Maten på bordet",
     "sr": "kajmak",
     "sv": "syrad gräddost"
   },
   {
     "id": "l108-svjez",
-    "lesson": 36,
+    "lesson": 33,
     "theme": "Maten på bordet",
     "sr": "svjež",
     "sv": "färsk",
@@ -1915,7 +1916,7 @@
   },
   {
     "id": "l70-slatko",
-    "lesson": 36,
+    "lesson": 33,
     "theme": "Maten på bordet",
     "sr": "slatko",
     "sv": "syltad frukt",
@@ -1923,7 +1924,7 @@
   },
   {
     "id": "l32-sladak",
-    "lesson": 37,
+    "lesson": 34,
     "theme": "Smaka och tycka till",
     "sr": "sladak",
     "sv": "söt",
@@ -1932,7 +1933,7 @@
   },
   {
     "id": "l32-slan",
-    "lesson": 37,
+    "lesson": 34,
     "theme": "Smaka och tycka till",
     "sr": "slan",
     "sv": "salt (om smak)",
@@ -1941,7 +1942,7 @@
   },
   {
     "id": "l115-probam",
-    "lesson": 37,
+    "lesson": 34,
     "theme": "Smaka och tycka till",
     "sr": "probam",
     "sv": "jag provar / smakar",
@@ -1951,7 +1952,7 @@
   },
   {
     "id": "l115-gorak",
-    "lesson": 37,
+    "lesson": 34,
     "theme": "Smaka och tycka till",
     "sr": "gorak",
     "sv": "bitter",
@@ -1960,7 +1961,7 @@
   },
   {
     "id": "l115-kiseo",
-    "lesson": 37,
+    "lesson": 34,
     "theme": "Smaka och tycka till",
     "sr": "kiseo",
     "sv": "sur",
@@ -1970,7 +1971,7 @@
   },
   {
     "id": "l115-ljut",
-    "lesson": 37,
+    "lesson": 34,
     "theme": "Smaka och tycka till",
     "sr": "ljut",
     "sv": "stark (om mat)",
@@ -1980,28 +1981,28 @@
   },
   {
     "id": "l28-meso",
-    "lesson": 38,
+    "lesson": 35,
     "theme": "Mat",
     "sr": "meso",
     "sv": "kött"
   },
   {
     "id": "l28-riba",
-    "lesson": 38,
+    "lesson": 35,
     "theme": "Mat",
     "sr": "riba",
     "sv": "fisk"
   },
   {
     "id": "l28-sir",
-    "lesson": 38,
+    "lesson": 35,
     "theme": "Mat",
     "sr": "sir",
     "sv": "ost"
   },
   {
     "id": "l28-jaje",
-    "lesson": 38,
+    "lesson": 35,
     "theme": "Mat",
     "sr": "jaje",
     "sv": "ägg",
@@ -2009,14 +2010,14 @@
   },
   {
     "id": "l28-supa",
-    "lesson": 38,
+    "lesson": 35,
     "theme": "Mat",
     "sr": "supa",
     "sv": "soppa"
   },
   {
     "id": "l119-piletina",
-    "lesson": 38,
+    "lesson": 35,
     "theme": "Mat",
     "sr": "piletina",
     "sv": "kyckling (kött)",
@@ -2024,7 +2025,7 @@
   },
   {
     "id": "l119-pecem",
-    "lesson": 39,
+    "lesson": 36,
     "theme": "Laga middag",
     "sr": "pečem",
     "sv": "jag bakar / steker i ugn",
@@ -2034,7 +2035,7 @@
   },
   {
     "id": "l119-przim",
-    "lesson": 39,
+    "lesson": 36,
     "theme": "Laga middag",
     "sr": "pržim",
     "sv": "jag steker (i panna)",
@@ -2043,7 +2044,7 @@
   },
   {
     "id": "l119-rerna",
-    "lesson": 39,
+    "lesson": 36,
     "theme": "Laga middag",
     "sr": "rerna",
     "sv": "ugn",
@@ -2051,7 +2052,7 @@
   },
   {
     "id": "l119-luk",
-    "lesson": 39,
+    "lesson": 36,
     "theme": "Laga middag",
     "sr": "luk",
     "sv": "lök",
@@ -2059,7 +2060,7 @@
   },
   {
     "id": "l119-bijeli-luk",
-    "lesson": 39,
+    "lesson": 36,
     "theme": "Laga middag",
     "sr": "bijeli luk",
     "sv": "vitlök",
@@ -2068,7 +2069,7 @@
   },
   {
     "id": "l119-paprika",
-    "lesson": 39,
+    "lesson": 36,
     "theme": "Laga middag",
     "sr": "paprika",
     "sv": "paprika",
@@ -2076,7 +2077,7 @@
   },
   {
     "id": "l115-pecen",
-    "lesson": 39,
+    "lesson": 36,
     "theme": "Laga middag",
     "sr": "pečen",
     "sv": "stekt / ugnsbakad",
@@ -2086,28 +2087,28 @@
   },
   {
     "id": "l30-so",
-    "lesson": 40,
+    "lesson": 37,
     "theme": "Skafferiet",
     "sr": "so",
     "sv": "salt"
   },
   {
     "id": "l30-secer",
-    "lesson": 40,
+    "lesson": 37,
     "theme": "Skafferiet",
     "sr": "šećer",
     "sv": "socker"
   },
   {
     "id": "l30-ulje",
-    "lesson": 40,
+    "lesson": 37,
     "theme": "Skafferiet",
     "sr": "ulje",
     "sv": "olja"
   },
   {
     "id": "l144-brasno",
-    "lesson": 40,
+    "lesson": 37,
     "theme": "Skafferiet",
     "sr": "brašno",
     "sv": "mjöl",
@@ -2115,7 +2116,7 @@
   },
   {
     "id": "l144-pirinac",
-    "lesson": 40,
+    "lesson": 37,
     "theme": "Skafferiet",
     "sr": "pirinač",
     "sv": "ris",
@@ -2123,7 +2124,7 @@
   },
   {
     "id": "l144-tjestenina",
-    "lesson": 40,
+    "lesson": 37,
     "theme": "Skafferiet",
     "sr": "tjestenina",
     "sv": "pasta",
@@ -2132,21 +2133,21 @@
   },
   {
     "id": "l29-voce",
-    "lesson": 41,
+    "lesson": 38,
     "theme": "Frukt och grönt",
     "sr": "voće",
     "sv": "frukt"
   },
   {
     "id": "l29-povrce",
-    "lesson": 41,
+    "lesson": 38,
     "theme": "Frukt och grönt",
     "sr": "povrće",
     "sv": "grönsaker"
   },
   {
     "id": "l29-jabuka",
-    "lesson": 41,
+    "lesson": 38,
     "theme": "Frukt och grönt",
     "sr": "jabuka",
     "sv": "äpple",
@@ -2154,14 +2155,14 @@
   },
   {
     "id": "l29-krompir",
-    "lesson": 41,
+    "lesson": 38,
     "theme": "Frukt och grönt",
     "sr": "krompir",
     "sv": "potatis"
   },
   {
     "id": "l29-salata",
-    "lesson": 41,
+    "lesson": 38,
     "theme": "Frukt och grönt",
     "sr": "salata",
     "sv": "sallad",
@@ -2169,7 +2170,7 @@
   },
   {
     "id": "l116-paradajz",
-    "lesson": 41,
+    "lesson": 38,
     "theme": "Frukt och grönt",
     "sr": "paradajz",
     "sv": "tomat",
@@ -2177,35 +2178,35 @@
   },
   {
     "id": "l20-vece",
-    "lesson": 42,
+    "lesson": 39,
     "theme": "Kvällen",
     "sr": "veče",
     "sv": "kväll"
   },
   {
     "id": "l60-dobro-vece",
-    "lesson": 42,
+    "lesson": 39,
     "theme": "Kvällen",
     "sr": "dobro veče",
     "sv": "god kväll"
   },
   {
     "id": "l60-laku-noc",
-    "lesson": 42,
+    "lesson": 39,
     "theme": "Kvällen",
     "sr": "laku noć",
     "sv": "god natt"
   },
   {
     "id": "l20-noc",
-    "lesson": 42,
+    "lesson": 39,
     "theme": "Kvällen",
     "sr": "noć",
     "sv": "natt"
   },
   {
     "id": "l120-gasim",
-    "lesson": 42,
+    "lesson": 39,
     "theme": "Kvällen",
     "sr": "gasim",
     "sv": "jag släcker / stänger av",
@@ -2215,7 +2216,7 @@
   },
   {
     "id": "l120-pidzama",
-    "lesson": 42,
+    "lesson": 39,
     "theme": "Kvällen",
     "sr": "pidžama",
     "sv": "pyjamas",
@@ -2223,7 +2224,7 @@
   },
   {
     "id": "l120-odmaram-se",
-    "lesson": 42,
+    "lesson": 39,
     "theme": "Kvällen",
     "sr": "odmaram se",
     "sv": "jag vilar",
@@ -3180,7 +3181,7 @@
   },
   {
     "id": "l111-sinoc",
-    "lesson": 61,
+    "lesson": 42,
     "theme": "Vad hände?",
     "sr": "sinoć",
     "sv": "i går kväll",
@@ -3188,7 +3189,7 @@
   },
   {
     "id": "l111-prekjuce",
-    "lesson": 61,
+    "lesson": 42,
     "theme": "Vad hände?",
     "sr": "prekjuče",
     "sv": "i förrgår",
@@ -3196,14 +3197,14 @@
   },
   {
     "id": "l21-juce",
-    "lesson": 61,
+    "lesson": 42,
     "theme": "Vad hände?",
     "sr": "juče",
     "sv": "igår"
   },
   {
     "id": "l111-sta-se-desilo",
-    "lesson": 61,
+    "lesson": 42,
     "theme": "Vad hände?",
     "sr": "šta se desilo?",
     "sv": "vad hände?",
@@ -3212,7 +3213,7 @@
   },
   {
     "id": "l111-ma-nemoj",
-    "lesson": 61,
+    "lesson": 42,
     "theme": "Vad hände?",
     "sr": "ma nemoj!",
     "sv": "nämen! / säg inte det!",
@@ -3220,7 +3221,7 @@
   },
   {
     "id": "l111-jao",
-    "lesson": 61,
+    "lesson": 42,
     "theme": "Vad hände?",
     "sr": "jao!",
     "sv": "aj! / åh nej!",
@@ -3228,7 +3229,7 @@
   },
   {
     "id": "l62-bila-sam",
-    "lesson": 62,
+    "lesson": 40,
     "theme": "I går 1",
     "sr": "bila sam",
     "sv": "jag var",
@@ -3237,7 +3238,7 @@
   },
   {
     "id": "l62-imala-sam",
-    "lesson": 62,
+    "lesson": 40,
     "theme": "I går 1",
     "sr": "imala sam",
     "sv": "jag hade",
@@ -3246,7 +3247,7 @@
   },
   {
     "id": "l62-isla-sam",
-    "lesson": 62,
+    "lesson": 40,
     "theme": "I går 1",
     "sr": "išla sam",
     "sv": "jag gick, åkte",
@@ -3255,7 +3256,7 @@
   },
   {
     "id": "l62-vidjela-sam",
-    "lesson": 62,
+    "lesson": 40,
     "theme": "I går 1",
     "sr": "vidjela sam",
     "sv": "jag såg",
@@ -3264,7 +3265,7 @@
   },
   {
     "id": "l62-rekla-sam",
-    "lesson": 62,
+    "lesson": 40,
     "theme": "I går 1",
     "sr": "rekla sam",
     "sv": "jag sa",
@@ -3273,7 +3274,7 @@
   },
   {
     "id": "l63-radila-sam",
-    "lesson": 63,
+    "lesson": 41,
     "theme": "I går 2",
     "sr": "radila sam",
     "sv": "jag gjorde, jobbade",
@@ -3282,7 +3283,7 @@
   },
   {
     "id": "l63-jela-sam",
-    "lesson": 63,
+    "lesson": 41,
     "theme": "I går 2",
     "sr": "jela sam",
     "sv": "jag åt",
@@ -3291,7 +3292,7 @@
   },
   {
     "id": "l63-dosla-sam",
-    "lesson": 63,
+    "lesson": 41,
     "theme": "I går 2",
     "sr": "došla sam",
     "sv": "jag kom",
@@ -3300,7 +3301,7 @@
   },
   {
     "id": "l63-kupila-sam",
-    "lesson": 63,
+    "lesson": 41,
     "theme": "I går 2",
     "sr": "kupila sam",
     "sv": "jag köpte",
@@ -3309,7 +3310,7 @@
   },
   {
     "id": "l63-zaboravila-sam",
-    "lesson": 63,
+    "lesson": 41,
     "theme": "I går 2",
     "sr": "zaboravila sam",
     "sv": "jag glömde",

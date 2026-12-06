@@ -650,3 +650,27 @@ Nästa steg: pojkvännen granskar listan, sedan nivåtestet.
 ## [2026-12-01] feature | Lektionsöversikten i eget fönster
 - Lektionsöversikten öppnas i ett eget fönster som nivåöversikten. *← Till stigen* och den smala raden vid scroll är borttagna. Ändrat betyg ritas om direkt i fönstret.
 - Nivåöversikten: *Repetera nivån* lika stor som *Repetera lektionen*, texten om när den går att repetera borttagen, länken heter *Gå till föregående nivå* och står direkt under knappen.
+
+## [2026-12-05] content | Meningsförslag med još och više i raw
+- `raw/2026-12-05-jos-och-vise.md`: nio meningsförslag med kyrilliska, latin, svenska och granskning. Inte inlagda i `data/` än: kör ingest i Claude Code.
+- Rättat i förslagen: *završio → završila*, *Ne puši više* (han/hon) → *Ne pušim više* (jag), kommatecken före *nego* borttaget.
+
+## [2026-12-06] feature | Grammatik på enstaka ord, förra/nästa lektion, flera rätta svar
+- Böjda ord (och ord med grammatik) går att trycka på i intro, efter flervalsfrågan, i skrivsvaret och i lektionsöversikten. Grundform och böjning hämtas från meningarnas parts.
+- Bygg meningen visar meningen med grammatiklänkar även vid rätt svar.
+- Lektionsöversikten har länkar till förra och nästa lektion.
+- Skrivövningen: ord med snedstreck (*mene / me*) godkänns med en eller båda formerna. Rätt svar som inte är det efterfrågade ordet får en kommentar om vad som efterfrågades.
+
+## [2026-12-06] content | Meningar för 20 lektioner, jutros och još malo
+- 84 nya meningar för lektion 46, 52, 71, 73, 76, 80, 86, 87, 89, 90, 96, 99, 107, 108, 115, 120, 136, 139, 145 och 150. Alla ord i lektionerna finns i minst en mening, och meningarna använder bara ord från samma eller tidigare lektioner. Alla har `check: true`.
+- n28-s3 ändrad till *Jutros sam bila umorna.* (I morse var jag trött) och flyttad till lektion 62, där *bila sam* lärs in. id oförändrat.
+- *malo više* fick noten *Även: *još malo**, så båda godkänns i skrivövningen.
+- Kvar utan meningar: lektion 151, 153, 154, 155, 157, 158, 159, 161, 162, 166.
+- Förslag på var meningarna i `raw/2026-12-05-jos-och-vise.md` passar lämnades i chatten, inte inlagt än.
+
+## [2026-12-06] content | Dåtiden flyttad fram till lektion 40–42
+- I går 1, I går 2 och Vad hände? (förr 62, 63, 61) är nu lektion 40, 41, 42, precis före Sova och Hur var dagen?. Tänka och säga, Hålla med och Ring mig! (förr 17, 19, 20) är nu 61–63. 18 → 17 och 21–42 → 18–39. Lektion 43–60 och 64– har kvar sina nummer. Inga id ändrade.
+- `CURRICULUM_VERSION` 3 i `app.js` räknar om sparade pass och platsen. Testat med påhittade framsteg (pass 1–30 → 1–27 och 61–63, plats 31 → 28).
+- Meningar som använde ord som nu kommer senare flyttades: l11-s4 → 62, l16-s1 → 125, l18-s4 och l19-s2 → 57, l52-s3 och n26-s2 → 63, l53-s5 → 47, n24-s2 → 61.
+- Nya meningar så att passet täcker alla dåtidsord: n40-s4, n40-s5, n41-s1, n41-s2, n42-s1, n42-s2, n42-s3. l63-s3 ändrad till *Došla sam kod bake.* (förr *kasno*, som nu kommer senare).
+- `grammar.json`: lektionsnumren omräknade, dåtid tas upp i 16, 24, 40, 41, 42.

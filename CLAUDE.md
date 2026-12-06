@@ -61,7 +61,7 @@ En webbapp för att lära sig **serbiska** på 5–10 minuter per dag.
 - Skriv **bara latin** i `sr`. Appen gör kyrilliska.
 - En lektion = **4–8 ord kring en situation** (t.ex. "Bestämma en tid"), och ungefär **hälften så många meningar** som ord. Varje ord ska finnas i minst en mening i sin lektion, och en mening får gärna ha flera av lektionens ord. Meningarna använder lektionens ord och i övrigt helst bara tidigare ord, och är helst 4–7 ord långa.
 - **Sprid ut lika ord:** veckodagar, färger, siffror och motsatspar läggs 2–3 åt gången i olika lektioner, inte alla i samma.
-- **Ordningen** finns i `words.json` (`lesson` och `theme`). Alla lektioner gjordes om 2026-11-26. Lektioner som saknar meningar får dem i omgångar om 10, före där hon är på stigen.
+- **Ordningen** finns i `words.json` (`lesson` och `theme`). Alla lektioner gjordes om 2026-11-26. 2026-12-06 flyttades dåtiden fram: I går 1, I går 2 och Vad hände? är lektion 40–42 (före Sova och Hur var dagen?), och Tänka och säga, Hålla med och Ring mig! blev 61–63. Byts lektionsnummer igen behövs en ny `CURRICULUM_VERSION` i `app.js` som räknar om sparade pass. Lektioner som saknar meningar får dem i omgångar om 10, före där hon är på stigen.
 - De 500 orden från förslaget har `"check": true` tills pojkvännen granskat dem.
 - **Nybörjarnivå:** korta meningar, vanliga ord, fraser som helheter ("chunks", t.ex. *drago mi je*) snarare än grammatikregler.
 - Teman utgår från verkliga situationer med familj och vänner.

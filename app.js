@@ -117,6 +117,38 @@ function toCyrillic(text) {
   return out;
 }
 
+// Ett ord som kort med kyrilliska och ljud. Är ordet böjt (inte i sin grundform) eller har grammatik
+// går det att trycka på, och då visas grundformen, böjningen och grammatiken som för ord i meningar.
+function wordBlock(w, extraClass = "") {
+  if (!wordPart(w)) return srBlock(w.sr, extraClass, w.id);
+  return [h("div", { class: "sr " + extraClass }, wordLabel(w)), h("div", { class: "cyr" }, toCyrillic(w.sr)),
+    h("div", { class: "speak-row" }, speakButton(w.id, w.sr))];
+}
+
+// Ordet som text, eller som knapp till förklaringen när det är böjt eller har grammatik
+function wordLabel(w) {
+  const part = wordPart(w);
+  return part ? h("button", { class: "word-link", "aria-label": `${w.sr}: förklara`, onclick: e => { e.stopPropagation(); showPart(w.sr, part); } }, w.sr) : w.sr;
+}
+
+// Grundform och böjning för ett ord, hämtade från meningarnas delar (parts) där ordet står likadant.
+// Svarar null för ord i grundform utan grammatik, så att de inte går att trycka på.
+let wordPartCache = null;
+function wordPart(w) {
+  if (!wordPartCache) {
+    wordPartCache = new Map();
+    [...SENTENCES, ...TUTOR_SENTENCES].forEach(s => (s.parts || []).forEach(p => {
+      const key = normalizeAnswer(p.sr);
+      if (p.base && normalizeAnswer(p.base) !== key && !wordPartCache.has(key)) wordPartCache.set(key, p);
+    }));
+  }
+  const found = wordPartCache.get(normalizeAnswer(w.sr));
+  const grammar = [...new Set([...(w.grammar || []), ...((found && found.grammar) || [])])];
+  if (!found && !grammar.length) return null;
+  return { sv: w.sv, form: found ? found.form : null, base: found ? found.base : null,
+    gender: found ? found.gender : null, note: w.note, check: w.check, grammar };
+}
+
 // Visar serbisk text med kyrilliska under, och en ljudknapp när id finns
 function srBlock(text, extraClass = "", id = null) {
   return [h("div", { class: "sr " + extraClass }, text), h("div", { class: "cyr" }, toCyrillic(text)),
@@ -269,11 +301,32 @@ function countGrades() {
 // - gamla pass behålls för sviten och grafen, men pekar inte längre på en lektion
 // - en ny lektion där du redan sett alla ord räknas som gjord (markerad, räknas inte i sviten)
 // - din plats blir den första lektionen som inte är gjord
-const CURRICULUM_VERSION = 2;
+const CURRICULUM_VERSION = 3;
 const UNCHANGED_LESSONS = 0;
 
+// ---------- Version 3 (december 2026): dåtiden kommer tidigare ----------
+// I går 1, I går 2 och Vad hände? flyttades från lektion 62, 63 och 61 till 40, 41 och 42, precis före Sova och Hur var dagen?.
+// Tänka och säga, Hålla med och Ring mig! (17, 19, 20) flyttades till 61–63. Lektionerna emellan
+// flyttade fram: 18 → 17 och 21–42 → 18–39. Lektion 43–60 och 64– har kvar sina nummer.
+// Gamla lektionsnummer i sparade pass och din plats räknas om, så gjorda lektioner förblir gjorda.
+function lessonV3(n) {
+  if (n === 18) return 17;
+  if (n >= 21 && n <= 42) return n - 3;
+  const moved = { 62: 40, 63: 41, 61: 42, 17: 61, 19: 62, 20: 63 };
+  return moved[n] || n;
+}
+
 function migrateCurriculum() {
-  if ((progress.curriculum || 1) >= CURRICULUM_VERSION) return;
+  const version = progress.curriculum || 1;
+  if (version >= CURRICULUM_VERSION) return;
+  if (version === 2) {
+    progress.sessions = (progress.sessions || []).map(s => s.lesson ? { ...s, lesson: lessonV3(s.lesson) } : s);
+    if (progress.currentLesson) progress.currentLesson = lessonV3(progress.currentLesson);
+    progress.curriculum = CURRICULUM_VERSION;
+    saveProgress();
+    return;
+  }
+  // Version 1 → senaste: räknas fram direkt ur dagens lektionsordning (ingen omnumrering behövs efteråt)
   progress.sessions = (progress.sessions || []).map(s =>
     s.lesson > UNCHANGED_LESSONS ? { ...s, oldLesson: s.lesson, lesson: null } : s);
   const today = dateStr(new Date());
@@ -623,7 +676,7 @@ function showIntro(task) {
   const w = task.word;
   if (!progress.words[w.id]) { progress.words[w.id] = newProgress(); saveProgress(); }  // Markera som sett
   screen("Nytt ord",
-    h("div", { class: "card" }, srBlock(w.sr, "", w.id), h("div", { class: "sv" }, w.sv), noteLine(w)),
+    h("div", { class: "card" }, wordBlock(w), h("div", { class: "sv" }, w.sv), noteLine(w)),
     h("div", { class: "buttons" }, backButton(), h("button", { class: "primary", onclick: next }, "Nästa")));
 }
 
@@ -642,8 +695,14 @@ function withoutDiacritics(text) {
 
 // Rätta svar: ordet, ord med samma svenska betydelse och former i noten som "Man: *umoran*".
 // Kvinnliga former och neutrum godkänns också, eftersom svenskan inte visar genus: "röd" kan vara *crven* eller *crvena*.
+// Ord med flera former, som "mene / me": varje form för sig och båda tillsammans i valfri ordning
+function slashForms(sr) {
+  const forms = sr.split(" / ");
+  return forms.length > 1 ? [...forms, forms.join(" "), [...forms].reverse().join(" ")] : forms;
+}
+
 function acceptedAnswers(w) {
-  const sameMeaning = ALL_WORDS.filter(x => x.sv === w.sv).map(x => x.sr);
+  const sameMeaning = ALL_WORDS.filter(x => x.sv === w.sv).flatMap(x => slashForms(x.sr));
   const variants = [...(w.note || "").matchAll(/(?:Man|Kvinna|Till en kvinna|Även|Kvinnligt|[Nn]eutrum|Artigt(?: eller till flera)?):\s*\*([^*]+)\*/g)].map(m => m[1]);
   const ekavian = [...(w.note || "").matchAll(/Ekaviskt: \*([^*]+)\*/g)].map(m => m[1]);
   return { exact: [...sameMeaning, ...variants].map(normalizeAnswer).flatMap(questionVariants),
@@ -687,6 +746,21 @@ function withoutMatchingSubject(text, w) {
   const m = text.match(SUBJECTS);
   const allowed = SV_SUBJECT[w.sv.toLowerCase().split(/[\s,/]+/)[0]] || [];
   return m && allowed.includes(m[1]) ? m[2] : text;
+}
+
+// Kommentar när svaret är rätt men inte det ord som efterfrågades, t.ex. ett annat ord med samma betydelse
+// eller en annan form. Svarar null när du skrev precis det efterfrågade ordet.
+function writingComment(input, w) {
+  const answer = normalizeAnswer(input);
+  const plain = x => withoutDiacritics(x);
+  const forms = w.sr.split(" / ").map(normalizeAnswer);
+  const main = new Set(slashForms(w.sr).map(normalizeAnswer).flatMap(questionVariants)
+    .flatMap(x => [x, withoutSubject(x)]).map(plain));
+  const bare = plain(withoutMatchingSubject(answer, w));
+  if (main.has(plain(answer)) || main.has(bare)) {
+    return forms.length > 1 && forms.map(plain).includes(bare) ? `Ordet har flera former: *${w.sr}*.` : null;
+  }
+  return `Här efterfrågades *${w.sr}*, men *${input.trim()}* går också.`;
 }
 
 // correct, diacritics (rätt men utan č ć š ž đ), ekavian, almost (en bokstav fel) eller wrong
@@ -744,7 +818,7 @@ function showWrite(task) {
       almost: "Nästan! En bokstav blev fel. Det räknas som Svår.",
       wrong: "Inte riktigt – ordet kommer tillbaka strax."
     };
-    const answerCard = h("div", { class: "card" }, srBlock(w.sr, "", w.id));
+    const answerCard = h("div", { class: "card" }, wordBlock(w));
     // Omtag i slutet av passet: betyget från första gången står kvar, så inget nytt betyg ges
     if (task.retry) {
       messages.correct = messages.diacritics = messages.ekavian = "Nu satt det!";
@@ -758,8 +832,11 @@ function showWrite(task) {
     // Fältet färgas som svaren i flervalsfrågan och får bock eller kryss
     input.classList.add(ok ? "correct" : "wrong");
     inputBox.append(optionMark(ok));
+    // Rätt men ett annat ord eller en annan form än det som efterfrågades: säg vilket som efterfrågades
+    const comment = ok ? writingComment(input.value, w) : null;
     result.replaceChildren(h("div", {},
       h("p", { class: "step-label center quiz-feedback" }, messages[verdict]),
+      comment ? h("p", { class: "muted center write-comment" }, mixed(comment)) : null,
       answerCard,
       ok && !task.retry ? gradeButtons(q => { gradeWriting(w.id, q); next(); }, false, backButton(true))
          : h("div", { class: "buttons" }, backButton(true), h("button", { class: "primary", onclick: next }, "Fortsätt"))));
@@ -834,8 +911,10 @@ function showQuiz(task) {
   const after = h("div", {}, pos > 0 ? h("div", { class: "buttons" }, backButton()) : null);
   const buttons = options.map(o => h("button", { class: "option", onclick: () => choose(o) }, o.sv));
 
+  const wordCard = h("div", { class: "card" }, srBlock(w.sr, "", w.id));
   function choose(o) {
     answered();
+    wordCard.replaceChildren(...wordBlock(w).filter(Boolean));  // Efter svaret går ett böjt ord att trycka på
     buttons.forEach(b => b.disabled = true);
     buttons[options.indexOf(w)].classList.add("correct");
     const chosen = buttons[options.indexOf(o)];
@@ -856,7 +935,7 @@ function showQuiz(task) {
       after.replaceChildren(h("p", { class: "step-label center quiz-feedback" }, "Inte riktigt – ordet kommer tillbaka strax."), continueRow);
     }
   }
-  screen("Vad betyder ordet?", h("div", { class: "card" }, srBlock(w.sr, "", w.id)), h("div", { class: "options" }, buttons), after);
+  screen("Vad betyder ordet?", wordCard, h("div", { class: "options" }, buttons), after);
 }
 
 function showRead(task) {
@@ -904,7 +983,8 @@ function showBuildResult(s, ok, written, box, result, message = null) {
   result.replaceChildren(h("div", {},
     message ? h("p", { class: "step-label center quiz-feedback" }, message) : null,
     ok ? null : h("p", { class: "step-label center quiz-feedback" }, "Nästan! Rätt mening:"),
-    ok ? null : h("div", { class: "card" }, h("div", { class: "sr sentence" }, wordLinks(s, "")),
+    // Meningen med ord att trycka på för grammatiken, både vid rätt och fel svar
+    h("div", { class: "card" }, h("div", { class: "sr sentence" }, wordLinks(s, "")),
       h("div", { class: "cyr" }, toCyrillic(s.sr)), h("div", { class: "speak-row" }, speakButton(s.id, s.sr))),
     h("div", { class: "buttons" }, backButton(true), h("button", { class: "primary", onclick: next }, "Nästa"))));
 }
@@ -955,7 +1035,6 @@ function showBuildWrite(task) {
     const spelled = exact ? markSpelledInSentence(s) : [];
     showBuildResult(s, exact || almost, input.value.trim(), box, result,
       almost ? "Rätt, men det stavas med serbiska bokstäver:" : spelled.length ? `Du kan stava: ${spelled.join(", ")}` : null);
-    if (almost) result.firstChild.insertBefore(h("div", { class: "card" }, srBlock(s.sr, "sentence", s.id)), result.firstChild.children[1]);
   }
 
   screen("Bygg meningen", h("div", { class: "card" }, h("div", { class: "sv" }, s.sv)), buildModeRow(task, "write"),
@@ -1608,11 +1687,18 @@ function showLesson(lesson) {
   const sentences = lessonSentences(lesson, words);
   // Knapparna stänger fönstret först
   const act = action => e => { e.currentTarget.closest("dialog").close(); action(); };
+  // Förra och nästa lektion på stigen, under rubrikkortet
+  const order = allLessons(), at = order.indexOf(lesson);
+  const prev = order[at - 1], following = order[at + 1];
+  const stepper = h("div", { class: "lesson-stepper" },
+    prev ? h("button", { class: "link-btn", onclick: act(() => showLesson(prev)) }, `← Lektion ${prev}`) : h("span"),
+    following ? h("button", { class: "link-btn", onclick: act(() => showLesson(following)) }, `Lektion ${following} →`) : h("span"));
   showModal(`Lektion ${lesson}`, [
     h("div", { class: "card lesson-card" },
       h("p", { class: "step-label" }, `Nivå ${lessonLevel(lesson)} · ${STATUS_TEXT[status]}`),
       h("div", { class: "big" }, `Lektion ${lesson}`),
       h("p", { class: "muted" }, lessonTheme(lesson))),
+    stepper,
     h("div", { class: "buttons" },
       status === "current" ? h("button", { class: "primary", onclick: act(startSession) }, "Starta pass") : null,
       status === "done" || status === "skipped"
@@ -1623,7 +1709,7 @@ function showLesson(lesson) {
     h("p", { class: "step-label" }, "Ord"),
     h("div", { class: "lesson-list" }, words.map(w => h("div", { class: "lesson-item" },
       h("div", { class: "lesson-word-head" },
-        h("div", { class: "lesson-sr" }, w.sr, h("span", { class: "muted lesson-cyr" }, " " + toCyrillic(w.sr)), speakButton(w.id, w.sr)),
+        h("div", { class: "lesson-sr" }, wordLabel(w), h("span", { class: "muted lesson-cyr" }, " " + toCyrillic(w.sr)), speakButton(w.id, w.sr)),
         gradeChip(w, lesson)),
       h("div", {}, w.sv),
       noteLine(w, "lesson-note")))),
