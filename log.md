@@ -674,3 +674,32 @@ Nästa steg: pojkvännen granskar listan, sedan nivåtestet.
 - Meningar som använde ord som nu kommer senare flyttades: l11-s4 → 62, l16-s1 → 125, l18-s4 och l19-s2 → 57, l52-s3 och n26-s2 → 63, l53-s5 → 47, n24-s2 → 61.
 - Nya meningar så att passet täcker alla dåtidsord: n40-s4, n40-s5, n41-s1, n41-s2, n42-s1, n42-s2, n42-s3. l63-s3 ändrad till *Došla sam kod bake.* (förr *kasno*, som nu kommer senare).
 - `grammar.json`: lektionsnumren omräknade, dåtid tas upp i 16, 24, 40, 41, 42.
+
+## [2026-12-06] ingest | Meningar med još och više
+- Från `raw/2026-12-05-jos-och-vise.md`: *Još uvijek spava* (68), *Još nisam završila* (115), *Naspi mi još kafe* (32, där *mi* lärs in), *Još bolje* och *Više volim čaj nego kafu* (70), *Još malo*, *Ne pušim više* och *Nikad više* (69), *Danas imam više vremena* (80). Alla med `check: true`.
+- Nya ord: *naspi* (lektion 24, häll upp!), *pušim* (69, jag röker), *završiti* (115, att bli färdig).
+- Ny egen mening i lektion 24 så att *naspi* finns där: *Naspi malo više kafe, hvala.* *uzmi još* och *bilo je odlično* kommer inte med i passet för lektion 24 (8 ord, 4 meningar), men finns i repetitionen. I lektion 115 kommer *završiti* och *vrijedan* inte med i passet av samma skäl.
+- Orden och meningarna lagda i kategorierna Mat och dryck, Nutid och Jobb och studier.
+
+## [2026-12-06] content | Viktiga ord tidigare (lektionsordning version 4)
+- Från lektion 17 kommer vardagslektioner varannan lektion: Länder (17), När du inte förstår (19), Närmaste familjen (23), Någon och ingen (25), Småprat (27), Bra fraser (29), Beskriva (31), Bara och redan (33). Lektionerna emellan flyttade bakåt i samma ordning som förut. Dåtiden är nu 50–52, Påsk 132, Julen 135, Slava 137. 168 lektioner = 24 hela nivåer.
+- Avsteg från regeln om 4–8 ord: två nya lektioner med 4–5 viktiga ord som annars kom mycket sent: **Hos familjen** (21: *žao mi je, toalet, sviđa mi se, treba mi*) och **Små ord** (35: *od, do, o, prije, poslije*). Inga id ändrade.
+- `CURRICULUM_VERSION` 4 i `app.js` (`V4_ORDER`, `lessonV4`): sparade pass från version 2 och 3 räknas om, och platsen blir första lektionen som inte är gjord. Testat med påhittade framsteg: plats 26 (version 3) → 17, och sedan 19, 21 … eftersom 18, 20 osv. redan är gjorda.
+- Passet tar fler meningar (högst 6) om något av lektionens ord annars inte kommer med. Alla ord i lektion 1–40 kommer nu med i passet.
+- Ordmatchningen känner igen andra former av verb med *se* (*tušira* → *tuširam se*).
+- 14 meningar som använde ord som nu kommer senare flyttades (bl.a. l12-s4 → 120, l75-s3 → 69, n71-s3 → 53). 29 nya meningar så att alla ord i lektion 17–36 finns i en mening, bl.a. *Izvini, gdje je toalet?*, *Treba mi kafa!*, *Budim se prije mame.*, *Šta znaš o Srbiji?*, *Uđi i sjedi, ti si naš gost!*. Alla med `check: true`.
+- Träna har en ny grupp **Högtider** med Julen, Påsk och Slava, som visas året om.
+- Kvar utan meningar: lektion 154, 155, 156, 157, 159, 160, 161, 163, 164, 168.
+
+## [2026-12-06] content | Meningar för de sista 10 lektionerna
+- 36 nya meningar för lektion 154, 155, 156, 157, 159, 160, 161, 163, 164 och 168, bl.a. *Imam kišobran, za svaki slučaj.*, *Otvaram usta, boli me zub.*, *Jednu kafu za ponijeti, molim.*, *Nije važno, nisam protiv.*, *Nebo je puno zvijezda.* Alla med `check: true`.
+- Nu har alla lektioner meningar. Meningarna använder bara ord från samma eller tidigare lektioner, och alla ord i de 10 lektionerna kommer med i passet.
+- Meningarna lagda i kategorierna Samtal, Kropp och hälsa, Vardag och livet, Mat och dryck, Känslor och Djur och natur.
+- Kvar: i många lektioner från 48 och framåt finns ord som inte är med i någon mening i passet (de äldre meningarna täcker inte alla ord).
+
+## [2026-12-06] content | Alla ord med i passet
+- 190 nya meningar för lektion 48–167, så att varje ord i varje lektion finns i en mening som passet visar. Meningarna kombinerar gärna flera av lektionens ord, t.ex. *Čekaj, gledaj i slušaj!*, *Stojim u redu na kasi.*, *Hodam kroz park.*, *Vjeridba je u maju, a vjenčanje u julu.* Alla med `check: true`.
+- Meningarna använder bara ord från samma eller tidigare lektioner. Några utkast byttes ut när kontrollen visade att ett ord kommer senare (t.ex. *radim* kommer först i lektion 118, *beba* i 143, *djeca* i 142).
+- l9-s3 (*Gdje je toalet?*) flyttad till lektion 21 och l54-s1 (*Izvinite, gdje je toalet?*) till 29, där orden finns. De låg kvar i lektion 158 sedan omflyttningen.
+- Meningarna lagda i den kategori under Träna som har flest av lektionens ord.
+- Nu: 977 meningar. Kontrollen i appen: inga meningar med senare ord, och inga ord utanför passet i någon lektion.

@@ -301,7 +301,7 @@ function countGrades() {
 // - gamla pass behålls för sviten och grafen, men pekar inte längre på en lektion
 // - en ny lektion där du redan sett alla ord räknas som gjord (markerad, räknas inte i sviten)
 // - din plats blir den första lektionen som inte är gjord
-const CURRICULUM_VERSION = 3;
+const CURRICULUM_VERSION = 4;
 const UNCHANGED_LESSONS = 0;
 
 // ---------- Version 3 (december 2026): dåtiden kommer tidigare ----------
@@ -316,12 +316,29 @@ function lessonV3(n) {
   return moved[n] || n;
 }
 
+// ---------- Version 4 (december 2026): viktiga ord tidigare ----------
+// Från lektion 17 lades vanliga lektioner som Länder, När du inte förstår, Närmaste familjen och
+// Någon och ingen in varannan lektion, plus två nya lektioner: Hos familjen (21) och Små ord (35).
+// V4_ORDER listar lektionernas nummer i version 3 i den nya ordningen från lektion 17 (0 = ny lektion).
+const V4_ORDER = [102,17,58,18,0,19,137,20,152,21,65,22,66,23,74,24,71,25,0,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,59,60,61,62,63,64,67,68,69,70,72,73,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,138,139,140,141,142,143,144,145,146,147,148,149,150,151,153,154,155,156,157,158,159,160,161,162,163,164,165,166];
+function lessonV4(n) {
+  if (n < 17) return n;
+  const i = V4_ORDER.indexOf(n);
+  return i < 0 ? n : 17 + i;
+}
+
+// Sparade framsteg från en äldre version räknas om till dagens lektionsordning en gång.
 function migrateCurriculum() {
   const version = progress.curriculum || 1;
   if (version >= CURRICULUM_VERSION) return;
-  if (version === 2) {
-    progress.sessions = (progress.sessions || []).map(s => s.lesson ? { ...s, lesson: lessonV3(s.lesson) } : s);
-    if (progress.currentLesson) progress.currentLesson = lessonV3(progress.currentLesson);
+  if (version === 2 || version === 3) {
+    const renumber = version === 2 ? n => lessonV4(lessonV3(n)) : lessonV4;
+    progress.sessions = (progress.sessions || []).map(s => s.lesson ? { ...s, lesson: renumber(s.lesson) } : s);
+    if (progress.currentLesson) progress.currentLesson = renumber(progress.currentLesson);
+    // Lektioner som flyttats in före din plats är inte gjorda: din plats blir den första av dem
+    const done = new Set(progress.sessions.map(s => s.lesson));
+    const first = allLessons().find(l => !done.has(l));
+    if (first && progress.currentLesson && first < progress.currentLesson) progress.currentLesson = first;
     progress.curriculum = CURRICULUM_VERSION;
     saveProgress();
     return;
@@ -426,14 +443,18 @@ function writingWords(newWords, lesson = currentLesson()) {
 // En mening med ord som inte finns i ordlistan (fältet unknown) används inte, så att du aldrig får ett ord du inte haft
 const usable = s => !s.unknown;
 
+const SENTENCES_COVER_MAX = 6;  // Fler meningar än vanligt när det behövs för att alla ord ska komma med
 function lessonSentences(lesson, newWords) {
   const pool = SENTENCES.filter(s => s.lesson === lesson && usable(s));
   const count = Math.min(SENTENCES_PER_SESSION, Math.max(3, Math.ceil(newWords.length / 2)));
   const left = new Set(newWords);
   const picked = [];
-  while (picked.length < count && pool.length > picked.length) {
+  const gain = s => newWords.filter(w => left.has(w) && wordPositions(s, w).size > 0).length;
+  // Minst count meningar. Finns det ord kvar som ingen vald mening har, tas fler med (högst
+  // SENTENCES_COVER_MAX), så att alla lektionens ord syns i en mening i passet.
+  while (pool.length > picked.length && (picked.length < count ||
+      (picked.length < SENTENCES_COVER_MAX && pool.some(s => !picked.includes(s) && gain(s) > 0)))) {
     const rest = pool.filter(s => !picked.includes(s));
-    const gain = s => newWords.filter(w => left.has(w) && wordPositions(s, w).size > 0).length;
     const best = rest.reduce((a, b) => gain(b) > gain(a) ? b : a);
     picked.push(best);
     newWords.forEach(w => { if (wordPositions(best, w).size > 0) left.delete(w); });
@@ -2000,6 +2021,8 @@ function wordPositions(s, w) {
     // Ett ord ur en del med flera ord (kuću i "našu kuću"), eller en verbform vars jag-form är ordet (spava → spavam)
     const own = tokenBase(tokens, i);
     if (own && target.length === 1 && !tokenIsPronoun && (bareWord(own) === joined || iForms(own).map(bareWord).includes(joined))) hits.add(i);
+    // En annan form av ett verb med se (tušira → tuširam se). Själva se räknas som ordet se.
+    if (own && target.length === 2 && target[1] === "se" && own.endsWith(" se") && iForms(own).map(bareWord).includes(target[0])) hits.add(i);
     if (target.every((x, k) => tokens[i + k] && bareWord(tokens[i + k].word) === x)) target.forEach((_, k) => hits.add(i + k));
   });
   return hits;
